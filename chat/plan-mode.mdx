@@ -90,7 +90,7 @@ The agent asks with a set of questions, never a numbered list, in every mode and
 | **×** ("Skip all — let the agent decide") | Sends no answers at all. The agent goes with its own recommendations. |
 
 <Frame caption="The agent’s questions open above the composer, one at a time.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-question-dock.webp" alt="The question dock above the composer in the Harbor waitlist plan session. The question reads What should a waitlist reminder email prompt the member to do?, with 1 of 3 and back and forward buttons, a chevron and a close button at the right. Option rows read Review their spot (Recommended), Confirm interest and Status update only, each with a one-line description, then a Something else row. The footer shows 0 of 3 answered, Skip and an arrow button, above the composer with Add a follow-up and the Plan chip." />
+  <img src="/images/chat/chat-question-dock.webp" alt="The question dock above the composer: When a seat frees up, how should the next person get it?, with 1 of 3, back and forward arrows, a chevron and ×. Options: Hold it for 24 hours (Recommended), with The first person waiting gets an email with a link that keeps the seat for a day.; Book it for them; Email everyone waiting; and Something else. The footer shows three dots, 0 of 3 answered, Skip and a dimmed arrow; the composer below reads Add a follow-up, with gpt-6.2-sol and the Plan chip." />
 </Frame>
 
 Dots in the footer show each question, with the answered ones filled; click a dot to go to that question. Beside them, the footer says how far along you are: "Pick one" for a lone question, "2 of 3 answered" for several, "2 selected" on a question that takes several answers, and "Sending your answers…" once they're on their way. If the answers can't be sent, the dock comes back as you left it, with the reason in the footer.
@@ -98,6 +98,10 @@ Dots in the footer show each question, with the answered ones filled; click a do
 Once a question has an answer, <kbd>Enter</kbd> moves on, or sends your answers on the last question. That works while the dock has the focus, and from an empty composer. On an option you haven't picked yet, <kbd>Enter</kbd> picks it first (or ticks it, on a question that takes several answers), so press it again to move on.
 
 To read the chat while a question waits, click the chevron at the top right of the dock. The dock folds to one line that shows only the question. Click the question, or the chevron ("Show the question"), to open it again. Your picks are kept.
+
+<Frame caption="Folded, the dock keeps only the question.">
+  <img width="546" src="/images/chat/chat-question-dock-folded.webp" alt="The question dock folded to one line, When a seat frees up, how should the next per…, with 1 of 3 and its arrows, an up chevron and ×, above the composer with Add a follow-up, gpt-6.2-sol, the Plan chip and a stop button." />
+</Frame>
 
 A message you [steer](/chat/queue-and-steer#steer-while-the-agent-asks) while questions wait answers them too: the agent reads your message, and the card marks every question "Skipped". A queued message waits until the turn ends.
 
@@ -131,6 +135,10 @@ The plan arrives as a card in the transcript, where the agent wrote it. While th
 | **Accept and use auto mode**, with a chevron | Builds the plan. See [Build the plan](#build-the-plan). |
 | "Waiting for your approval" | A pill under the card, beside "Reply to change the plan, or accept it." |
 
+<Frame caption="The newest plan waits for you to revise or accept it.">
+  <img width="546" src="/images/chat/chat-plan-card.webp" alt="A plan card titled Class waitlist for Harbor bookings with 3 sections · 6 steps and View plan →. Its bottom row has Revise and a dark Accept and use auto mode button with a chevron. Under the card, the pill Waiting for your approval beside Reply to change the plan, or accept it." />
+</Frame>
+
 **Revise** and **Accept** appear only on the newest plan, while the agent is idle and you haven't sent anything since. In plan mode, a reply the agent answers without a new plan leaves them in place.
 
 ### Read the plan in the Plan tab
@@ -163,6 +171,10 @@ The chip's **×** ("Stop revising the plan") takes it off without sending anythi
 | "Accepted · reviewing each step" | You accepted it with **Accept and review each step** |
 | No buttons, and "Replied" in the **Plan** tab | Outside plan mode, you replied with something other than accepting. A typed reply may itself approve the plan, so the card claims neither. |
 
+<Frame caption="Once accepted, the card shows the mode and how many steps are done.">
+  <img width="546" src="/images/chat/chat-plan-accepted.webp" alt="The plan card Class waitlist for Harbor bookings reading Accepted · auto mode · 1 of 4 done, with View plan → and no buttons." />
+</Frame>
+
 People you've [shared the session](/sharing) with see a **Proposed plan** card with the whole plan and a copy button, and no way to revise or build it.
 
 ## Build the plan
@@ -175,6 +187,10 @@ The chevron beside the button ("Choose how to accept the plan") opens two ways t
 | --- | --- | --- |
 | **Accept and use auto mode** | "Builds the whole plan without stopping" | "Implement the plan." |
 | **Accept and review each step** | "Pauses after every step for your OK" | "Implement the plan one step at a time: after each step, stop and wait for my OK before starting the next." |
+
+<Frame caption="The chevron offers two ways to accept a plan.">
+  <img width="546" src="/images/chat/chat-plan-accept-menu.webp" alt="The plan card with its chevron menu open under the Accept button: Accept and use auto mode, ticked, with Builds the whole plan without stopping; and Accept and review each step with Pauses after every step for your OK." />
+</Frame>
 
 With **Accept and review each step**, the agent stops after each step and waits. Reply when you're ready for the next one, or say what to change first. To change the plan before any build, click **Revise** instead.
 
@@ -191,8 +207,12 @@ While a turn runs, the agent's to-do list floats as one line directly above the 
 
 The dock opens briefly whenever the list changes, showing only what changed, with added steps marked **new**. Hover to see the whole list; click to pin it open or closed for the rest of the turn. Screen readers announce each step as it starts, as "Now: …". The dock disappears when the turn ends.
 
+<Frame caption="Hover the dock to see the whole list.">
+  <img width="546" src="/images/chat/chat-plan-dock-open.webp" alt="The plan dock's list open above the composer: a green check on the struck-through Add the waitlist table., then 2 Show Join the waitlist on full classes. (current), 3 Email the next person when a seat frees up. and 4 Add tests for the waitlist.; below it, the folded line with 1/4." />
+</Frame>
+
 <Frame caption="Folded to one line, the plan dock shows the step under way and how many are done.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-plan-dock.webp" alt="The plan dock folded to one line above the composer: an empty circle, the step 1 Add a small Weather note beneath the class list., and 0/3 with a chevron at the right." />
+  <img src="/images/chat/chat-plan-dock.webp" alt="The plan dock folded to one line above the composer: a part-filled progress ring, 2 Show Join the waitlist on full classes. and 1/4 with a chevron, over the composer reading Add a follow-up, gpt-6.2-sol, Auto and a stop button." />
 </Frame>
 
 ## Approve actions in older Claude Code sessions

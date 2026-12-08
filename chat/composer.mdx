@@ -9,7 +9,7 @@ import { uploadMax, imageMax, dictationMax } from '/snippets/limits.mdx';
 The composer is the box at the bottom of a session where you write to the agent: text, files, dictation, mentions and context picked from the workspace. Sending while the agent is still working has its own page, [Queue, steer or stop](/chat/queue-and-steer). For the composer before a session exists, see [The home screen](/sessions/home-screen).
 
 <Frame caption="The + menu and the model chip sit on the left of the composer. Auto or Plan and send sit on the right.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/chat/chat-composer-overview.webp" alt="A close crop of a session's composer with the placeholder Describe what to build — / for commands, @ for files…. Its bottom row shows the + button and the model chip with the OpenAI mark reading GPT-6.2-Sol · Extra high on the left, and the Auto chip and a dimmed round send button on the right." />
+  <img src="/images/chat/chat-composer-overview.webp" alt="A session's composer with the placeholder Describe what to build — / for commands, @ for files…. Its bottom row holds the + button and the model chip with the OpenAI mark reading GPT-6.2-Sol · Extra high on the left, and the Auto chip and a dimmed round send button on the right." />
 </Frame>
 
 | Control | What it does |
@@ -22,6 +22,10 @@ The composer is the box at the bottom of a session where you write to the agent:
 | Square stop button (**Stop generating**) | Replaces send while the agent works and the composer is empty. It stops the turn, as <kbd>Esc</kbd> does. |
 
 While the agent works and the composer holds something, text or just an image, a click on the send button queues or steers it, whichever is your default. Resting the pointer on the button opens a small pop-up with the other way, such as **Steer** <kbd>⌘</kbd><kbd>↵</kbd>; click it to send that way once. See [Choose what Enter does](/chat/queue-and-steer#choose-what-enter-does).
+
+<Frame caption="While the agent works, hovering send offers the other way to send.">
+  <img width="546" src="/images/chat/chat-send-other-way.webp" alt="The composer holding Also show how many people are waiting o…, with a pop-up at its top right reading Steer and the keys ⌘ ↵, above the orange send button." />
+</Frame>
 
 The machine's size isn't set here. A new session picks it from **Sandbox size** in the [home screen's](/sessions/home-screen#set-up-the-next-session) **+** menu and keeps it for life. See [Choose a size](/sessions/machines#choose-a-size).
 
@@ -49,6 +53,10 @@ If a send fails, the banner says why and your text goes back into the composer.
 Click **+** → **Add files**, drag files onto the composer, or paste them. Each file uploads as soon as you attach it, not when you send, into the workspace's `uploads` folder, where the agent opens it with its ordinary tools. Attaching wakes a sleeping machine. In a session that is still starting from a [setup](/sessions/setups), a file uploads as soon as the machine runs, without waiting for the setup's start to finish.
 
 While a file uploads, its tile shows a ring that fills as the file goes up, then a spinner for the moment the file is saved. You can keep typing, and remove the tile at any time.
+
+<Frame caption="Each file shows a ring that fills as it uploads.">
+  <img width="546" src="/images/chat/chat-attachment-progress.webp" alt="The composer with a file tile whose progress ring is about 40% full, with a remove × on its corner. Below it, Use these photos on the class cards. and the composer chips." />
+</Frame>
 
 Your message gains one line per file, such as `[Attached file: uploads/harbor-classes.csv (12.4 KB)]`. Images up to [{imageMax}](/reference/limits) also reach the model as pictures, so a screenshot of a bug or a design works. A larger image arrives only as a file.
 
@@ -171,6 +179,14 @@ Selections and picks wait above your text as chips: a passage of the agent's rep
 ## Ask about part of a reply
 
 To ask about a few words of the agent's reply without copying them, select the text in the reply. An **Ask about this** button appears just above the selection. Click it, and the text goes into the composer as a quote: a chip that shows the quote's first 32 characters in quotation marks, and the composer takes the focus. Type your question and send.
+
+<Frame caption="Selecting words in a reply shows Ask about this.">
+  <img width="546" src="/images/chat/chat-ask-about-this.webp" alt="The reply They see this week's Beginner dinghy, Intermediate keelboat, and Sunset cruise classes… with Beginner dinghy, Intermediate keelboat, and Sunset cruise classes selected. A small Ask about this button with a quote icon floats just above the selection." />
+</Frame>
+
+<Frame caption="The quote waits in the composer as a chip above your question.">
+  <img width="546" src="/images/chat/chat-quote-chip.webp" alt="The composer with a chip reading Beginner dinghy, Intermediat… and an ×, above the typed question Are the seats left updated as soon as someone books?, the GPT-6.2-Sol · Extra high chip, Auto and an orange send button." />
+</Frame>
 
 The agent gets the whole selection ahead of your question, and your message in the transcript shows the same chip. The button appears only for a selection inside one reply of the agent's, not for your own messages or a selection that spans two replies. To drop the quote before you send, click the chip's X.
 
