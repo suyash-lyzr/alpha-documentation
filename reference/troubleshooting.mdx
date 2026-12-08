@@ -4,18 +4,18 @@ sidebarTitle: "Troubleshooting"
 description: "Symptoms, what they mean and what to do, plus the questions people ask most."
 ---
 
-import { idlePark, turnMax, uploadMax, fileDownloadMax, folderDownloadMax, dictationMax, listenMax } from '/snippets/limits.mdx';
+import { appUrl, idlePark, turnMax, uploadMax, fileDownloadMax, folderDownloadMax, dictationMax, listenMax, sideChatsMax } from '/snippets/limits.mdx';
 
 This page starts from what you see in Alpha, such as a red message, a blank pane or a button that does nothing. Each entry gives the likely causes and the fix, and many include a message you can send to the agent as it is. Feature pages keep their own full tables of messages, linked from each section. For the numbers behind a limit, see [Limits](/reference/limits).
 
 | What you see | Go to |
 | --- | --- |
-| A red line on the sign-in screen, the waitlist, a page that won't load, or a page that went back to the sign-in screen | [Can't sign in, or Alpha won't load](#can’t-sign-in-or-alpha-won’t-load) |
+| A red line on the sign-in screen, the waitlist, a page or panel that won't load, or a page that went back to the sign-in screen | [Can't sign in, or Alpha won't load](#can’t-sign-in-or-alpha-won’t-load) |
 | Grey placeholder bars, a message about the session's machine, or a transcript that stopped moving | [The machine won't wake, or the chat stops updating](#the-machine-won’t-wake-or-the-chat-stops-updating) |
 | A message in the **Preview** where your app should be, such as "Port not previewable" | [The Preview shows no app](#the-preview-shows-no-app) |
-| A red ✕ line in the transcript, a refused command, or a paused queue | [A turn fails or a command is refused](#a-turn-fails-or-a-command-is-refused) |
-| A failed upload or download, a video or audio file that won't play, an artifact that won't open, or a **Database** tab with no data | [Uploads, files or the database fail](#uploads-files-or-the-database-fail) |
-| A failed or stopped version on the **Publish** tab | [A publish fails](#a-publish-fails) |
+| A red ✕ line in the transcript, a refused command, a process that stopped by itself, or a paused queue | [A turn fails or a command is refused](#a-turn-fails-or-a-command-is-refused) |
+| A failed upload or download, a video or audio file that won't play, an artifact that won't open, or a **Database** tab that's missing or has no data | [Uploads, files or the database fail](#uploads-files-or-the-database-fail) |
+| A failed or stopped version on the **Publish** tab, or a publish the security check refused | [A publish fails](#a-publish-fails) |
 | An error from GitHub, an app or an MCP server, or secrets with no value | [GitHub, an app or an MCP server won't connect](#github-an-app-or-an-mcp-server-won’t-connect) |
 
 <Tip>
@@ -24,35 +24,45 @@ The agent reads the same logs and errors you do, and it can usually fix its own 
 
 ## Can't sign in, or Alpha won't load
 
-Sign-in errors appear in red on the sign-in screen. Every one of them is listed on [Your account and settings](/account/your-account#sign-in-messages).
+Sign-in errors appear in red on the sign-in card. Every one of them is listed on [Your account and settings](/account/your-account#sign-in-messages).
 
 <AccordionGroup>
-  <Accordion title="“this Alpha server is invite-only — … isn't on its allowed list”">
-    **Causes:** Your Alpha only lets in approved email addresses, and yours isn't on the list. This way of signing in has no waitlist to join.
+  <Accordion title="You don't have a Lyzr Account, or can't remember its password">
+    **Causes:** Alpha signs you in with a Lyzr Account, with Google or with an email and password. There's no separate Alpha password.
 
-    **Fix:** Ask an admin to add your address, or sign in with an address that's already approved.
+    **Fix:** To create an account, click **New here? Create an account** on the sign-in card. To reset a password, click **Forgot password?** and follow the code sent by email. See [Sign in to Alpha](/account/your-account#sign-in-to-alpha).
+  </Accordion>
+  <Accordion title="“Couldn't verify this device. If an ad blocker is on, allow this site, then try again.”">
+    **Causes:** Creating a Lyzr Account runs a check on your browser, and an ad blocker stopped it. Signing in to an account you already have doesn't need it.
+
+    **Fix:** Allow Alpha in your ad blocker, or turn the blocker off for this site, then create the account again. Or create it in another browser.
+  </Accordion>
+  <Accordion title="“Verify your email with Lyzr Account, then sign in again”">
+    **Causes:** You created an account with an email and password, and haven't opened the verification link yet. "Confirm your email with the link Lyzr Account sent you, then try again" means the same.
+
+    **Fix:** Open the link in the email from Lyzr Account, then click **Try again**. If the link is old, sign in and click **Send the email again** on **Check your email**.
+  </Accordion>
+  <Accordion title="“Alpha couldn't finish signing you in. Try again.”">
+    **Causes:** Your Lyzr Account accepted you, but Alpha couldn't open your account.
+
+    **Fix:** Click **Try again**. If it keeps happening, click **Sign out of Lyzr Account** and sign in again, then report it.
   </Accordion>
   <Accordion title="You land on “You're on the waitlist”">
-    **Causes:** You signed in with Google or Microsoft from an address that isn't approved yet. Alpha has made your account and holds it until an admin approves it. The team already knows you're waiting.
+    **Causes:** You signed in with an email address that isn't approved yet. Alpha has made your account and holds it until an admin approves it. The team already knows you're waiting.
 
     **Fix:** Once you're approved, press **Check again** or refresh the page. "Still waiting for approval. Try again in a little while." means you're not approved yet. "Couldn't reach Alpha. Check your connection and try again." means the check itself failed. If you signed in with the wrong account, click **Sign out** under the card. See [If you're on the waitlist](/account/your-account#if-you’re-on-the-waitlist).
   </Accordion>
-  <Accordion title="“sign-in was cancelled”, “sign-in didn't complete” or “this sign-in link expired or was already used”">
-    **Causes:** You backed out on the Google or Microsoft page, the provider returned an error, or the sign-in took too long or came back to an old tab.
-
-    **Fix:** Start again from the sign-in screen, in the same tab, and finish without a long pause. If "sign-in didn't complete — try again" keeps coming back, tell your admin.
-  </Accordion>
   <Accordion title="“Sign-in isn't available at this address.”">
-    **Causes:** The sign-in screen offers **Continue with Microsoft** and **Continue with Google** only, and neither is set up for the address you opened Alpha at. Alpha has no email and password form.
+    **Causes:** You opened Alpha at an address where sign-in isn't set up, so no sign-in card shows. "Sign-in isn't set up for this address yet." on the card means the same.
 
-    **Fix:** Open Alpha at the address your team uses, or ask your admin which address to use. If you used to sign in with a password, sign in with Microsoft or Google instead. See [Sign in to Alpha](/account/your-account#sign-in-to-alpha).
+    **Fix:** Open Alpha at its usual address, such as {appUrl}, or ask your admin which address to use.
   </Accordion>
   <Accordion title="An open page goes back to the sign-in screen by itself">
-    **Causes:** Your sign-in ended, because it expired or because you signed out in another tab. Open Alpha pages notice shortly and show the sign-in screen, even if you weren't doing anything.
+    **Causes:** Your sign-in ended, because it expired, or because you signed out in another tab or out of your Lyzr Account. Open Alpha pages notice and show the sign-in screen, even if you weren't doing anything.
 
     **Fix:** Sign in again. Your sessions are as you left them, and turns that were running carried on without you.
   </Accordion>
-  <Accordion title="“Can't reach the Alpha server.” with a Retry button">
+  <Accordion title="“Can't reach the Alpha server” with a Retry button">
     **Causes:** Alpha's server didn't answer when the page loaded, and this browser had no remembered sign-in to open with. The server may be restarting, or your connection dropped.
 
     **Fix:** Alpha keeps retrying by itself. Press **Retry** to try at once, or check your connection. The red line under the message is the error your browser got. Pass it to your admin if the page stays like this.
@@ -61,6 +71,11 @@ Sign-in errors appear in red on the sign-in screen. Every one of them is listed 
     **Causes:** Part of the page hit an error while drawing. "Alpha couldn't load." means the page's outer frame failed, not only one view.
 
     **Fix:** Press **Try again**. If the message comes back, reload the page. Your work is safe either way. Turns run on Alpha's servers, not in the page, and unsent text in the composer is kept. If one session or file brings the error back every time, tell your admin which one.
+  </Accordion>
+  <Accordion title="A workspace panel says “This panel failed.”">
+    **Causes:** One panel hit an error while drawing: the **Preview**, a file viewer, the **Database** grid, the **Agent** canvas or the **Evals** pane. The rest of the page keeps working.
+
+    **Fix:** Click **Retry** in the panel. Switching to another file or session also clears it. If the same file or session fails every time, report it with **Send feedback**.
   </Accordion>
   <Accordion title="An open tab reloads by itself">
     **Causes:** Alpha was updated while the tab was open, so the tab reloaded once to pick up the new version.
@@ -220,10 +235,24 @@ A failed turn keeps the workspace and the transcript up to the failure, and your
 
     **Fix:** Click **Sign out and use the server key** in the dialog to go back to Alpha's key. If you upgraded a moment ago, click **Re-check**. See [Run Codex sessions on your ChatGPT plan](/account/usage-and-costs#run-codex-sessions-on-your-chatgpt-plan).
   </Accordion>
-  <Accordion title="“'/fork' is disabled while a task is in progress.”">
-    **Causes:** Some commands, such as `/fork`, `/review`, `/init` and `/delete`, need the agent to be idle. The banner names the command you typed.
+  <Accordion title="“'/review' is disabled while a task is in progress.”">
+    **Causes:** Some commands, such as `/review` and `/init`, need the agent to be idle. The banner names the command you typed. `/fork` and `/btw` work while the agent runs.
 
     **Fix:** Wait for the turn to end, or stop it with **Stop** or <kbd>Esc</kbd>, then run the command again. See [Queue, steer or stop](/chat/queue-and-steer#stop-the-agent).
+  </Accordion>
+  <Accordion title="“at most 3 side chats can be open — close one first”">
+    **Causes:** A session can have [{sideChatsMax}](/reference/limits) side chats open at once, and you typed `/btw` with all of them open. The **+** menu stops offering **Side chat** at that point too.
+
+    **Fix:** Close a side chat's tab, then ask again. "Stop this side chat's answer before closing it." means that side chat is still answering: stop it first.
+  </Accordion>
+  <Accordion title="A server or command stops by itself on a busy machine">
+    **Causes:** The machine ran out of memory. Alpha then stops the one process using the most of it, so the machine and everything else keep working. The **Preview** may then say nothing is listening.
+
+    **Fix:** Ask the agent what was stopped and to run it in a lighter way. If it keeps happening, check the **Resources** tab, or start a new session at a larger size. See [What happens when the machine runs out of memory?](/sessions/machines#what-happens-when-the-machine-runs-out-of-memory)
+
+    ```text
+    A process stopped because the machine ran out of memory. Find which one, make it use less memory, and start it again.
+    ```
   </Accordion>
   <Accordion title="The queue says “Paused — …”">
     **Causes:** You pressed **Stop** with messages waiting, a queued turn failed, the server restarted, or the next message couldn't start. The reason follows the dash.
@@ -282,10 +311,15 @@ A failed turn keeps the workspace and the transcript up to the failure, and your
 
     **Fix:** Ask the artifact's owner to share it with your email again, or to send you a new link. If the artifact was yours and you deleted it, it can't be brought back, but the workspace file it came from is still in its session.
   </Accordion>
+  <Accordion title="The agent added a database, but there's no Database tab">
+    **Causes:** The **Database** tab opens only when you open it, even after the agent switches the database on.
+
+    **Fix:** Click **+** in the workspace and pick **Database** under **Add a tab**. The tab then stays. See [Your session's database](/workspace/database).
+  </Accordion>
   <Accordion title="The Database tab says “The database is off”">
     **Causes:** The session's database hasn't been switched on. Every machine has one, but it stays off until it's needed.
 
-    **Fix:** Open **+** → **Database**, or ask the agent to add a database to your app. See [Your session's database](/workspace/database).
+    **Fix:** Use the **+** menu to switch it on, or ask the agent to add a database to your app. See [Your session's database](/workspace/database).
   </Accordion>
   <Accordion title="“The database server isn't responding” or “PostgreSQL isn't installed in this sandbox”">
     **Causes:** The database server has stopped, or is slower to start than the machine after a wake. The server's error shows under the title. "PostgreSQL isn't installed in this sandbox" means the machine was created before sessions had a database.
@@ -304,10 +338,20 @@ A failed turn keeps the workspace and the transcript up to the failure, and your
 A failed version never takes traffic. If an earlier version was serving, it keeps serving, so your live app stays up. The **Publish** tab marks the step that failed and shows a hint under the error, and the agent reads the same log. These come up most. Every hint is explained on [Monitor and troubleshoot production](/publish/monitor#when-a-publish-fails).
 
 <AccordionGroup>
+  <Accordion title="“Fix N issues to publish Version N”">
+    **Causes:** The **Security** step of the rollout found a problem that has to be fixed before the app goes live, such as a leaked key or a package with a critical known flaw. The step reads "Security · N to fix", and the card lists them under **Must fix**. Nothing new goes live. If a version was already live, the card says "Your live site is safe. Version N keeps serving until this is fixed."; otherwise "Nothing was published."
+
+    **Fix:** Click **Fix and republish** to hand the list to the agent, which fixes them and publishes again. **Open full report** opens the **Security** tab with every finding. See [Publish your app](/publish/publish-your-app).
+  </Accordion>
+  <Accordion title="“We couldn't check this version”">
+    **Causes:** The security check couldn't run, so the version wasn't published. The card adds "So it wasn't published. Republish to try again; if it keeps happening, ask your admin."
+
+    **Fix:** Ask the agent to publish again. If it keeps happening, ask your admin.
+  </Accordion>
   <Accordion title="“The app never listened on 0.0.0.0:PORT within …”">
     **Causes:** The app didn't start serving within {listenMax}. It may listen on `localhost` or a fixed port instead of the `PORT` it's given, or its start command runs a development server. Or the app needs its tables when it starts, and production's database is still empty.
 
-    **Fix:** Bind `0.0.0.0` and read `PORT`. If the app needs tables at start, run migrations in the start command or push the session's schema. See [Production database and sign-in](/publish/production-data).
+    **Fix:** Bind `0.0.0.0` and read `PORT`. If the app needs tables at start, run migrations in the start command, or copy the session's tables (**Publish** tab → **Settings** → **Copy tables…**). See [Fill the production database](/publish/production-data#fill-the-production-database).
 
     ```text
     The publish failed because the app never listened on its port. Make it bind 0.0.0.0 on $PORT, use the production start command, and republish.
@@ -400,7 +444,7 @@ A failed version never takes traffic. If an earlier version was serving, it keep
 </AccordionGroup>
 
 <Note>
-If you don't see the microphone, **Publish**, **Report a bug**, the Claude sign-in, **Continue with Microsoft** or **Continue with Google**, it isn't turned on for your Alpha. The same goes for "GitHub isn't set up on this server yet — ask whoever runs it." Ask your admin.
+If you don't see the microphone, **Publish**, **Report a bug**, the Claude sign-in or **Continue with Google**, it isn't turned on for your Alpha. The same goes for "GitHub isn't set up on this server yet — ask whoever runs it." Ask your admin.
 </Note>
 
 ## Frequently asked questions
@@ -422,10 +466,10 @@ If you don't see the microphone, **Publish**, **Report a bug**, the Claude sign-
     Yes. Deleting a session also deletes every app published from it, along with its address and its production database. What you pushed to GitHub stays, and so do [artifacts](/artifacts) saved from the session. To keep an app online, keep its session, and move the session into a group if you want it out of the way. See [Fork or delete a session](/sessions/fork-and-delete#delete-a-session).
   </Accordion>
   <Accordion title="Can I use my own domain?">
-    Not yet. Every published app gets an address of its own from Alpha. Where your Alpha has a domain of its own, the app also gets an address on it, the same for every app. You can't attach a domain you own. See [Where does my app live?](/publish/publish-your-app#where-does-my-app-live)
+    Yes, where your Alpha has custom domains turned on. Every published app gets an address of its own from Alpha, and you can connect a domain you own with one DNS record. Find your domains under **Account menu → Domains**. See [Custom domains](/publish/custom-domains).
   </Accordion>
   <Accordion title="Can I undo a delete?">
-    No. Alpha has no trash or archive, and **Delete** in the sidebar doesn't ask first. A reset can't be undone either.
+    No. Alpha has no trash or archive. **Delete** in the sidebar asks first, in **Delete session?**, but once you confirm, the session is gone. A reset can't be undone either.
 
     <Warning>
     Deleting a session removes its machine, its files, its published apps and their production data for everyone. Resetting the machine deletes every file on it, including unpushed work. Push to GitHub, or export the database, first.

@@ -1,24 +1,68 @@
 ---
 title: "Your account and settings"
 sidebarTitle: "Account and settings"
-description: "Sign in, get through the waitlist, find everything in the account menu, report a bug, and set your preferences, theme and memory."
+description: "Sign in with your Lyzr Account, get through the waitlist, find everything in the account menu, report a bug, and set your preferences, theme, memory and connected apps."
 ---
 
 import { appUrl, feedbackFiles } from '/snippets/limits.mdx';
 
-Your Alpha account holds your sessions, secrets, connections and preferences, and it follows you to any browser you sign in from. This page covers signing in to Alpha, the waitlist, the account menu, reporting a bug, the **Settings** page and the light and dark themes. What the agent remembers about you across sessions has a page of its own: [Memory](/account/memory). To have the agent run on your own ChatGPT or Claude plan, which is a separate sign-in, see [Usage, costs and your own plan](/account/usage-and-costs).
+Your Alpha account holds your sessions, secrets, connections and preferences, and it follows you to any browser you sign in from. This page covers signing in to Alpha with your Lyzr Account, the waitlist, the account menu, reporting a bug, the **Settings** page and the light and dark themes. What the agent remembers about you across sessions has a page of its own: [Memory](/account/memory). To have the agent run on your own ChatGPT or Claude plan, which is a separate sign-in, see [Usage, costs and your own plan](/account/usage-and-costs).
 
 ## Sign in to Alpha
 
-Alpha signs you in with an account you already have. The sign-in screen shows the Lyzr mark with "Alpha" written beside it, the line "A forward-deployed engineer that builds, runs and ships your apps and agents.", and two buttons: **Continue with Microsoft**, then **Continue with Google**. "by Lyzr" sits at the bottom of the screen. Each button goes straight to that provider's own account chooser and comes back to Alpha. Microsoft accepts work, school and personal accounts. There is no Alpha password to create or remember.
+Alpha signs you in with a **Lyzr Account**: with Google, or with an email and password. If you already have a Lyzr Account, use it. If not, you create one on the same screen. The sign-in screen shows the Lyzr mark with "Alpha" written beside it, the line "A forward-deployed engineer that builds, runs and ships your apps and agents.", and a card headed **Sign in with Lyzr Account**. "by Lyzr" sits at the bottom of the screen.
 
-{/* screenshot to capture: /images/account/signin-screen.png — The sign-in screen in the light theme: the written Alpha lockup, the tagline, Continue with Microsoft above Continue with Google, and by Lyzr at the bottom. */}
+| On the card | What it does |
+| --- | --- |
+| **Continue with Google** | Opens Google's account chooser in a window of its own. Pick your account there, and Alpha signs you in. The button reads "Opening…" meanwhile. |
+| **Email** and **Password**, then **Sign in** | Signs in with the email and password of your Lyzr Account. The eye button shows or hides the password, and "Caps Lock is on." warns you under the field. The button reads "Signing in…" while it checks. |
+| **Forgot password?** | Resets your password with a code sent by email. See [Reset your password](#reset-your-password). |
+| **New here? Create an account** | Opens **Create a Lyzr account**. See [Create a Lyzr Account](#create-a-lyzr-account). |
 
-A sign-in lasts 30 days from the moment you sign in. After that, Alpha shows the sign-in screen again. Within those 30 days, reloading the page opens Alpha at once, and signing in or out in one tab updates your other tabs too. When your sign-in ends, because it expired or you signed out in another tab, an open Alpha page switches to the sign-in screen by itself, without you sending anything.
+Once your Lyzr Account accepts you, the card reads "Signing you in…" and Alpha opens on the [home screen](/sessions/home-screen), or on the [waitlist](#if-you’re-on-the-waitlist).
 
 <Note>
-If you see only one of the two buttons, the other isn't turned on for your Alpha. If you see "Sign-in isn't available at this address." instead of any button, you've opened Alpha at an address its sign-in providers don't accept. Open it at its usual address, such as {appUrl}.
+If you don't see **Continue with Google**, it isn't turned on for your Alpha. If you see "Sign-in isn't available at this address." instead of the card, you've opened Alpha at an address where sign-in isn't set up. Open it at its usual address, such as {appUrl}.
 </Note>
+
+Alpha keeps you signed in for 30 days. After that, it shows the sign-in screen again. Within those 30 days, reloading the page opens Alpha at once, and signing in or out in one tab updates your other tabs too. Your sign-in also ends when you sign out of your Lyzr Account. When your sign-in ends, an open Alpha page switches to the sign-in screen by itself.
+
+### Create a Lyzr Account
+
+On the sign-in card, click **New here? Create an account**. The card turns into **Create a Lyzr account**.
+
+<Steps>
+  <Step title="Pick how you'll sign in">
+    Click **Sign up with Google** to use your Google account, and you're done. To use an email and password instead, fill in **Email**, **Password** ("At least 7 characters.") and **Confirm password**.
+  </Step>
+  <Step title="Pass the verification check">
+    Under the fields, a verification check runs. **Create account** stays greyed out until it passes. If it can't load, click "The verification check couldn't load. Try it again".
+  </Step>
+  <Step title="Create the account">
+    Click **Create account**. It reads "Creating your account…" while it works.
+  </Step>
+  <Step title="Verify your email">
+    The card reads **Check your email**: "We sent a verification link to …. Open it, then come back here." Open the link in the email, then click **I've verified my email**. **Send the email again** sends a new link, and **Use a different account** goes back to the sign-in card. If you open the link in another browser, that browser shows the sign-in card with "Email verified. Sign in to continue."
+  </Step>
+</Steps>
+
+**Already have an account? Sign in** takes you back to the sign-in card.
+
+Creating an account runs a check on your browser, and an ad blocker can stop it. The card then says "Couldn't verify this device. If an ad blocker is on, allow this site, then try again." Allow Alpha in your ad blocker, or turn the blocker off for this site, and try again. Signing in to an account you already have isn't affected.
+
+### Reset your password
+
+<Steps>
+  <Step title="Ask for a code">
+    On the sign-in card, click **Forgot password?**. Under **Reset your password** ("Enter your account's email and we'll send you a code."), type your **Email** and click **Send reset code**.
+  </Step>
+  <Step title="Set a new password">
+    The card reads **Enter your reset code**, with "If … has an account, a code is on its way." Type the **Code from the email** and a **New password** of at least 7 characters, then click **Set new password**. **Send the code again** sends another code.
+  </Step>
+  <Step title="Sign in">
+    The sign-in card comes back with "Password changed. Sign in with the new one."
+  </Step>
+</Steps>
 
 ## If you're on the waitlist
 
@@ -26,7 +70,7 @@ Your Alpha can be limited to a list of approved email addresses. If you sign in 
 
 ```mermaid
 flowchart LR
-  signin["Continue with Microsoft or Google"] --> listed{"Email on the list?"}
+  signin["Sign in with Lyzr Account"] --> listed{"Email on the list?"}
   listed -- yes --> home["Home screen"]
   listed -- no --> wait["Waitlist screen"]
   wait --> approve["An admin approves you"]
@@ -37,8 +81,6 @@ flowchart LR
 ```
 
 Under the line "An agent workbench with real machines.", the screen reads "Request received" and "You're on the waitlist", says the team has been told you're here, and shows the account you signed in with.
-
-{/* screenshot to capture: /images/account/waitlist-screen.png — Once an admin approves you, Check again takes you straight in. */}
 
 | What you do | What happens |
 | --- | --- |
@@ -58,25 +100,30 @@ Pick one and press **Continue**, or press **Skip**. Either way, the question doe
 
 ## Find everything in the account menu
 
-Click your name (or your email, if your account has no name) at the bottom of the sidebar to open the account menu. In guest mode the badge reads **Guest**. Each row opens the page or dialog that owns it.
-
-{/* screenshot to capture: /images/account/sidebar-account-menu.png — The account menu open above the account badge: Usage, Settings, Secrets, Setups, Sign in with ChatGPT/Claude, a divider, then Send feedback and Sign out. */}
+Click your name (or your email, if your account has no name) at the bottom of the sidebar to open the account menu. In guest mode the badge reads **Guest**. Lines split the menu into three parts: your pages, your preferences, then **Sign out**.
 
 | Row | What it opens | Learn more |
 | --- | --- | --- |
-| **Usage** | Your spend, by session and by model, at `/usage` | [Usage, costs and your own plan](/account/usage-and-costs) |
-| **Settings** | Your preferences, this device's theme and your memory, at `/settings` | [Below](#change-your-settings) and [Memory](/account/memory) |
-| **Secrets** | The **Secrets** page, at `/secrets`. It lists your **Global** secrets, which every session you own can read, your **Secret sets**, and **From setups shared with you** when someone shares a setup that has a set. The row's number counts your global secrets. | [Secrets](/secrets) and [Secret sets](/secrets#secret-sets) |
+| **Published** | Every app published from your sessions, at `/deployments`. The number counts them. | [See everything you've published](/publish/monitor#see-everything-you’ve-published) |
+| **Domains** | The **Domains** page: domains of your own for your published apps | [Custom domains](/publish/custom-domains#the-domains-page) |
+| **Secrets** | The **Secrets** page, at `/secrets`. It lists your **Global** secrets, which every session you own can read, your **Secret sets**, and **From setups shared with you** when someone shares a setup that has a set. The number counts your global secrets. | [Secrets](/secrets) and [Secret sets](/secrets#secret-sets) |
 | **Setups** | The **Setups** page, at `/setups`: your ready-made machines, and the ones shared with you | [Setups](/sessions/setups) |
-| **Sign in with ChatGPT/Claude** | "Use your own plan": a row each for ChatGPT and Claude, showing "Signed in" or "Not signed in" | [Usage, costs and your own plan](/account/usage-and-costs) |
-| **Send feedback** | The **Report a bug** panel, docked at the bottom of the screen | [Below](#report-a-bug-or-suggest-an-improvement) |
-| **Sign out** | Signs you out of Alpha in this browser | [Below](#sign-out) |
+| **Usage** | Your spend, by session and by model, at `/usage` | [Usage, costs and your own plan](/account/usage-and-costs) |
+| **Settings** | Your preferences, this device's theme, your memory and your connected apps, at `/settings` | [Below](#change-your-settings) |
+| **Appearance** | **Light**, **Dark** or **System**, with a check on the current one | [Light and dark](#light-and-dark) |
+| **Sign in with** | "Use your own plan": a row each for ChatGPT and Claude | [Usage, costs and your own plan](/account/usage-and-costs) |
+| **Support** | **Changelog** and **Documentation**, which open these docs in a new tab, and **Send feedback** | [Report a bug](#report-a-bug-or-suggest-an-improvement) |
+| **Sign out** | Signs you out of Alpha and your Lyzr Account in this browser | [Below](#sign-out) |
 
-The connected-accounts row reads **Sign in with ChatGPT** when your Alpha doesn't run Claude Code, and a dot on its icon means one of those plans is signed in. A line separates **Send feedback** and **Sign out** from the rows above.
+**Appearance**, **Sign in with** and **Support** open a list beside the menu when you rest the pointer on them. On a narrow screen, tap one and its list opens under it, inside the menu.
+
+The **Sign in with** row shows the ChatGPT and Claude logos, or ChatGPT's alone when your Alpha doesn't run Claude Code. A dot on its icon means one of those plans is signed in. In its list, the ChatGPT row names the signed-in account by its email and plan, such as `maya@harbor-sailing.com · plus`. The Claude row reads "Signed in" or "Not signed in".
 
 ### Sign out
 
-Open the account menu and choose **Sign out**. The page reloads to the sign-in screen, and your other tabs sign out with it. Your sessions keep running without you, so a turn in progress carries on and you can pick it up after signing in again.
+Open the account menu and choose **Sign out**. Alpha shows "Signing out…", then the sign-in screen, and your other tabs sign out with it. Signing out of Alpha also signs you out of your Lyzr Account in this browser. If your Lyzr Account can't be reached, the sign-in screen says "You're signed out of Alpha, but Lyzr Account couldn't be reached, so you're still signed in there." Click **Sign out of Lyzr Account** to try again, or **Continue to Alpha** to sign back in.
+
+Your sessions keep running without you, so a turn in progress carries on and you can pick it up after signing in again.
 
 <Warning>
 Signing out clears every unsent draft in the composers of this browser, on the home screen and in each session. Send or copy anything you want to keep first.
@@ -86,8 +133,8 @@ Signing out clears every unsent draft in the composers of this browser, on the h
 
 The report panel sends a description, and any screenshots or files you attach, to the team that runs Alpha. Open it in either of two places:
 
-- **Account menu → Send feedback**.
-- The bug icon (**Report a bug**) at the right of the workspace header, just before the files button. When the workspace is hidden, the same icon sits in the session header.
+- **Account menu → Support → Send feedback**.
+- The bug icon (**Report a bug**) at the right of the workspace header, between **Share** and the files button. When the workspace is hidden, the same icon sits in the session header.
 
 The panel docks at the bottom centre of the screen. It doesn't dim or block Alpha, so you can keep using the page, or take a screenshot of your own, while it's open. Drag it anywhere on screen.
 
@@ -107,33 +154,39 @@ The panel docks at the bottom centre of the screen. It doesn't dim or block Alph
     Images show as thumbnails and other files as chips with their names. Hover one and click its × to remove it. A report takes up to [{feedbackFiles}](/reference/limits); going over shows a message in red and adds nothing.
   </Step>
   <Step title="Send it">
-    Click **Send report**. The button reads "Sending" while it goes, and the panel closes once the report is in. If it fails, the error shows above the buttons and your report stays as it was, so you can send it again.
+    Click **Send**. A spinner replaces its label while the report goes, and the panel closes once the report is in. If it fails, the error shows above the buttons and your report stays as it was, so you can send it again.
   </Step>
 </Steps>
 
 **Minimize** (at the top right of the panel) shrinks it to a pill that reads "Press ⌘⇧4 on Mac, select the area and drag the screenshot here". Drop a file on the pill and the panel opens again with the file attached. Click the pill to expand it, or hover it for **Expand** and **Close**. Closing the panel keeps what you wrote and attached until you send it.
 
 <Note>
-If you don't see **Send feedback** in the account menu or the bug icon in the workspace header, reporting isn't turned on for your Alpha. It shows only to signed-in accounts.
+If you don't see **Send feedback** under **Support** in the account menu, or the bug icon in the workspace header, reporting isn't turned on for your Alpha. It shows only to signed-in accounts.
 </Note>
 
 ## Change your settings
 
-The **Settings** page has two sections, listed on the left: **General** and **Memory**. It opens on **General**. On a narrow screen the two sit in a row above the settings instead.
+The **Settings** page has three sections, listed on the left: **General**, **Memory** and **Connected apps**. It opens on **General**. On a narrow screen the three sit in a row above the settings instead.
 
 <Frame caption="Settings opens on General: new messages, theme and your work.">
   <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/account/settings-page.webp" alt="The Settings page in the light theme. General is selected in the list of sections on the left, with Memory below it. Under the General heading, one card holds three rows: New messages, with the line While the agent works. ↵ sends this way, ⌃ ↵ the other. and a select set to Queue; Theme, with the line On this device and a select set to Light; and What best describes your work?, with a select set to Not set." />
 </Frame>
 
-**General** holds three settings. **New messages** and your work are saved to your account, so they follow you to every device and browser. **Theme** is kept on this device only.
+**General** holds five settings. All but **Theme** are saved to your account, so they follow you to every device and browser. **Theme** is kept on this device only.
 
 | Setting | Choices | What it changes |
 | --- | --- | --- |
 | **New messages** | **Queue** (default): "Waits its turn: the agent finishes what it's doing, then picks this up next." **Steer**: "Goes to the agent right away and redirects it mid-task, no restart." | What <kbd>Enter</kbd> does when you send a message while the agent is still working. <kbd>⌘</kbd> <kbd>Enter</kbd> always sends the other way (Ctrl on Windows and Linux). |
+| **Fold finished turns** | On or off (default) | When it's on, a finished turn shows its final reply, and the work behind it folds into one **Worked for …** row that you click to open. See [Follow the agent's work](/chat/transcript). |
+| **Default sandbox size** | The machine sizes your Alpha offers, each named with its processors and memory. It shows your Alpha's default size until you pick one. | The size new sessions and setups start at, unless you pick another for one of them. A session keeps its size for life. See [Choose a size](/sessions/machines#choose-a-size) for what the sizes mean. |
 | **Theme** | **System** (default), **Light** or **Dark** | Alpha's colours on this device. **System** follows your computer's light or dark mode. See [Light and dark](#light-and-dark). |
 | **What best describes your work?** | One of the roles from the first visit. It reads **Not set** until you pick one. | Your answer to the first-visit question. |
 
-**Memory** lists the notes the agent keeps about you and your repositories across sessions. There you search, edit, pin and delete them, and turn memory off with **Remember across sessions**. See [Memory](/account/memory).
+If you don't see **Default sandbox size**, your Alpha doesn't offer a choice of sizes.
+
+**Memory** shows the pages the agent keeps about you and your repositories across sessions. There you read, edit and delete them, import memory from another AI, and turn memory off with **Remember across sessions**. See [Memory](/account/memory).
+
+**Connected apps** lets an outside agent, such as Claude Code, use your Alpha. Its **MCP server** row reads "Add this address to Claude, ChatGPT, Cursor or another MCP client to use your Alpha from there.", with the address and **Copy address**. Below it, each app you've connected shows its name, where it connects from, the day you connected it and the permissions you gave it, with **Disconnect**. With none, it reads "No apps connected yet." See [See and disconnect connected apps](/integrations/use-alpha-from-other-agents#see-and-disconnect-connected-apps).
 
 To choose between queueing and steering for a particular message, see [Queue, steer or stop](/chat/queue-and-steer). Choices that belong to one session, such as the agent, model and effort, are set in the composer, not here.
 
@@ -143,6 +196,7 @@ Alpha comes in a light theme and a dark theme. Until you choose, it follows your
 
 | Where | What it does |
 | --- | --- |
+| **Account menu → Appearance** | Pick **Light**, **Dark** or **System**. A check marks the current one. |
 | The switch at the top right of the [home screen](/sessions/home-screen) | One click flips between light and dark. It shows a moon in the light theme (**Dark mode**) and a sun in the dark one (**Light mode**). Flipping back to the theme your computer uses returns you to **System**, so Alpha follows your computer again. |
 | **Settings → General → Theme** | Pick **System**, **Light** or **Dark**. |
 
@@ -152,26 +206,24 @@ Your choice is kept in this browser on this device, not on your account, so a ph
 
 Some Alphas run in guest mode. There is no sign-in screen: each browser gets its own guest identity, the account badge reads **Guest**, and there is no **Sign out** row. Sharing a session with specific people isn't available, because there are no account emails to share with.
 
-If that Alpha later switches to accounts, the first time you sign in from the same browser your guest work moves to your account in one step. That covers your sessions and their published apps, your global secrets (including keys you pasted for integrations), your GitHub connection, your Claude sign-in and the agent's [memory](/account/memory) of you. Your ChatGPT sign-in doesn't move, so sign in to it again from **Sign in with ChatGPT/Claude**. Setups you saved as a guest don't move either, and stop showing in your list.
-
 ## Sign-in messages
 
-When a Google or Microsoft sign-in doesn't complete, Alpha brings you back to the sign-in screen with the reason in red above the buttons. On an Alpha that signs you in with Google directly, the reason appears instead on a plain page under "Couldn't sign in with Google.", with a **Back to Alpha** link.
+When something stops you signing in, the sign-in card shows the reason in red above the fields. Some messages come from your Lyzr Account itself, such as a wrong password, and appear the same way.
 
 | Message | What it means | What to do |
 | --- | --- | --- |
-| "sign-in was cancelled" | You backed out on the Google or Microsoft page. | Press the button again. |
-| "sign-in didn't complete — try again" | The provider returned an error. | Try again. If it repeats, ask your admin. |
-| "this sign-in link expired or was already used — try again" | The sign-in took too long, or you reused an old tab. | Start again from the sign-in screen. |
-| "this sign-in doesn't match the one started here — try again" | The sign-in was started in another tab or browser. | Start again in this tab. |
-| "Google hasn't verified this account's email address" | Google can't vouch for the address. | Verify the address with Google, or use another account. |
-| "Microsoft couldn't confirm that &lt;email&gt; belongs to this account" | Microsoft didn't confirm the address. | Use another account, or ask your admin. |
-| "Google didn't share an email address for this account" (or "Microsoft didn't…") | The provider sent no address, and Alpha needs one. | Use an account with an email address. |
-| "this Alpha server is invite-only — &lt;email&gt; isn't on its allowed list" | Your address isn't approved, and this Alpha has no waitlist. You see it on the direct Google sign-in page. | Ask an admin to add you, or sign in with an approved address. |
-| "the sign-in service can't be reached right now — try again in a moment" | The sign-in service is down. | Wait a moment and try again. |
-| "sign-in is unavailable right now — try again in a moment" | Alpha couldn't start or check the sign-in. | Wait a moment and try again. |
-| "Sign-in isn't available at this address." | You opened Alpha at an address its sign-in providers don't accept, so no button is shown. | Open Alpha at its usual address, such as {appUrl}. |
-| "Can't reach the Alpha server." with **Retry** | Alpha didn't answer when the page loaded. | Alpha keeps retrying by itself. Press **Retry**, or check your connection. |
+| "Enter a valid email address.", "Enter your password.", "Password must be at least 7 characters long." or "Passwords don't match." | A field needs fixing. | Fix the field and send again. |
+| "Couldn't reach Lyzr Account. Check your connection and try again." | Your browser couldn't reach the sign-in service. | Check your connection and try again. |
+| "Too many attempts. Wait a minute, then try again." | Several tries in a row. | Wait a minute, then try again. |
+| "The verification check didn't pass. Complete it again." | The check on the **Create a Lyzr account** card failed. | Let the check run again, then click **Create account**. |
+| "Couldn't verify this device. If an ad blocker is on, allow this site, then try again." | An ad blocker stopped the browser check that creating an account needs. | Allow Alpha in your ad blocker, or turn it off for this site, then try again. Or create the account in another browser. |
+| "Creating an account with a password isn't set up for this address yet. Sign up with Google instead." | Email and password sign-up isn't available where you opened Alpha. | Click **Sign up with Google**. |
+| "This link has expired or was already used. Sign in to get a new one." | You opened an old or used verification link. | Sign in, then click **Send the email again** on **Check your email**. |
+| "Verify your email with Lyzr Account, then sign in again" or "Confirm your email with the link Lyzr Account sent you, then try again" | Your Lyzr Account's email isn't verified yet. | Open the verification email, then click **Try again**. |
+| "Alpha couldn't finish signing you in. Try again." | Your Lyzr Account accepted you, but Alpha couldn't open your account. | Click **Try again**, or **Sign out of Lyzr Account** to start over. |
+| "Sign-in isn't set up for this address yet." or "Sign-in isn't available at this address." | You opened Alpha at an address where sign-in isn't set up. | Open Alpha at its usual address, such as {appUrl}. |
+| "Something went wrong. Try again." | The sign-in failed for an unknown reason. | Try again. If it repeats, report it. |
+| "Can't reach the Alpha server" with **Retry** | Alpha didn't answer when the page loaded. | Alpha keeps retrying by itself. Press **Retry**, or check your connection. |
 
 For problems after you're signed in, see [Troubleshooting and FAQ](/reference/troubleshooting).
 
