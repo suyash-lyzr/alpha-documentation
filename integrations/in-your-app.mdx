@@ -41,26 +41,27 @@ The key appears in two places. Both show the same key for the open session.
 
 <Tabs>
   <Tab title="Secrets tab">
-    In a session, open the workspace's **+** menu and choose **Secrets**. **This session's key** sits in a column at the right, headed **This session**, beside the session's [secrets](/secrets). When the workspace is narrow, the column moves below the secrets. The tab is for the session's owner <Badge>Owner only</Badge>. Viewers of a [shared session](/sharing) don't get it.
+    In a session, open the workspace's **+** menu and choose **Secrets**. Under the session's [secrets](/secrets), click **Set by Alpha** · 2, which starts folded. It reads "Every shell and live app already has these, so your app can use the integrations you connected in Alpha. Copy them only to run the app outside Alpha." The tab is for the session's owner <Badge>Owner only</Badge>. Viewers of a [shared session](/sharing) don't get it.
   </Tab>
   <Tab title="Integrations">
-    Open **Integrations** in the sidebar, then **Connectors → Built in → Alpha tools**. Its detail explains the built-in, shows the same key, and lists both variables under **What the agent gets**. With no session open, it reads "Open a session to see the key its app and agents use."
+    Open **Integrations** in the sidebar, then **Connectors → Built in → Alpha tools**. Its detail explains the built-in, shows the same key in a card titled **This session's key**, and lists both variables under **What the agent gets**. With no session open, it reads "Open a session to see the key its app and agents use."
   </Tab>
 </Tabs>
 
 {/* screenshot to capture: /images/integrations/alpha-tools-builtin-panel.png — Alpha tools is a built-in, so there is nothing to connect. Its panel carries the same key card. */}
 
-The card has two rows, named after the variables your app reads: `ALPHA_TOOLS_URL`, your Alpha's address for tools, and `ALPHA_TOOLS_API_KEY`, the session's key, masked until you reveal it.
+Both have two rows, named after the variables your app reads: `ALPHA_TOOLS_URL`, your Alpha's address for tools, and `ALPHA_TOOLS_API_KEY`, the session's key, masked until you reveal it.
 
-| Control | What it does |
-| --- | --- |
-| Copy icon on a row | Copies that value, shown or not. The tooltips read "Copy the URL" and "Copy the key". |
-| **Reveal** / **Hide** | Shows the start and end of the key, or masks it again. |
-| **Copy .env lines** | Copies both variables as two `.env` lines, `ALPHA_TOOLS_URL=…` and `ALPHA_TOOLS_API_KEY=…`. The button reads **Copied** afterwards. |
-| **Rotate** | Replaces the key at once, with no confirmation. The new key is shown and the button reads **Rotated ✓** for a moment. See [Rotate the key](#rotate-the-key). |
+| In the Secrets tab | In Integrations | What it does |
+| --- | --- | --- |
+| **Copy name** | | Copies the variable's name. |
+| **Copy value** | Copy icon on a row ("Copy the URL", "Copy the key") | Copies that value, shown or not. |
+| **Reveal** / **Hide** on the key | **Reveal** / **Hide** | Shows the key, or masks it again. |
+| | **Copy .env lines** | Copies both variables as two `.env` lines, `ALPHA_TOOLS_URL=…` and `ALPHA_TOOLS_API_KEY=…`. The button reads **Copied** afterwards. |
+| **Rotate key** (tooltip "Rotating stops every copied key; live apps need a republish.") | **Rotate** | Replaces the key at once, with no confirmation, and shows the new key. In Integrations the button reads **Rotated ✓** for a moment. See [Rotate the key](#rotate-the-key). |
 
 <Frame caption="The key stays masked until you click Reveal.">
-  <img width="313" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/integrations/tools-key-card.webp" alt="The card This session's key under THIS SESSION, with rows ALPHA_TOOLS_URL https://alpha.example.com/tools and ALPHA_TOOLS_API_KEY masked as dots, each with a copy button, and the buttons Reveal, Copy .env lines and Rotate." />
+  <img width="313" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/integrations/tools-key-card.webp" alt="The card This session's key, with rows ALPHA_TOOLS_URL https://alpha.example.com/tools and ALPHA_TOOLS_API_KEY masked as dots, each with a copy button, and the buttons Reveal, Copy .env lines and Rotate." />
 </Frame>
 
 ## Run your app outside Alpha
@@ -69,7 +70,7 @@ When you download or push an app and run it on your own machine or host, it no l
 
 <Steps>
   <Step title="Copy the lines">
-    Under **This session's key**, click **Copy .env lines**.
+    In **Integrations → Alpha tools**, click **Copy .env lines** under **This session's key**. Or, in the **Secrets** tab under **Set by Alpha**, copy each variable's name and value with **Copy name** and **Copy value**, and write them as `NAME=value` lines.
   </Step>
   <Step title="Paste them into the app's .env">
     Add them, as they are, to the `.env` file the app loads at startup. The app's code reads `ALPHA_TOOLS_URL` and `ALPHA_TOOLS_API_KEY`. The address points at your Alpha, so the place you run the app must be able to reach it.
@@ -83,13 +84,13 @@ When you download or push an app and run it on your own machine or host, it no l
 
 ## Rotate the key
 
-**Rotate** issues a new key for this session and retires the old one at once. Every copy of the old key fails its next call, wherever it lives. It can't be undone, and the old key never works again.
+**Rotate key** in the **Secrets** tab, or **Rotate** in **Integrations**, issues a new key for this session and retires the old one at once. Every copy of the old key fails its next call, wherever it lives. It can't be undone, and the old key never works again.
 
 <Warning>
 Rotate as soon as the key leaks: pasted into a message, committed to a repository or sent to someone. Anyone holding it can call every app and MCP server you connected until you do.
 </Warning>
 
-| Where the old key was | What happens after **Rotate** |
+| Where the old key was | What happens after you rotate |
 | --- | --- |
 | The session's machine | The session gets the new key at once, and so does the agent, after its current turn if one is running. An app already running in the Preview keeps the old key until it restarts. |
 | A published app | Its calls fail until you [republish it](/publish/manage#republish-your-changes). Republishing sets the new key. |

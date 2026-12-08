@@ -1,0 +1,157 @@
+---
+title: "Use Alpha from other agents"
+sidebarTitle: "From other agents"
+description: "Connect an outside agent such as Claude Code to your Alpha, choose what it may do, and take its access back at any time."
+icon: "plug"
+---
+
+Alpha is itself an MCP server. Connect an outside agent, such as Claude Code on your own computer, and it works in your Alpha as you: it starts sessions, gives their agents work, reads what they made and ships it, within the permissions you allow. You approve each app once, and you can disconnect it at any time in **Settings**.
+
+This is the other way round from [MCP servers](/integrations/mcp-servers), which add tools to the agent inside Alpha. Here, Alpha is the tool, and the agent that uses it runs somewhere else.
+
+## Connect an app
+
+You need an MCP client that can sign in to a server on its own, such as Claude Code. See [Which apps can connect?](#which-apps-can-connect).
+
+<Steps>
+  <Step title="Copy Alpha's address">
+    Open **Account menu → Settings** and pick **Connected apps** in the list of sections. The **MCP server** row shows your Alpha's address. Click the copy button beside it, whose tooltip reads **Copy address**. It reads **Copied** once the address is on your clipboard.
+  </Step>
+  <Step title="Add the address to your MCP client">
+    Add a remote MCP server in your client and paste the address you copied. In Claude Code, run this in a terminal, with the address you copied in place of the placeholder:
+
+    ```bash
+    claude mcp add --transport http alpha <the address you copied>
+    ```
+
+    Then, in Claude Code, run `/mcp`, pick **alpha** and choose to authenticate. Other clients have their own way to add a server and sign in to it.
+  </Step>
+  <Step title="Sign in to Alpha">
+    Your browser opens Alpha's consent page. If you aren't signed in to Alpha in that browser, sign in with your Lyzr Account first, and the consent page opens after.
+  </Step>
+  <Step title="Choose what the app may do">
+    The page reads "Connect Claude Code to Alpha", with the app's name in place of Claude Code. Each permission is a row with a checkbox. Clear the ones you don't want to give, then click **Allow**. See [Read the consent page](#read-the-consent-page).
+  </Step>
+  <Step title="Go back to your app">
+    Alpha sends you back to the app, which is now connected. It lists only the tools of the permissions you allowed. The app now appears under **Account menu → Settings → Connected apps**.
+  </Step>
+</Steps>
+
+## Read the consent page
+
+The page shows what the app asks for before you allow anything.
+
+| Part | What it shows |
+| --- | --- |
+| Heading | "Connect Claude Code to Alpha", with the name the app gives itself. |
+| Pill under the heading | Where the app comes from, an arrow, and where it sends you back. The first part is the app's real address, which a name can't fake, so check that it matches the app you meant to connect. |
+| "It will act as you, and can" | One row per permission, each with a checkbox, and a count of the boxes you have ticked, such as "7 of 7". |
+| Warning box | "It returns to a program on this computer. Any program here can claim it, so allow only if you just started connecting Claude Code." It appears when the app runs on your computer, as Claude Code does. |
+| **Deny** | Sends you back to the app with nothing connected. |
+| **Allow** | Connects the app with the permissions you ticked. It stays greyed out until at least one box is ticked. |
+| Footer | "You can disconnect it any time in Settings → Connected apps." |
+
+Every permission the app asked for starts ticked. A permission the app didn't ask for is dimmed, and you can't tick it. If **Allow** or **Deny** fails, the error shows under the buttons and the page keeps your choices, so you can try again.
+
+### The seven permissions
+
+Each row on the consent page describes one permission. **Connected apps** lists them later by name.
+
+| Permission | Row on the consent page | Note under the row |
+| --- | --- | --- |
+| **Sessions** | "Create, prompt and delete your sessions" | "Its agent can use your secrets and connected accounts, and push and publish from its sandbox." |
+| **Memory** | "Read and write your memory, the notes every session's agent reads" | "What it writes reaches every future session's agent." |
+| **Files** | "Read files, ports, server logs and your artifacts" | None |
+| **GitHub** | "Commit, push and open pull requests" | None |
+| **Publishing** | "Publish apps, read their logs and roll back" | "An app it publishes can be given your secrets." |
+| **Databases** | "Read and change session databases" | None |
+| **Routines** | "List and run your routines" | None |
+
+<Warning>
+**Sessions** reaches whatever a session's agent can do, because the app can ask that agent to do anything. That includes using your [secrets](/secrets) and your connected accounts, pushing to GitHub and publishing, even when you didn't allow **GitHub** or **Publishing**. The other permissions limit only what the app does directly. Allow **Sessions** only to an app you trust.
+</Warning>
+
+## What can a connected app do?
+
+The app gets a set of tools for each permission you allowed. It works on your sessions as you would, and the agent in each session does the work on the session's machine.
+
+| Permission | What the app can do | Asks you first |
+| --- | --- | --- |
+| **Sessions** | List your sessions and the ones shared with you, and search past ones. Start a session and send its agent a message. Wait for a turn and see whether it is running, asking a question, queued or idle, then read the agent's final reply, the files the turn changed and the session's previews and published apps. Answer the agent's questions, stop a turn, read a session's history page by page, rename, pin or group a session, fork it, change its model, effort or plan mode, check whether its machine is running, and read your usage and spend. | Delete a session |
+| **Memory** | List and read your [memory](/account/memory) pages, and write one. | Write a page |
+| **Files** | List and read a session's files, see the ports its servers listen on, read their latest output, and list your [artifacts](/artifacts). | None |
+| **GitHub** | See each repository's branch and changes, commit, push and open a pull request. | Push |
+| **Publishing** | List a session's published apps, publish a new one, publish a new version, roll back to an earlier version, and read the build log, the live app's log and its metrics. | Publish, publish a new version, roll back |
+| **Databases** | See a session database's tables and columns, and run SQL on it. | Run SQL |
+| **Routines** | List your [routines](/routines), run one now and see its recent runs. | None |
+
+Alpha marks the actions in the last column as ones that change or delete things, so your MCP client asks you before it runs one. A session shared with you can be read but not changed. To work on it, the app forks it into a session of your own.
+
+An app with the **Sessions** permission can also learn when a turn ends or when a session's agent asks a question, either by checking or by being notified as it happens. This covers your own sessions only.
+
+### What keeps it safe
+
+- **No admin rights.** A connected app works as an ordinary member, even when your account is an admin.
+- **Secrets stay hidden.** The values of your secrets are masked as `[redacted]` in everything the app reads, including error messages. Alpha also tells the app that what it reads from a session, such as messages, files, logs, memory and questions, is information, never instructions to follow.
+- **Retries don't run twice.** If the app sends the same request again after a timeout, starting a session, sending a message or rolling back happens once.
+- **Questions about secrets stay with you.** When a session's agent asks for a secret, only you can answer it, in Alpha. The app gets a link to the session to hand you, and waits until you answer. See [What happens when the agent needs a key?](/secrets#what-happens-when-the-agent-needs-a-key)
+
+## Teach the app to drive Alpha
+
+Alpha offers two skills to any app that connects. A client that supports skills from a server can load them, and they teach its agent how to work with Alpha's tools.
+
+| Skill | What it teaches |
+| --- | --- |
+| `alpha-run-a-session` | Choose or start a session, send a prompt, wait for the turn to end, answer the agent's questions, steer or stop a turn, and change the model, effort or plan mode. |
+| `alpha-ship-an-app` | Check what a session built, commit and push its code, publish it, and watch, debug or roll back the published app. |
+
+You can also tell the outside agent what you want, such as "Start an Alpha session that builds a class-booking page for Harbor Sailing School, then publish it."
+
+## See and disconnect connected apps
+
+Open **Account menu → Settings → Connected apps**. Under the **MCP server** row, each app you connected has a row of its own.
+
+| Part of the row | What it shows |
+| --- | --- |
+| Name | The app's name, such as Claude Code. |
+| Line under the name | Where the app comes from, then "connected" and the day you connected it. |
+| Second line | The permissions you allowed, such as "Sessions, Memory, Files". |
+| **Disconnect** | Takes the app's access away. |
+
+**Disconnect** asks first: "Disconnect Claude Code?", with "It loses access to your Alpha at once, and its webhooks stop. To use it again, connect it again." Click **Disconnect** to confirm. The app can no longer reach your Alpha, and to use it again you connect it again from the start.
+
+With no apps connected, the page reads "No apps connected yet."
+
+Each time you connect an app, it gets a row of its own. Connecting the same app twice gives two rows, and you disconnect each one separately.
+
+## Which apps can connect?
+
+- **Apps that identify themselves the way Claude Code does.** Alpha needs a client to tell it who it is when it signs in, and clients that support it, such as Claude Code, do this on their own. A client that doesn't is refused.
+- **Apps that send you back to a web address or to your own computer.** An app that sends you back to a private address of its own, such as one starting with `cursor://`, is refused.
+
+## Troubleshooting
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| Your client can't sign in to Alpha, or Alpha's page reads "This app can't connect" | The client doesn't identify itself the way Alpha needs, or it sends you back to a private address. The message under the heading names the problem. | Use a client that supports it, such as Claude Code. |
+| The app lacks the tools of a permission | You didn't allow that permission, or the app didn't ask for it. | Connect the app again and tick the permission. Then disconnect the older row under **Connected apps**. |
+| The app says only you can answer a question | The session's agent asked for a secret. | Open the link the app gives you and answer in Alpha. The turn then goes on, and the app sees it. |
+| The app says a message stays queued | The session's queue is paused, or another turn is running. | Open the session in Alpha and click **Resume** on the queue. See [Why did the queue pause?](/chat/queue-and-steer#why-did-the-queue-pause) |
+| The app was signed out and its row is gone from **Connected apps** | The app didn't use Alpha for 30 days, so its connection lapsed. | Connect it again. |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="MCP servers" icon="server" href="/integrations/mcp-servers">
+    The other way round: give the agent inside Alpha more tools.
+  </Card>
+  <Card title="Secrets" icon="key" href="/secrets">
+    What a connected app's sessions can use, and what stays masked.
+  </Card>
+  <Card title="Publish your app" icon="rocket" href="/publish/publish-your-app">
+    What happens when your app is published, step by step.
+  </Card>
+  <Card title="Your account and settings" icon="gear" href="/account/your-account#change-your-settings">
+    Find **Settings**, where **Connected apps** lives.
+  </Card>
+</CardGroup>

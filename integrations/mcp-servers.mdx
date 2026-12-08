@@ -8,6 +8,8 @@ import { PromptCard } from '/snippets/prompt-card.jsx';
 
 An MCP server is a plug-in that hands the agent a set of tools, such as "search Linear issues" or "fetch the current docs for this library". Alpha runs two kinds. A **remote** server is hosted on the web by its maker. A **local** server is a command that starts inside every session's machine. Both live in **Integrations**, on the **MCPs** tab, and whatever you add there works in every session you own. To sign in to an app such as Gmail or Slack instead, see [Connect an app](/integrations/connect-apps). To call your remote servers from the app the agent builds, see [Use integrations in your app](/integrations/in-your-app).
 
+This page covers MCP servers that the agent inside Alpha uses. To go the other way, and let an outside agent such as Claude Code use your Alpha as its MCP server, see [Use Alpha from other agents](/integrations/use-alpha-from-other-agents).
+
 <Frame caption="MCPs → Remote lists the hosted servers your Alpha offers, and Add server adds your own.">
   <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/integrations/integrations-page-mcps-remote.webp" alt="The Integrations page, under a dark banner reading Integrations and Sign in once and build with it across your sessions, apps and agents. above two rows of app marks. Below, the tabs Connectors, MCPs and Connected, MCPs selected, sit beside a search box and the All auth and All categories filters. The MCPs sub-tabs read Remote 17 and Local 3, Remote selected, with Refresh and Add server at the right. Cards in two columns list hosted servers such as Apollo, Calendly, Clay, ElevenLabs, Exa and Firecrawl, then HubSpot and Linear, each with its mark, a category such as Business tools, a one-line description, a Remote MCP badge and an OAuth or No auth badge, and a Sign in or Connect button." />
 </Frame>
@@ -43,7 +45,7 @@ The **Local** catalog has three servers. None needs a key.
 | Server | What it gives the agent |
 | --- | --- |
 | **Context7** | "Current, version-specific docs for any library", fetched for the libraries the project uses, so the agent works from current APIs. A `CONTEXT7_API_KEY` secret raises its rate limit. |
-| **Memory** | "A knowledge graph the agent keeps between turns", kept in the session, so facts about the project survive compaction. Each session keeps its own graph. For notes that carry across sessions, the agent uses your account's [memory](/account/memory), which needs no server. |
+| **Memory** | "A knowledge graph the agent keeps between turns", kept in the session, so facts about the project survive compaction. Each session keeps its own graph. For what carries across sessions, the agent uses your account's [memory](/account/memory), which needs no server. |
 | **Sequential thinking** | "A scratchpad for step-by-step problem solving", for working through a hard problem in revisable steps before acting. |
 
 New tools reach a session with its next message. If the agent is in the middle of a turn, they arrive when that turn ends.
