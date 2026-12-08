@@ -42,8 +42,6 @@ The **Filter** operators:
 
 Changes in the grid aren't written one cell at a time. They're staged, then saved together in one transaction, so a save either applies completely or not at all.
 
-{/* screenshot to capture: /images/workspace/database-grid-editing.png — Three staged changes, each marked in the grid. Nothing reaches the database until you save. */}
-
 | To | Do this |
 | --- | --- |
 | Change a cell | Double-click it, or select it and press <kbd>Enter</kbd>. Type, then press <kbd>Enter</kbd> or <kbd>Tab</kbd>, or click outside, to keep the edit. <kbd>Shift</kbd><kbd>Enter</kbd> adds a line break. <kbd>Esc</kbd> cancels. |
@@ -105,7 +103,7 @@ SQL in a session's database runs with full rights over it, and on a production d
 
 ## What if the database has no tables?
 
-A database with no tables says "No tables in" followed by the database's name, with "Ask the agent to create your schema — it already has DATABASE_URL — or write the SQL yourself." **Open SQL** takes you to the editor. The agent is usually the faster route, because it writes the migration into your app's code as well.
+A database with no tables says "No tables in" followed by the database's name, with "Ask the agent to create your schema, or write the SQL yourself." The table list on the left stays empty. **Open SQL** takes you to the editor. A production database with no tables says "Production starts empty. The app's migrations fill it, or push the session's database from the Publish tab." instead. The agent is usually the faster route, because it writes the migration into your app's code as well.
 
 <PromptCard label="Try this">
 
@@ -119,7 +117,7 @@ Alpha will:
 
 1. Write a migration file in your app's code and run it against the session's database.
 2. Insert sample rows, so the **Data** view has something to show.
-3. Tell you which tables it created. If the Database tab was already open, click **Refresh tables and rows** under the table list to see them.
+3. Tell you which tables it created. To see them, pick **+** → **Database** in the workspace, or, if the tab is already open, click **Refresh tables and rows** under the table list.
 
 <Note>
 The Database tab is for the session's owner. [People you share the session with](/sharing) don't see it. The same three views also open on a published app's production database, chosen in the database picker; saves and SQL there change your live app's data. See [Production database and sign-in](/publish/production-data).

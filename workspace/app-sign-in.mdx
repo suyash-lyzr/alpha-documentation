@@ -8,9 +8,15 @@ import { PromptCard } from '/snippets/prompt-card.jsx';
 
 App sign-in gives the app you're building real user accounts, with Google or email and password, sign-up and password reset. Alpha runs the sign-in service, so you don't register an app with Google or paste any keys. The **+** menu calls it **Sign-in** and the tab is called **Auth**. To sign in to Alpha itself, see [Your account and settings](/account/your-account).
 
-{/* screenshot to capture: /images/workspace/auth-setup-hero.png — Before anyone has signed in, the Auth tab, headed Sign-in, offers one thing to do in its header: Set up with agent. The Connection column sits at the right. */}
+The **Auth** tab is headed **Sign-in**, with a badge that reads **On** once sign-in is on for your app, or **Off** before. Under the heading, one line says what it does: "People can create an account and sign in to your app with Google or email." when it's on, and "A ready-made login page with Google or email, so people can create accounts in your app." before.
 
-The **Auth** tab is headed **Sign-in**. Before anyone has signed in, its header offers **Set up with agent**. After that, the tab lists everyone who has signed in, under **Users**, with the **Connection** column beside them, or below them on a narrow workspace. While the tab is in front, the right of the tab strip shows the number of users, such as "3 users", and **Refresh**.
+| Part of the tab | What it holds |
+| --- | --- |
+| **Connection details** (header) | Opens a side panel with your app's sign-in settings. See [How does sign-in work?](#how-does-sign-in-work) |
+| **Try sign-in** (header) | Brings the [Preview](/workspace/preview) to the front, so you can sign up and sign in the way your users would. Shown once sign-in is on. |
+| **Users** | Everyone who has signed in to this app, with their count, in a table with search, a sign-in method filter, **Refresh** and **Download as CSV**. |
+
+Before anyone has signed in, **Users** reads "No one has signed in yet", with "Once sign-in is set up, every account shows up here." and "Try it yourself from the Preview tab.", and offers **Set up with agent**.
 
 ## Turn on sign-in
 
@@ -36,7 +42,7 @@ You can also start from the workspace:
 | Where | What happens |
 | --- | --- |
 | **+** → **Sign-in** | Alpha registers the app. A starting **Auth** tab, with the tooltip "Registering the app for sign-in…", shows until it's done, then the tab opens. Your app has no login screens yet. |
-| **Set up with agent** in the **Auth** tab's header | Sends "Add user sign-in to my app." to the agent. The button shows until the first person signs in. While a turn is running, it's greyed out with "The agent is busy — ask once it is done". |
+| **Set up with agent** in the **Auth** tab | Sends "Add user sign-in to my app." to the agent. The button shows under **Users** until the first person signs in. While a turn is running, it's greyed out with "The agent is busy — ask once it is done". |
 
 Ask for sign-in only in apps that need accounts. Once it's on, sign-in has no off switch. Closing the tab ("Close the Auth tab (sign-in stays on)") only hides it, and your users can still sign in.
 
@@ -53,17 +59,15 @@ Where people sign in depends on what you're building:
 
 Your app's own sign-up and forgot-password forms also go through Alpha, which creates the accounts and sends the reset emails.
 
-Your app's sign-in settings are already available to the agent, and it wires them into your app. You rarely need them, but they're in the **Auth** tab's **Connection** column. Each has a **Copy** button, and the secret stays masked until you click **Reveal**.
+Your app's sign-in settings are already available to the agent, and it wires them into your app. You rarely need them, but **Connection details** in the **Auth** tab's header shows them in a side panel: "For developers. Your app uses these to connect to sign-in." Each has a **Copy** button, and the secret stays masked until you click **Reveal**.
 
-{/* screenshot to capture: /images/workspace/auth-connection-details.png — The Connection column beside the users: Issuer, Client ID and the masked Client secret, with Reveal and Copy. The agent already has all three values. */}
-
-| In the tab | What it is |
+| In the panel | What it is |
 | --- | --- |
 | **Issuer** | The sign-in service's address. |
 | **Client ID** | Your app's id with the sign-in service. One per session. |
 | **Client secret** | Proves a request comes from your app's server. |
 
-A line under them names the variables your app reads these from, each starting with `ALPHA_`. A published app gets the same ones.
+A line under them names the variables your app reads these from in this session, each starting with `ALPHA_`. A published app gets the same values.
 
 Sign-in works on the app's preview addresses and, once published, on its own addresses. The agent sets it up so the same app works at each of them, without hard-coding any one address.
 
@@ -73,34 +77,42 @@ The client secret works like a password for your app. Don't paste it into a mess
 
 ## Test sign-in in the Preview
 
-Sign up in the [Preview](/workspace/preview) the way your users would. Email and password stay inside the frame. Google's page refuses to be framed, so the Preview opens it in a window of its own, and the app picks up when you finish there. See [Sign in through another site](/workspace/preview#sign-in-through-another-site).
-
-{/* screenshot to capture: /images/workspace/auth-preview-login.png — Harbor's sign-in page is the app's own, framed in the Preview. */}
+Click **Try sign-in** in the **Auth** tab's header, or open the [Preview](/workspace/preview), and sign up the way your users would. Email and password stay inside the frame. Google's page refuses to be framed, so the Preview opens it in a window of its own, and the app picks up when you finish there. See [Sign in through another site](/workspace/preview#sign-in-through-another-site).
 
 If sign-in loops back to the sign-in page, or you're signed out on every reload, open the app with the Preview's **Open in new tab** button ("Open in new tab (login cookies work there)"). Cookies there behave as in any browser tab.
 
-Each person appears in the **Auth** tab after their first sign-in. The list refreshes by itself while the tab is on screen. Click **Refresh**, at the right of the tab strip, to read it now.
+Each person appears in the **Auth** tab after their first sign-in. The list refreshes by itself while the tab is on screen. Click **Refresh**, beside the search box, to read it now.
 
 ## Manage your app's users
 
-The **Users** list shows everyone who has signed in to this app, most recent sign-in first. Opening the **Auth** tab never wakes a sleeping machine.
+**Users**, with its count, lists everyone who has signed in to this app, most recently active first, ten to a page. Opening the **Auth** tab never wakes a sleeping machine.
 
-{/* screenshot to capture: /images/workspace/auth-users.png — A Google user and an email user. The amber chip marks an address nobody has confirmed. */}
-
-| In a row | What it means |
+| Column | What it shows |
 | --- | --- |
-| **google**, **password** or **google · password** chip | How the person signs in. The last means they have used both. |
-| **unverified** chip | "Signed up with email + password — the address is unverified". Whether new accounts must confirm their email first is up to your admin. |
-| "first … · last …" | Their first and most recent sign-in to this app. |
+| **User** | Their picture, or their initials, with their name and email. Someone with no name shows their email alone. |
+| **Sign-in** | How they sign in: **Google**, **Email**, or both, such as "Google, Email". |
+| **Status** | **Verified**, or an **Unverified** tag for an address nobody has confirmed. Whether new accounts must confirm their email first is up to your admin. |
+| **Joined** | Their first sign-in to this app, such as "just now", "5m ago", "3h ago" or "2d ago", or a date after 30 days. |
+| **Last active** | Their most recent sign-in, in the same form. |
+| **⋯** | Their menu, with **Remove from app**. |
 
-To find someone, type in **Filter by name or email**. The filter searches the rows the list holds. To take someone out of your app:
+Above the table:
+
+| Control | What it does |
+| --- | --- |
+| **Search by name or email** | Narrows the table as you type. It searches the people the list holds. |
+| Sign-in method (**All methods**) | Shows only **Google** or only **Email** sign-ins, or **All methods**. |
+| **Refresh** | Reads the list again now. |
+| **Download as CSV** | Saves the people the table shows, after your search and filter, as `users.csv`, with the columns Name, Email, Sign-in, Status, Joined and Last active. |
+
+The bar at the foot of the table counts the rows, such as "1–10 of 24", with page buttons when there's more than one page. A line below the table notes that the accounts are shared by every app you publish from this session. A search that finds nobody reads "No users match." To take someone out of your app:
 
 <Steps>
-  <Step title="Click the remove icon">
-    Hover the icon at the end of their row. The tooltip reads "Remove from this app (their account survives; they can sign in to it again)".
+  <Step title="Open their menu">
+    Click **⋯** at the end of their row and choose **Remove from app**.
   </Step>
   <Step title="Confirm with Remove">
-    The row offers **Remove** and **Keep**. **Remove** revokes this app's access to their account, signs them out of Alpha's sign-in service and takes them off the list. If it fails, the row comes back with "Couldn't remove this app user".
+    The row asks "Remove from this app?" with **Keep** and **Remove**. **Remove** revokes this app's access to their account, signs them out of Alpha's sign-in service and takes them off the list. If it fails, the person comes back, with "Couldn't remove this app user" and the reason above the list.
   </Step>
 </Steps>
 
@@ -120,17 +132,17 @@ One app account works in every app built on the same Alpha, so someone who signe
 
 ## Take sign-in to production
 
-When you [publish](/publish/publish-your-app) an app with sign-in on, the published app gets the same sign-in: the same settings, the same user accounts and the same **Auth** tab. Its own https addresses are accepted for sign-in returns. In the **Publish** tab's **Edit settings**, the **Production services** group has a **Sign-in** switch for this. See [Production database and sign-in](/publish/production-data).
+When you [publish](/publish/publish-your-app) an app with sign-in on, the published app gets the same sign-in: the same settings, the same user accounts and the same **Auth** tab. Its own https addresses are accepted for sign-in returns. In the **Publish** tab's **Settings**, the **Production services** group has a **Sign-in** switch for this. See [Production database and sign-in](/publish/production-data).
 
 <Note>
-If the **Auth** tab says sign-in isn't set up, or the publish **Sign-in** switch says it's not offered on this Alpha, that part isn't turned on for your Alpha. Ask your admin.
+If the **Auth** tab shows a message that sign-in isn't set up instead of its users, or the publish **Sign-in** switch says it's not offered on this Alpha, that part isn't turned on for your Alpha. Ask your admin.
 </Note>
 
 ## Limits and fixes
 
 | What | Detail |
 | --- | --- |
-| Users listed | The 100 most recent. A line below the list, "Showing the 100 most recent — … total.", gives the full count. |
+| Users listed | The 100 most recently active. A line below the table, "Showing the 100 most recently active of …", gives the full count, and **Download as CSV** then saves those 100, as `users-100-most-recent-of-….csv`. |
 | History | The list covers sign-ins over a limited time (90 days by default). Someone whose last sign-in is older drops off the list. |
 | Passwords | 8 to 256 characters, for accounts your app's own sign-up form creates. |
 | Sign-ups and reset emails | 20 calls a minute per session, shared by the preview and the published app. Past that, calls are refused with "too many sign-up or reset calls from this app — retry shortly". Wait a few seconds and try again. |

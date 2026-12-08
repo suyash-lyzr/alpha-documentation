@@ -8,8 +8,6 @@ import { imageMax } from '/snippets/limits.mdx';
 
 Pointing attaches the exact thing you mean to your next message: an element in your running app, a marked-up picture of the page, or lines from a file. For the Preview's other controls, see [Preview your app](/workspace/preview). To upload a file of your own, use [the composer](/chat/composer#attach-files).
 
-{/* screenshot to capture: /images/workspace/select-loop.mp4 — One click on the page puts that exact element into your next message. */}
-
 ## Choose how to point
 
 Each way to point stages something in the composer. Nothing reaches the agent until you send.
@@ -17,11 +15,11 @@ Each way to point stages something in the composer. Nothing reaches the agent un
 | Way | Where it works | What the agent gets | Shortcut |
 | --- | --- | --- | --- |
 | **Select** (dashed pointer) | The Preview, HTML files, decks and PDFs. In Office files, BPMN diagrams and Mermaid diagrams, a plain click picks. | A chip describing the element: where it is in the code, what it says and how it is styled | None. <kbd>Esc</kbd> cancels. |
-| **Draw** (pencil) | The Preview, HTML files, decks, PDFs, Office files, Excalidraw drawings, BPMN and Mermaid diagrams | A picture of the view with your marks, attached like an uploaded image | <kbd>⌘</kbd><kbd>Z</kbd> undoes a mark |
+| **Draw** (pencil) | The Preview, HTML files, decks, PDFs, Office files, videos, Excalidraw drawings, BPMN and Mermaid diagrams | A picture of the view with your marks, attached like an uploaded image | <kbd>⌘</kbd><kbd>Z</kbd> undoes a mark |
 | **Add to prompt** | Selected text in the code, Markdown, PDF and Office viewers; selected cells in spreadsheets; a clicked BPMN or Mermaid element; selected shapes in Excalidraw | A chip holding the exact text or cells, with the file and lines, page or range | <kbd>⌘</kbd><kbd>⇧</kbd><kbd>L</kbd> |
 | **Edit** (T) | The Preview, HTML files, decks | The text you retyped on the page, one change per piece of text, for the agent to put in the source | None. <kbd>Esc</kbd> twice leaves. |
 
-Use Ctrl instead of ⌘ on Windows and Linux. **Select**, **Draw** and **Edit** switch each other off, so only one is active over a page at a time.
+Use Ctrl instead of ⌘ on Windows and Linux. In the toolbars, **Select**, **Draw** and **Edit** are icons: hover one for its tooltip. They switch each other off, so only one is active over a page at a time.
 
 <Note>
 Only the session's owner sees these tools. People you [share the session](/sharing) with can look at the Preview and the files, but they have no composer, so there is nothing to attach to.
@@ -33,7 +31,7 @@ Use **Select** when words like "the second button in the card" would be ambiguou
 
 <Steps>
   <Step title="Arm the picker">
-    In the [Preview](/workspace/preview) toolbar, click **Select**. Its tooltip changes to "Click an element in the preview — Esc cancels". Until the app's page has loaded, the button is greyed out with "Element picker loads with the app's page".
+    In the [Preview](/workspace/preview) toolbar, click **Select**, the dashed pointer ("Point at an element to attach it to your next message"). Its tooltip changes to "Click an element in the preview — Esc cancels". Until the app's page has loaded, the button is greyed out with "Element picker loads with the app's page".
 
     <Frame caption="The outline and label show exactly what a click will pick.">
       <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/workspace/preview-select-hover.webp" alt="The Harbor bookings session with Select on in the Preview toolbar. The pointer rests on the headline Good days start on the water., which is outlined and shaded, with a small dark label under it reading h1, the quoted headline and its size, 371x96." />
@@ -46,7 +44,7 @@ Use **Select** when words like "the second button in the card" would be ambiguou
     Type the change, such as "Make this text larger on mobile", and send. For more elements, click **Select** again for each. Picking the same element twice adds nothing.
 
     <Frame caption="The picked headline waits as a chip above your text.">
-      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/workspace/preview-select-chip.webp" alt="The composer of the Harbor bookings session with one chip above the typed text Make this headline smaller on phones. The chip has a dashed-pointer icon, reads h1 and the quoted start of the headline, Good days start on the wa…, and has a small X on its right. The bottom row shows the + button, GPT-6.1-Sol, xhigh, Build and a lit send button." />
+      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/workspace/preview-select-chip.webp" alt="The composer of the Harbor bookings session with one chip above the typed text Make this headline smaller on phones. The chip has a dashed-pointer icon, reads h1 and the quoted start of the headline, Good days start on the wa…, and has a small X on its right. The bottom row shows the + button, the model chip reading GPT-6.2-Sol · Extra high, Auto and a lit send button." />
     </Frame>
   </Step>
 </Steps>
@@ -59,7 +57,7 @@ Open **Logs** in the Preview toolbar and click the paperclip, "Attach the last l
 
 ## Draw on the Preview
 
-Use **Draw** when the problem is visual, or when you want several fixes at once. Click **Draw** in the Preview toolbar and a dock appears along the bottom of the page.
+Use **Draw** when the problem is visual, or when you want several fixes at once. Click **Draw**, the pencil in the Preview toolbar, and a dock appears along the bottom of the page.
 
 | Control | What it does |
 | --- | --- |
@@ -86,7 +84,7 @@ Use **Edit** when the wording is wrong: a typo, a heading, a button label. You t
 
 <Steps>
   <Step title="Turn on Edit">
-    In the [Preview](/workspace/preview) toolbar, click **Edit**, the T beside **Draw** and **Select**. Its tooltip changes to "Click any text on the page and type — Esc discards the changes". Until the app's page has loaded, the button is greyed out with "Editing loads with the app's page".
+    In the [Preview](/workspace/preview) toolbar, click **Edit**, the T beside the pencil and the dashed pointer. Its tooltip changes to "Click any text on the page and type — Esc discards the changes". Until the app's page has loaded, the button is greyed out with "Editing loads with the app's page".
   </Step>
   <Step title="Click the text and type">
     Hovering outlines a piece of text and turns the pointer into a text cursor. Click, and the caret lands where you clicked. Type over the text as you would in any text box. <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Tab</kbd> or a click elsewhere ends the typing. Change as many pieces of text as you like.
@@ -144,6 +142,7 @@ Each viewer keeps its pointing tools at the right end of the file's header: a pe
 | Mermaid diagram (`.mmd`, `.mermaid`) | Click a node, an edge or a label, then **Add to prompt** (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>L</kbd>). The chip holds what it is, its text, a flowchart node's links in and out, and the source line that names it. | The diagram as shown, with your marks |
 | Excalidraw drawing | Select shapes, then **Add to prompt** | The view with your marks, or **Add to chat** in the bar for the whole canvas |
 | Image | — | **Add to chat** in the bar attaches the picture itself |
+| Video | — | The pen beside **Download the file** pauses the video on the frame you're looking at. **Add to chat** sends that frame with your marks, with a note naming the file and the second shown. See [Draw on a video frame](/workspace/file-viewers#draw-on-a-video-frame). |
 
 ## What the agent receives
 

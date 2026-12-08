@@ -9,7 +9,7 @@ import { idlePark } from '/snippets/limits.mdx';
 The **Shell** is a terminal on your session's machine, open in the workspace beside the chat. You type as the same Linux account the agent works as, with `sudo`, in the same `/workspace` the agent edits. To look at files without typing commands, use [Files and uploads](/workspace/files). To browse or edit tables, use [the Database tab](/workspace/database-data).
 
 <Frame caption="The Shell is a real terminal in the session’s machine.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/workspace/shell-tab.webp" alt="The Harbor bookings session with the Shell tab in front. The tab strip reads Preview, Shell, Database, Auth and Secrets, and a bash status pill with a green dot, a clear button and a restart button sit at the right. The dark terminal shows a PostgreSQL prompt, harbor=#, the query SELECT title, capacity FROM classes ORDER BY title; and its result: Beginner dinghy 6, Intermediate keelboat 4 and Sunset cruise 8, (3 rows), then a fresh prompt." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/workspace/shell-tab.webp" alt="The Harbor bookings session with the Shell tab in front. The tab strip reads Preview, Shell, Database, Auth and Secrets, and two buttons, Clear and Restart shell, sit at the right. The dark terminal shows a PostgreSQL prompt, harbor=#, the query SELECT title, capacity FROM classes ORDER BY title; and its result: Beginner dinghy 6, Intermediate keelboat 4 and Sunset cruise 8, (3 rows), then a fresh prompt." />
 </Frame>
 
 The Shell and the agent reach the same machine. Pick the one that fits the job:
@@ -99,8 +99,6 @@ psql -c '\dt'                             # list its tables
 psql -c 'select count(*) from bookings;'  # run one query and return
 ```
 
-{/* screenshot to capture: /images/workspace/shell-psql.png — psql connects to the session's database with no flags, because the Shell starts with its connection variables set. */}
-
 If `psql` can't connect, the database isn't on yet. Ask the agent for it, or choose **+** → **Database**, then click **Restart shell**. See [Your session's database](/workspace/database).
 
 ## What can't the Shell do?
@@ -116,8 +114,6 @@ The Shell sees the machine as the agent does, with a few deliberate exceptions.
 | Start a web server to see it in the Preview | It runs, but the Preview never lists it, and its preview address answers "Port not previewable" | Ask the agent to run the app. Only servers the agent starts reach the [Preview](/workspace/preview). |
 | `lsof -p`, `ss -p` or `strace -p` on the agent's processes | They can't inspect processes the Shell didn't start | Start the program from the Shell to inspect it, or ask the agent. |
 
-{/* screenshot to capture: /images/workspace/shell-service-refusal.png — Switching on a service from the Shell is refused, with a line that tells you where to ask instead. */}
-
 For the full layout of the machine, including what is installed and where, see [Inside a session's machine](/reference/machine-environment).
 
 ## Use it carefully
@@ -132,7 +128,7 @@ Deleting files works the same way. `rm -rf` in `/workspace` removes the agent's 
 
 ## Clear, restart or close the Shell
 
-While the **Shell** is in front, the right of the tab strip shows a **bash** pill and two buttons. The pill's dot is green and its tooltip reads "bash · connected" while the terminal is connected. It reads "bash · connecting…" or "bash · not connected" otherwise.
+While the **Shell** is in front, the right of the tab strip shows two buttons, **Clear** and **Restart shell**.
 
 | Action | What happens |
 | --- | --- |
