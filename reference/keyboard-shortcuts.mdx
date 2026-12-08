@@ -4,7 +4,7 @@ sidebarTitle: "Keyboard shortcuts"
 description: "Every shortcut in Alpha, grouped by where you use it."
 ---
 
-This page lists every keyboard shortcut in Alpha, grouped by where you press it. The keys are written for a Mac. Use Ctrl instead of ⌘ on Windows and Linux. For the commands you type after `/` in the composer, see [Slash commands](/reference/slash-commands).
+This page lists every keyboard shortcut in Alpha, grouped by where you press it. The keys are written for a Mac. Use Ctrl instead of ⌘, and Alt instead of ⌥, on Windows and Linux. For the commands you type after `/` in the composer, see [Slash commands](/reference/slash-commands).
 
 A shortcut only works where its table says. The composer's keys need the cursor in the composer. Some viewer and canvas keys need that pane to have focus, and their sections say which.
 
@@ -20,10 +20,11 @@ These keys work in the [composer](/chat/composer) of an open session. The ones m
 | <kbd>Esc</kbd> | Stops the turn. The Stop button dims and its square pulses until the turn ends, and a second press does nothing. | While the agent works. See [Stop the agent](/chat/queue-and-steer#stop-the-agent). |
 | <kbd>Enter</kbd> or <kbd>⌘</kbd><kbd>Enter</kbd> | Saves a queued message you're editing. | Under the "Editing queued message" strip. |
 | <kbd>Esc</kbd> | Cancels the edit, leaves the queued message as it was and brings back your draft. It doesn't stop the turn. | Under the "Editing queued message" strip. |
-| <kbd>⇧</kbd><kbd>Tab</kbd> | Turns [plan mode](/chat/plan-mode) on or off, switching the chip on the composer's right between **Build** and **Plan** ("Mode (/plan · ⇧Tab)"). It applies from your next message. | Home screen too. |
+| <kbd>⇧</kbd><kbd>Tab</kbd> | Turns [plan mode](/chat/plan-mode) on or off, switching the chip on the composer's right between **Auto** and **Plan** ("Mode (/plan · ⇧Tab)"). The chip's menu ends with "⇧Tab to switch modes". It applies from your next message. | Home screen too. |
 | <kbd>⌘</kbd><kbd>.</kbd> | Starts or stops dictation. A tap toggles it. Hold the keys for 400 ms or more and dictation stops when you let go. | Home screen too, wherever the mic shows. See [Dictate a message](/chat/composer#dictate-a-message). |
 | <kbd>⌘</kbd><kbd>Z</kbd> | Brings back the draft that a picked suggestion replaced. | On the home screen or in an empty session, right after you pick a suggested prompt from the chips under the composer. |
-| <kbd>Enter</kbd> | Moves to the next question, or on the last one sends every answer, like the **→** button. | In the "Something else", "Type your answer" or "Type the secret" field of the questions that open above the composer when the agent [asks you something](/chat/plan-mode#answer-the-agent’s-questions), once you've typed an answer. |
+| <kbd>Enter</kbd> | Moves to the next question, or on the last one sends every answer, like the **→** button ("Next question", "Send answers"). | While the agent [asks you something](/chat/plan-mode#answer-the-agent’s-questions) and the question on show has an answer: in its "Something else", "Type your answer" or "Type the secret" field, on the option you picked, when nothing else on the page has focus, or in an empty composer. Not while the questions are minimised. |
+| <kbd>Enter</kbd> | Sends your message in a [side chat](/chat/side-chats). <kbd>Shift</kbd><kbd>Enter</kbd> adds a new line. | In a side chat's composer ("Ask a side question…"). <kbd>Esc</kbd> doesn't stop a side chat's answer: use its **Stop** button. |
 
 <Note>
 If you don't see the mic beside the send button, dictation isn't turned on for your Alpha, and <kbd>⌘</kbd><kbd>.</kbd> does nothing.
@@ -39,7 +40,7 @@ Typing `/`, `@` or `$` in the composer opens a list of commands, files, sessions
 | <kbd>Enter</kbd> or <kbd>Tab</kbd> | Picks the highlighted row. |
 | <kbd>Esc</kbd> | Closes the list and keeps your text. |
 
-The arrows and <kbd>Enter</kbd> also work in the "Search sessions…" box that <kbd>⌘</kbd><kbd>K</kbd> opens, and <kbd>Esc</kbd> closes it.
+The arrows and <kbd>Enter</kbd> also work in the search box that <kbd>⌘</kbd><kbd>K</kbd> opens ("Search sessions, artifacts and routines…"), and <kbd>Esc</kbd> closes it. With text typed, the first row under **Actions** is "Start a session: “…”", which opens the home screen with your text in the composer. <kbd>Tab</kbd> there only moves between the box and the buttons.
 
 ## Get around the app
 
@@ -47,11 +48,12 @@ These work anywhere in Alpha, with the exceptions noted.
 
 | Shortcut | What it does | Exceptions |
 | --- | --- | --- |
-| <kbd>⌘</kbd><kbd>K</kbd> | Opens or closes **Search** across your sessions. See [Search every session](/sessions/organize#search-every-session). | Works with the focus inside the Preview too. It doesn't open from the [Shell](/workspace/shell), where <kbd>Ctrl</kbd><kbd>K</kbd> belongs to the terminal, or from the code editor, which uses it for its own shortcuts. Click **Search** in the sidebar there. |
-| <kbd>⌘</kbd><kbd>⇧</kbd><kbd>O</kbd> | Opens the home screen, like **New session** in the sidebar. Nothing is created until you send a prompt. | None. |
-| <kbd>⌘</kbd><kbd>B</kbd> | Shows or hides the sidebar ("Collapse sidebar · ⌘B", "Show sidebar · ⌘B", "Keep sidebar open · ⌘B"). | None. |
+| <kbd>⌘</kbd><kbd>K</kbd> | Opens or closes **Search**, across your sessions, artifacts, routines and published apps, with a tab for each (**All**, **Sessions**, **Artifacts**, **Routines**, **Published**). See [Search every session](/sessions/organize#search-every-session). | Works with the focus inside the Preview too. It doesn't open from the [Shell](/workspace/shell), where <kbd>Ctrl</kbd><kbd>K</kbd> belongs to the terminal, or from the code editor, which uses it for its own shortcuts. Click **Search** in the sidebar there. |
+| <kbd>⌘</kbd><kbd>⇧</kbd><kbd>O</kbd> | Opens the home screen, like **New session** in the sidebar. Nothing is created until you send a prompt. **Search** shows the keys beside **New session** under **Actions**. | None. |
+| <kbd>⌘</kbd><kbd>B</kbd> | Shows or hides the sidebar ("Collapse sidebar · ⌘B", "Show sidebar · ⌘B"). | None. |
 | <kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd> | Folds the transcript and composer away so the workspace fills the window, or brings them back ("Show chat · ⌘⇧B"). | Only in a session whose [workspace](/workspace/overview#arrange-the-workspace) is showing. |
-| <kbd>⌘</kbd><kbd>F</kbd> | Opens your browser's Find. In a long session, Alpha first shows every earlier message already loaded, so Find can reach them. | Messages that haven't loaded yet aren't searched. Scroll up, or use [Search](/sessions/organize#search-every-session), for older ones. |
+| <kbd>⌥</kbd><kbd>←</kbd> / <kbd>⌥</kbd><kbd>→</kbd> | Moves a workspace tab one place left or right, the way dragging it does. The order is saved with the session. | The tab, or its **×**, must have focus. **Memory**, **Plan** and **Preview** stay first and don't move. See [Arrange the workspace](/workspace/overview#arrange-the-workspace). |
+| <kbd>⌘</kbd><kbd>F</kbd> | Opens your browser's Find. In a long session, Alpha first shows every earlier message already loaded, so Find can reach them. | Messages that haven't loaded yet aren't searched. Scroll up, or use [Search](/sessions/organize#search-every-session), for older ones. With [Fold finished turns](/chat/transcript#fold-finished-turns) on, Find skips the work inside a closed `Worked for …` row. |
 | <kbd>Esc</kbd> | Closes the sidebar when it has slid out over the page, and closes open menus. | For the sidebar, the focus must be inside it. |
 
 ## Point at and draw on the Preview
@@ -76,7 +78,7 @@ Select, Draw and Edit work the same over the [Preview](/workspace/preview), HTML
 | Shortcut | What it does | Where |
 | --- | --- | --- |
 | <kbd>⌘</kbd><kbd>⇧</kbd><kbd>L</kbd> | Adds the selected text, cells or element to your next message as a chip, the same as the floating **Add to prompt** button. | Code editor, Markdown, PDF, Word, Excel and PowerPoint files, BPMN diagrams, and Mermaid diagrams once you've clicked a node, an edge or a label. |
-| <kbd>Esc</kbd> | Leaves drawing on a PDF, Office file, diagram or drawing, and leaves the PDF's picker. In a BPMN or Mermaid diagram you aren't drawing on, it lets go of the picked element. | While drawing or picking. |
+| <kbd>Esc</kbd> | Leaves drawing on a PDF, Office file, diagram, drawing or video frame ("Drawing on the frame — Esc cancels"), and leaves the PDF's picker. In a BPMN or Mermaid diagram you aren't drawing on, it lets go of the picked element. | While drawing or picking. For a video, the viewer needn't have focus. |
 
 In Excalidraw drawings <kbd>⌘</kbd><kbd>⇧</kbd><kbd>L</kbd> is the editor's own lock, so use the **Add to prompt** button there.
 
@@ -150,9 +152,19 @@ The grid and the SQL editor are in the [Database](/workspace/database-data) tab.
 | <kbd>Esc</kbd> | Cancels the cell edit. | Editing a cell in the grid. |
 | <kbd>⌘</kbd><kbd>C</kbd> | Copies the selected cell's value. | The grid. |
 | <kbd>⌘</kbd><kbd>Enter</kbd> | Runs the SQL, or only the selected part of it. | The SQL editor. See [Run SQL](/workspace/database-data#run-sql). |
-| <kbd>⌘</kbd><kbd>Enter</kbd> | Commits everything and pushes ("Commit message (⌘↵ commits & pushes)"). | The commit box in the [GitHub](/github/branches-and-prs#commit-push-and-pull) tab. |
-| <kbd>Enter</kbd> | Adds the typed `owner/repo` to the session, even when it isn't in the list. | The search on **Add repository**, once what you typed contains a `/`. |
+| <kbd>⌘</kbd><kbd>Enter</kbd> | Commits everything and pushes, like **Commit & push**. | The "Commit message" box in the [GitHub](/github/branches-and-prs#commit-push-and-pull) tab. |
+| <kbd>Enter</kbd> | Adds the typed `owner/repo` to the session, even when it isn't in the list. Without a `/`, clones the repos you've ticked, like the button that reads, for example, **Clone 2 repos**. | The search box on **Add repos** ("Search your repos, or paste owner/repo"). |
 | <kbd>Esc</kbd> | Closes an open menu, such as the branch menu. | The GitHub tab. |
+
+## Edit your memory pages
+
+These keys work wherever you browse your account's [memory](/account/memory) pages, such as **Settings → Memory** and the larger window that opens from there.
+
+| Shortcut | What it does | Where |
+| --- | --- | --- |
+| <kbd>⌘</kbd><kbd>Enter</kbd> | Saves the page you're editing, like **Save** ("⌘+Enter"). | The page's text box, after **Edit**. |
+| <kbd>0</kbd> | Fits every page in view. | The **Graph**, once you've clicked it. |
+| <kbd>Esc</kbd> | Steps back: closes the page or folder open beside the graph, then the window itself. | The larger memory window, when you aren't typing in a field. |
 
 ## Explore the Agent tab
 
@@ -177,6 +189,7 @@ Each eval opens as a tab of its own in the workspace's tab row. The tab keys wor
 | <kbd>←</kbd> / <kbd>→</kbd> | Moves to the previous or next eval tab. | The eval tabs. |
 | <kbd>Home</kbd> / <kbd>End</kbd> | Moves to the first or last eval tab. | The eval tabs. |
 | <kbd>Delete</kbd> | Closes the eval tab and moves to its neighbour. | The eval tabs. |
+| <kbd>⌥</kbd><kbd>←</kbd> / <kbd>⌥</kbd><kbd>→</kbd> | Moves the eval tab itself one place, like any workspace tab. | The eval tabs. |
 | <kbd>Esc</kbd> | Closes the eval results page and returns to the session. If a test case's panel is open, the first press closes that panel. | The [results page](/evals/results). |
 
 ## Fill in a routine template

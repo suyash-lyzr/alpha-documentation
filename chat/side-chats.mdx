@@ -1,0 +1,132 @@
+---
+title: "Side chats"
+sidebarTitle: "Side chats"
+description: "Ask a question on the side while the agent works, in a tab of its own, without stopping the turn or adding to the main chat."
+icon: "comments"
+---
+
+import { sideChatsMax } from '/snippets/limits.mdx';
+import { PromptCard } from '/snippets/prompt-card.jsx';
+
+A side chat is a second conversation in the same session, for a question you don't want in the main chat: "what does this error mean?", "which file holds the prices?", "how far along is it?". It opens as a tab in the workspace, starts from a copy of the main chat, and works in the session's machine, while the agent in the main chat keeps going.
+
+<PromptCard label="Try this">
+
+```text
+/btw which file does the booking form save to, and what does it check before it saves?
+```
+
+</PromptCard>
+
+Alpha will:
+
+1. Open a side chat tab in the workspace and send it your question.
+2. Answer there, from what the main chat has done so far and the files in the workspace.
+3. Leave the main chat's turn running and its transcript untouched.
+
+## Open a side chat
+
+<Steps>
+  <Step title="Start it">
+    Type `/btw` and your question in the composer, then press <kbd>Enter</kbd>. The command's line in the `/` list reads "ask a side question in a side chat while the agent works". `/btw` on its own opens an empty side chat. So does the **+** beside the workspace tabs ("Open a tab, or turn on a service"): click it and pick **Side chat** under **Add a tab**.
+  </Step>
+  <Step title="Ask in its tab">
+    The side chat opens in front, in a tab with a speech-bubble icon. An empty one reads "Ask a side question" and "The main agent keeps working, and this chat is deleted when you close it." Type in its composer and press <kbd>Enter</kbd>.
+  </Step>
+  <Step title="Read the answer">
+    The answer appears in the side chat's own transcript, with its commands, edits and thoughts folded into lines as in the main chat. If the agent there asks you something, its questions open above the side chat's composer.
+  </Step>
+</Steps>
+
+`/btw` works while the agent is busy and while it's idle, in Codex and Claude Code sessions. A session holds at most {sideChatsMax}. Once it has that many, **Side chat** leaves the **+** menu, and `/btw` shows "at most 3 side chats can be open — close one first" and puts `/btw` and your question back in the composer. If `/btw` can't open a side chat or send your question for any other reason, your text goes back in the composer the same way and no side chat is left behind. See [Limits](/reference/limits#chat).
+
+| The tab shows | When |
+| --- | --- |
+| **Side chat 1**, **Side chat 2** … | Until the side chat is named. The number is its place among the session's side chats. |
+| A short title | Once its first message has named it, the way a new session gets its title. Hover the tab for the whole title. |
+
+Side chat tabs sit in the strip with the other workspace tabs. Drag one, or press <kbd>⌥</kbd><kbd>←</kbd> or <kbd>⌥</kbd><kbd>→</kbd> while it has focus, to move it ([Keyboard shortcuts](/reference/keyboard-shortcuts#get-around-the-app)). Like the other tabs, they stay open when you reload or come back later, and an answer that is still being written carries on while you're away.
+
+## What does a side chat know?
+
+```mermaid
+flowchart LR
+  classDef focus stroke:#1A54F0,stroke-width:1.5px;
+  main["Main chat keeps working"] -- "copied when it opens" --> side["Side chat answers you"]
+  main -- "news before each question" --> side
+  main --> files["The session's files"]
+  side --> files
+  class side focus
+```
+
+| A side chat | In practice |
+| --- | --- |
+| Starts from a copy of the main chat | It knows the conversation so far when it opens, so you can ask about it without explaining. A side chat opened before the main chat's first reply starts with only the newest messages. |
+| Hears what the main chat did since | Before each question you send, it's told what the main chat said and ran since your last one, and whether the agent there is still working and on what. So "how far along is it?" gets a current answer. |
+| Works in the session's machine | It reads and can change the same files, runs commands there and sees the same apps. It uses the session's agent and model. |
+| Never reaches the main chat | Nothing from a side chat appears in the main transcript, and the agent there isn't told what you asked or what changed. |
+
+Because both agents work on the same files, ask a side chat questions rather than for changes to what the main agent is building. If a side chat does change files, the main agent isn't told, so mention the change in the main chat.
+
+## Side chat, steer or queue?
+
+| You want to | Use | Why |
+| --- | --- | --- |
+| Ask something without changing the work | A side chat | The turn keeps going, and the question and answer stay out of the main transcript. |
+| Correct or add to the work in progress | [Steer](/chat/queue-and-steer#steer-the-running-turn) | Only the main agent can change what it's doing, and a side chat never reaches it. |
+| Give the agent its next task | [Queue](/chat/queue-and-steer#manage-the-queue) | The task runs as its own turn once the current one ends, with the whole conversation behind it. |
+| End work that's going the wrong way | [Stop](/chat/queue-and-steer#stop-the-agent) | Stop ends the main turn. A side chat can't stop it. |
+
+## Write in a side chat
+
+The side chat has the main chat's composer, with less in it.
+
+| Part | What it does |
+| --- | --- |
+| The text box ("Ask a side question…") | <kbd>Enter</kbd> sends, and <kbd>Shift</kbd><kbd>Enter</kbd> adds a new line. Your message shows in the transcript straight away. |
+| **+** → **Add files** | Attaches files from your computer. Dropping files on the side chat does the same. Each file shows a progress ring until it has uploaded, and its **×** removes it. Images go to the agent as images. |
+| **Send** ("Send message") | Sends what you typed and attached. |
+| **Stop** ("Stop the side chat's answer") | Shows while the side chat answers, and stops only that answer. The main chat's turn carries on. |
+
+The model and mode chips, `/` commands, `@` mentions and dictation are only in the main composer. A side chat also can't ask you to add a secret or connect a service: ask the main chat for those.
+
+While a side chat's tab is in front, the chat column widens and the side chat takes the narrower column beside it, so you read both at once. Drag the divider to change the split, or double-click it to go back. Any other tab brings back your own split.
+
+An unsent draft stays when you look at another tab, such as the Preview, and come back. Switching to another side chat drops the draft and any files you were about to attach.
+
+## Close a side chat
+
+Closing a side chat deletes it. Click **×** on its tab ("Close Side chat 1 (it is deleted)"), or middle-click the tab.
+
+<Warning>
+Alpha doesn't ask before it deletes a side chat, and a deleted side chat can't be brought back. Copy anything you want to keep from it first, or ask the main chat to write it down.
+</Warning>
+
+While a side chat is answering it can't be closed: the tab stays and you see "Stop this side chat's answer before closing it." Click **Stop** in the side chat, then close it.
+
+## What to keep in mind
+
+| | |
+| --- | --- |
+| Cost | A side chat's answers use the model like any turn, but their cost isn't added to the session's cost in the [session header](/account/usage-and-costs#where-to-see-what-you’ve-spent). |
+| The machine stays awake | While a side chat answers, the session's machine doesn't go to sleep, as during a turn. It shares that machine's CPU and memory with the main agent. |
+| Only you see them | Side chats aren't listed in the sidebar or found by Search. People you [share the session](/sharing) with don't see them. |
+| Forks | [Forking the session](/sessions/fork-and-delete#fork-a-session) copies the main chat, not its side chats. |
+| Deleting the session | Deletes its side chats too. While one of them is answering, deleting the session is refused with "a side chat is answering", and the session stays. |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Queue, steer or stop" icon="arrows-turn-right" href="/chat/queue-and-steer">
+    Change what the main agent is doing while it works.
+  </Card>
+  <Card title="Follow the agent's work" icon="list-check" href="/chat/transcript">
+    Read a side chat's commands, edits and thoughts the same way as the main chat's.
+  </Card>
+  <Card title="The workspace" icon="table-columns" href="/workspace/overview">
+    Arrange, reorder and close the tabs that side chats open in.
+  </Card>
+  <Card title="Slash commands" icon="slash" href="/reference/slash-commands">
+    `/btw` and every other command you can type after `/`.
+  </Card>
+</CardGroup>

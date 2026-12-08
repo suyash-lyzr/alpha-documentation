@@ -6,7 +6,7 @@ description: "Have the agent explore and propose a plan before it changes anythi
 
 import { PromptCard } from '/snippets/prompt-card.jsx';
 
-Plan mode makes the agent think before it builds. It reads the workspace, asks you a few multiple-choice questions and proposes a plan, and it changes no files until you click **Implement this plan**. Questions themselves aren't limited to plan mode: whenever the agent needs a decision, you answer it one question at a time just above the composer. To change direction while the agent is already building, [steer or queue](/chat/queue-and-steer) instead.
+Plan mode makes the agent think before it builds. It reads the workspace, asks you a few multiple-choice questions and proposes a plan as a card in the chat, and it changes no files until you click **Accept and use auto mode** on that card. Questions themselves aren't limited to plan mode: whenever the agent needs a decision, you answer it one question at a time just above the composer. To change direction while the agent is already building, [steer or queue](/chat/queue-and-steer) instead.
 
 <Info>
 **Use plan mode when** the work is large, vague or hard to undo: a new feature across several files, a schema change, an existing repo you haven't read yet. You see the agent's understanding before a single file changes.
@@ -20,23 +20,23 @@ Plan mode makes the agent think before it builds. It reads the workspace, asks y
 Not sure? Plan first. A plan is cheap to change; a finished build is not.
 </Tip>
 
-<Frame caption="You read the plan in the Plan tab and build it from there; the chat keeps a short card.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-plan-tab-implement.webp" alt="The Harbor waitlist plan session in plan mode. On the left, two answered cards titled The agent has questions list each question with the answer chosen, such as Review their spot (Recommended), 24 hours before (Recommended) and Account-wide toggle (Recommended), with the agent's short summary between them, followed by a Proposed plan card titled Harbor waitlist reminder emails with its summary, and the composer with the Plan chip. On the right, the Plan tab shows the plan: Harbor waitlist reminder emails, Summary, Member experience, Delivery and integration, and Tests and acceptance, each with bullet points. An Implement this plan button sits at the top right of the workspace." />
+<Frame caption="The plan arrives as a card in the chat, with Revise and Accept. View plan opens it in the Plan tab.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-plan-tab-implement.webp" alt="The Harbor waitlist plan session in plan mode. On the left, an answered card titled The agent has questions lists each question with the answer chosen, such as Review their spot (Recommended), followed by a plan card titled Harbor waitlist reminder emails with its count of sections and steps and a View plan link with an arrow. The card's bottom row holds a Revise button on the left and an Accept and use auto mode button with a chevron on the right. Under the card, a pill reads Waiting for your approval, beside Reply to change the plan, or accept it. The composer below shows the Plan chip. On the right, the Plan tab shows PLAN, v1 and a Waiting for approval badge above the plan: Harbor waitlist reminder emails, Summary, Member experience, Delivery and integration, and Tests and acceptance, each with bullet points." />
 </Frame>
 
 ## What happens in plan mode?
 
-The agent explores without editing, asks what it can't work out on its own, then writes the plan. You either reply to refine it or build it. Building switches plan mode off, so the same session goes on to make the changes.
+The agent explores without editing, asks what it can't work out on its own, then writes the plan. You either revise it or accept it. Accepting switches plan mode off, so the same session goes on to make the changes in **Auto** mode.
 
 ```mermaid
 flowchart LR
   A[Plan mode on] --> B[Agent explores, no edits]
   B --> C[Questions above composer]
   C --> D[You answer]
-  D --> E[Proposed plan]
-  E -->|Reply to refine| B
-  E --> F[Implement this plan]
-  F --> G[Builds with plan mode off]
+  D --> E[Plan card in chat]
+  E -->|Revise| B
+  E --> F[Accept and use auto mode]
+  F --> G[Builds in Auto mode]
   classDef focus stroke:#1A54F0,stroke-width:1.5px;
   class F focus;
 ```
@@ -45,19 +45,19 @@ Codex and Claude Code sessions plan the same way on screen. A Claude Code turn e
 
 ## Switch plan mode on
 
-Plan mode belongs to the session and stays on until you switch it off. A change applies from your next message; a running turn finishes in its own mode.
+Plan mode belongs to the session and stays on until you switch it off. A change applies from your next message; a running turn finishes in its own mode. The session's other mode is **Auto**, in which the agent decides and builds right away.
 
 | Way | What it does |
 | --- | --- |
-| The **Build** or **Plan** chip in the [composer](/chat/composer) | Sits at the right, beside the microphone. Its menu offers **Build** ("Makes changes directly") and **Plan** ("Asks, then proposes a plan"). The chip reads **Plan** while plan mode is on. |
-| <kbd>⇧</kbd><kbd>Tab</kbd> in the composer | Switches between Build and Plan without opening the menu. The menu's footer reminds you: "Switch with ⇧ Tab". |
+| The **Auto** or **Plan** chip in the [composer](/chat/composer) | Sits at the right, beside the microphone (tooltip "Mode (/plan · ⇧Tab)"). Its **Mode** menu offers **Auto** ("Alpha decides and builds right away") and **Plan** ("Creates a plan before making changes"), with a check beside the one in force. The chip reads **Plan** while plan mode is on. |
+| <kbd>⇧</kbd><kbd>Tab</kbd> in the composer | Switches between Auto and Plan without opening the menu. The menu's footer reminds you: "⇧Tab to switch modes". |
 | `/plan` | Switches plan mode on or off. `/plan on` and `/plan off` set it directly. |
 | `/plan` followed by a task | Switches plan mode on and sends the task in one step. |
 
 All four work on the [home screen](/sessions/home-screen) too, for the session your prompt starts. With plan mode on, the composer's placeholder changes: "Describe what to plan — the agent explores and asks, then proposes a plan…" in a session, and "Describe what to plan — the agent explores and asks before proposing a plan…" on the home screen.
 
-<Frame caption="The mode chip on the composer's right switches between Build and Plan.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-plan-chip-picker.webp" alt="A crop of the home composer with the Build chip's menu open. Build, with the line Makes changes directly, is checked. Plan reads Asks, then proposes a plan. The menu's footer reads Switch with ⇧ ⇥. Behind the menu, the suggestion chips Apps, Agents, Decks & docs, Images & video and Research sit under the composer." />
+<Frame caption="The mode chip on the composer's right switches between Auto and Plan.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-plan-chip-picker.webp" alt="A crop of the home composer with the Auto chip's menu open. The menu, headed MODE, lists Auto, checked, with the line Alpha decides and builds right away, and Plan, with the line Creates a plan before making changes. The menu's footer reads ⇧Tab to switch modes." />
 </Frame>
 
 <PromptCard label="Try this">
@@ -73,7 +73,7 @@ Alpha will:
 1. Switch plan mode on for the session and send the task.
 2. Read the booking code and the database schema without changing a file.
 3. Ask you questions above the composer, for example how a freed spot should be offered.
-4. Write the plan into the **Plan** tab and stop, waiting for you.
+4. Post the plan as a card in the chat, open it in the **Plan** tab, and wait for you to revise or accept it.
 
 ## Answer the agent's questions
 
@@ -86,13 +86,18 @@ The agent asks with a set of questions, never a numbered list, in every mode and
 | "Something else" | A row for your own words, where the agent allows them. A question with no options shows "Type your answer" instead. |
 | **Skip** | Leaves this question to the agent and moves on. On the last question it sends your answers. |
 | **→** ("Next question", or "Send answers" on the last) | Moves on once this question has an answer. On the last question it sends every answer you gave. <kbd>Enter</kbd> in a typed answer does the same. |
+| Chevron ("Minimise to read the chat") | Folds the dock to one line, so you can read the chat behind it. See below. |
 | **×** ("Skip all — let the agent decide") | Sends no answers at all. The agent goes with its own recommendations. |
 
 <Frame caption="The agent’s questions open above the composer, one at a time.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-question-dock.webp" alt="The question dock above the composer in the Harbor waitlist plan session. The question reads What should a waitlist reminder email prompt the member to do?, with 1 of 3 and back, forward and close buttons at the right. Option rows read Review their spot (Recommended), Confirm interest and Status update only, each with a one-line description, then a Something else row. The footer shows 0 of 3 answered, Skip and an arrow button, above the composer with Add a follow-up and the Plan chip." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-question-dock.webp" alt="The question dock above the composer in the Harbor waitlist plan session. The question reads What should a waitlist reminder email prompt the member to do?, with 1 of 3 and back and forward buttons, a chevron and a close button at the right. Option rows read Review their spot (Recommended), Confirm interest and Status update only, each with a one-line description, then a Something else row. The footer shows 0 of 3 answered, Skip and an arrow button, above the composer with Add a follow-up and the Plan chip." />
 </Frame>
 
 Dots in the footer show each question, with the answered ones filled; click a dot to go to that question. Beside them, the footer says how far along you are: "Pick one" for a lone question, "2 of 3 answered" for several, "2 selected" on a question that takes several answers, and "Sending your answers…" once they're on their way. If the answers can't be sent, the dock comes back as you left it, with the reason in the footer.
+
+Once a question has an answer, <kbd>Enter</kbd> moves on, or sends your answers on the last question. That works while the dock has the focus, and from an empty composer. On an option you haven't picked yet, <kbd>Enter</kbd> picks it first (or ticks it, on a question that takes several answers), so press it again to move on.
+
+To read the chat while a question waits, click the chevron at the top right of the dock. The dock folds to one line that shows only the question. Click the question, or the chevron ("Show the question"), to open it again. Your picks are kept.
 
 A message you [steer](/chat/queue-and-steer#steer-while-the-agent-asks) while questions wait answers them too: the agent reads your message, and the card marks every question "Skipped". A queued message waits until the turn ends.
 
@@ -113,28 +118,72 @@ Once the agent has its answer, the dock closes and the card in the transcript be
 
 Open questions wait for you, even if you close the tab, so you can answer them later. A browser tab with the session open shows a dot on its icon while they wait; see [Know when the agent needs you](/chat/transcript#know-when-the-agent-needs-you). Questions from the agent's helpers never reach you: they carry on with their own judgement, and their work shows in the [transcript](/chat/transcript). People you've [shared the session](/sharing) with see "Waiting for the session's owner to answer."
 
-## Read and refine the plan
+## Read and revise the plan
 
-The plan streams into the **Plan** tab, the first tab of the [workspace](/workspace/overview), which opens on its own. It stays for the life of the session, plan mode on or off, as the spec the build is checked against. A closed tab comes back with the next plan, or from the workspace's **+** menu.
+The plan arrives as a card in the transcript, where the agent wrote it. While the agent writes, the card reads "Writing the plan…". Once the turn ends, the newest plan's card offers its actions.
 
-| Where | What you see |
+| On the card | What it shows or does |
 | --- | --- |
-| **Plan** tab | The newest plan at reading size, a copy button ("Copy the plan as markdown") and **Implement this plan**. "No plan yet — with plan mode on, the agent proposes one here." until the first one arrives. |
-| **Proposed plan** card in the transcript | The plan's title and first lines, with "Writing the plan…" while it streams. The arrow unfolds the whole plan in place, and a copy button copies it. **Implement this plan** is only in the tab. |
-| A shared session | For viewers, the card shows the whole plan from the start, with no way to build it. |
+| Title | The plan's first line, or "Proposed plan" |
+| The line under the title | How long the plan is, such as "3 sections · 8 steps". A revised plan shows its version instead, such as "v2 · 2 steps". |
+| **View plan →** | Opens the plan in the **Plan** tab |
+| **Revise** | Starts a revision in the composer. See [Revise the plan](#revise-the-plan). |
+| **Accept and use auto mode**, with a chevron | Builds the plan. See [Build the plan](#build-the-plan). |
+| "Waiting for your approval" | A pill under the card, beside "Reply to change the plan, or accept it." |
 
-To change the plan, reply in the composer: "Only the advanced classes need a waitlist." The revised plan replaces the old one in the **Plan** tab; earlier versions stay in the transcript. A plan revised after you've started building lands in the tab too.
+**Revise** and **Accept** appear only on the newest plan, while the agent is idle and you haven't sent anything since. In plan mode, a reply the agent answers without a new plan leaves them in place.
+
+### Read the plan in the Plan tab
+
+The **Plan** tab is the first tab of the [workspace](/workspace/overview). It opens on its own when a plan arrives, and **View plan →** on any card brings it to the front at that version. It stays for the life of the session, plan mode on or off, as the spec the build is checked against.
+
+| In the Plan tab | What you see |
+| --- | --- |
+| The header | "PLAN", the version and the plan's status: "Waiting for approval", "Accepted", "Revised" or "Replied". |
+| The version menu | With more than one plan, the header names the version, such as "v2 of 2". Its menu lists every version, newest first, with "· latest" beside the newest. Pick one to read it. |
+| The copy button ("Copy the plan as markdown") | At the right of the workspace's tab row. It reads "writing…" while the plan streams. |
+| The plan | At reading size, with "Writing the plan…" above it while it streams |
+| "No plan yet — with plan mode on, the agent proposes one here." | The session has no plan yet |
+
+The tab has no build button: you accept a plan from its card in the chat. Versions are numbered once the session's whole history has loaded. Until then, the menu names them "Latest", "Previous" and "2 versions back". A closed **Plan** tab comes back with the next plan, with **View plan →**, or from **Closed tabs** in the workspace's **+** menu.
+
+### Revise the plan
+
+1. Click **Revise** on the plan's card. A chip above your text reads "Revising:" and the plan's title, and the placeholder asks "What should change?".
+2. Say what should change, for example "Only the advanced classes need a waitlist.", and send.
+3. The agent answers with a new version. The earlier card folds to one line, "Plan · v1" with **View**, your reply is marked "Revising plan v1", and the new card reads "v2" and its step count.
+
+The chip's **×** ("Stop revising the plan") takes it off without sending anything. You don't need **Revise** to change a plan: any reply that leads the agent to a new plan does the same, and the earlier versions stay in the transcript and in the version menu.
+
+| The card reads | What it means |
+| --- | --- |
+| "Waiting for your approval" underneath | The newest plan, waiting for you to revise or accept it |
+| "Plan · v1", on one line | A newer version replaced this one. **View** opens it in the **Plan** tab. |
+| "Accepted · auto mode" | You accepted it with **Accept and use auto mode**. While the build runs, the line adds the steps done, such as "2 of 4 done". |
+| "Accepted · reviewing each step" | You accepted it with **Accept and review each step** |
+| No buttons, and "Replied" in the **Plan** tab | Outside plan mode, you replied with something other than accepting. A typed reply may itself approve the plan, so the card claims neither. |
+
+People you've [shared the session](/sharing) with see a **Proposed plan** card with the whole plan and a copy button, and no way to revise or build it.
 
 ## Build the plan
 
-When the agent is idle, and the session is still in plan mode or the plan is the latest thing in it, **Implement this plan** appears at the right of the workspace's tab row, beside the plan's copy button. It switches plan mode off and sends "Implement the plan." as your next message, and the button gives way to "Starting the build…". To change the plan first, reply in the composer instead.
+When the newest plan waits and the agent is idle, click **Accept and use auto mode** on its card. Alpha switches plan mode off, so the mode chip reads **Auto**, and sends "Implement the plan." as your next message. The card's buttons give way to "Starting the build…".
+
+The chevron beside the button ("Choose how to accept the plan") opens two ways to accept:
+
+| Option | Its line | What Alpha sends |
+| --- | --- | --- |
+| **Accept and use auto mode** | "Builds the whole plan without stopping" | "Implement the plan." |
+| **Accept and review each step** | "Pauses after every step for your OK" | "Implement the plan one step at a time: after each step, stop and wait for my OK before starting the next." |
+
+With **Accept and review each step**, the agent stops after each step and waits. Reply when you're ready for the next one, or say what to change first. To change the plan before any build, click **Revise** instead.
 
 | Message | What happened | What to do |
 | --- | --- | --- |
-| "Plan mode couldn't be switched off, so the plan wasn't sent." | The mode change didn't save, so Alpha held the message back. | Click **Implement this plan** again. |
-| "The plan in "…" wasn't sent: the session was left before its build started. Its Plan tab offers Implement again." | You opened another session before the build message went out. | Go back to the session and click **Implement this plan**. |
+| "Plan mode couldn't be switched off, so the plan wasn't sent." | The mode change didn't save, so Alpha held the message back. The message shows on the card. | Click **Accept and use auto mode** again. |
+| "The plan in "…" wasn't sent: the session was left before its build started. Its plan card in the chat offers Accept again." | You opened another session before the build message went out. | Go back to the session and click **Accept and use auto mode** on the card. |
 
-A plan the agent proposes outside plan mode gets the same button, for as long as nothing has been sent after it. [Queued messages](/chat/queue-and-steer) run in whatever mode the session is in when their turn comes.
+A plan the agent proposes outside plan mode gets the same buttons, for as long as nothing has been sent after it. [Queued messages](/chat/queue-and-steer) run in whatever mode the session is in when their turn comes.
 
 ## Track progress in the plan dock
 
@@ -157,8 +206,6 @@ New sessions run with full access, so they never ask permission. You'll only see
 | **Deny** | The action doesn't run, and Claude is told so. | "Denied" |
 
 **Workspace write** cards, which ask before the agent publishes your app or starts a server, offer only **Allow once** and **Deny**. A card left open when the turn ends reads "The turn ended before this was answered — the action was not taken." Viewers see "Waiting for the session's owner to approve."
-
-{/* screenshot to capture: /images/chat/chat-approval-card.png — An approval card in a Claude Code session on Ask me. Nothing runs until you choose. */}
 
 ## Next steps
 

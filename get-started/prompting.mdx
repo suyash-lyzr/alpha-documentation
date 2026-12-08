@@ -102,6 +102,7 @@ Pointing beats describing. Each of these puts exact context ahead of your text, 
 | Words on the page you want changed | **Edit** in the Preview, click the text and type over it, then press **Send** in the bar along the bottom | [Point at and draw](/workspace/point-and-draw) |
 | A layout or visual problem | **Draw** in the Preview, mark it up, then **Add to chat** | [Point at and draw](/workspace/point-and-draw) |
 | An error in the app | Open **Logs** in the Preview and click the paperclip ("Attach the last lines to your next message") | [Preview your app](/workspace/preview) |
+| A passage of the agent's reply | Select it in the reply, then click **Ask about this**. It goes into the composer as a quote. | [The composer](/chat/composer#ask-about-part-of-a-reply) |
 | A few lines of code | Select them in the editor, then **Add selection to prompt** or <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>L</kbd> (Ctrl on Windows and Linux) | [Point at and draw](/workspace/point-and-draw) |
 
 <Frame caption="A chip waits above your text until you send.">
@@ -122,13 +123,11 @@ When only you can decide something, the agent asks instead of guessing. Its ques
 
 Afterwards the card lists your answers, and "Left to the agent" for the ones you skipped. See [Answer the agent's questions](/chat/plan-mode#answer-the-agent’s-questions).
 
-When the shape of the work isn't settled yet, switch on [plan mode](/chat/plan-mode) with the **Build**/**Plan** chip at the right of the composer, or <kbd>⇧</kbd> <kbd>Tab</kbd>. The agent explores, asks a few questions and proposes a plan. It changes no files until you press **Implement this plan**.
+When the shape of the work isn't settled yet, switch on [plan mode](/chat/plan-mode) with the **Auto**/**Plan** chip at the right of the composer, or <kbd>⇧</kbd> <kbd>Tab</kbd>. The agent explores, asks a few questions and proposes a plan as a card in the chat. It changes no files until you click **Accept and use auto mode** on that card, and **Revise** lets you change the plan first.
 
 ## Keep keys out of your messages
 
 Anything you type lands in the transcript. When the composer holds something shaped like a known key, a warning strip names it.
-
-{/* screenshot to capture: /images/chat/chat-pasted-key-warning.png — The warning is advisory: it never blocks sending. */}
 
 <Warning>
 Never paste API keys, passwords or database URLs into a message. Add them under [Secrets](/secrets) instead. The agent reads them as environment variables, and the values stay out of the transcript. For a GitHub token, connect GitHub in the **GitHub** tab instead.
@@ -147,10 +146,10 @@ One message with many unrelated asks gets uneven attention. Break it up.
 
 ## Start from an example prompt
 
-These come from the suggestion chips under the composer on the [home screen](/sessions/home-screen). Click a chip, hover a row to preview its prompt, and click the row to fill the composer. A pick replaces whatever you had typed (<kbd>⌘</kbd> <kbd>Z</kbd>, or Ctrl Z on Windows and Linux, brings your draft back), and nothing is sent, so edit it first.
+These come from the suggestion chips on the [home screen](/sessions/home-screen#start-from-a-suggestion). Click **Suggestions** under the composer, click a chip, hover a row to preview its prompt, and click the row to fill the composer. A pick replaces whatever you had typed (<kbd>⌘</kbd> <kbd>Z</kbd>, or Ctrl Z on Windows and Linux, brings your draft back), and nothing is sent, so edit it first.
 
 <Frame caption="The Apps list opens where the chip row was.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/home-suggestions-open.webp" alt="The home screen with the empty composer and, below it in place of the suggestion chips, the Apps panel open, with the Apps icon and title in its header and a close X on the right. Its rows read: Build a portfolio site and publish it live, highlighted with a chevron; Track habits with streaks and reminders; Take bookings for my small business; Manage my team's time-off requests; Run an online store with Stripe checkout; Make a neon snake game for the browser." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/home-suggestions-open.webp" alt="The home screen with the empty composer and, below it in place of the suggestion chips, the Apps panel open, with the Apps icon and title in its header and a close X on the right. Its rows read: Build a portfolio site and publish it live, highlighted with a chevron; Track habits with streaks and reminders; Take bookings for my small business; Manage my team's time-off requests; Run an online store with checkout; Make a neon snake game for the browser." />
 </Frame>
 
 <Tabs>
@@ -160,7 +159,7 @@ These come from the suggestion chips under the composer on the [home screen](/se
     ```
 
     ```text
-    Build a habit tracker with Google sign-in, a database, streaks and reminders, then publish it.
+    Build a habit tracker with sign-in, a database, streaks and reminders, then publish it.
     ```
   </Tab>
   <Tab title="Agents">
