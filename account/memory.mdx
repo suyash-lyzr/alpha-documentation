@@ -1,57 +1,63 @@
 ---
 title: "Memory"
 sidebarTitle: "Memory"
-description: "The agent keeps notes about you and your repositories across sessions. See what it remembers, ask it to remember or forget, and edit, pin or turn off memory in Settings."
+description: "The agent keeps what it learns about you and your repositories as pages in your account. See what every session gets, ask it to remember or forget, read, edit and delete pages in Settings, import memory from another AI, or turn memory off."
 ---
 
-The agent keeps notes about you and your repositories in your account, so a new session doesn't start from zero. Your test command, a publishing rule or how you like replies is learned once, filed under a topic, and used by every session that needs it. You see every note on the **Memory** page in **Settings**, where you can edit, pin or delete them, or turn memory off.
+import { uploadMax } from '/snippets/limits.mdx';
+
+The agent keeps what it learns about you and your repositories as a tree of pages in your account, so a new session doesn't start from zero. At the top sits `me.md`: who you are, how you work, and an **Always** list of rules every session follows. Each repository can have a page of its own, and other subjects get pages of their own. You read, edit and delete every page on the **Memory** page in **Settings**, where you can also import what another AI knows about you, or turn memory off.
 
 ```mermaid
 flowchart LR
-  ask["You ask or correct"] --> note["A note under a topic"]
-  note --> next["Next session gets pins and topics"]
-  next --> open["Agent opens a topic that fits"]
+  ask["You ask or correct"] --> page["Agent saves it to a page"]
+  page --> next["New session gets me.md and list"]
+  next --> open["Agent opens pages that fit"]
   classDef focus stroke:#1A54F0,stroke-width:1.5px;
-  class note focus
+  class page focus
 ```
 
 ## What does the agent remember?
 
-Each note is one short fact, filed under a topic such as **Tests**, **Publishing** or **Replies**. The agent saves one when:
+Each line on a page is one fact. The agent saves one when:
 
-- You ask it to remember something.
-- You correct how it works, or state a preference that should last, such as "Keep status answers to four lines". It pins lasting preferences, so every session has them in full.
+- You ask it to remember something, or to forget something it saved.
+- You correct how it works, or state a preference that should last, such as "Keep status answers to four lines".
 - It had to work out a lasting fact about your project that the files don't show, such as the command that runs the tests, a rule about where you publish, or a pitfall in the build.
 
-By default it saves nothing, and most sessions add no note. When it saves, changes or forgets a note, it tells you in one line and names the topic.
+By default it saves nothing, and most sessions add nothing. When it saves, it tells you in one line what it saved and on which page.
+
+Where a fact goes:
+
+| Kind of fact | Page |
+| --- | --- |
+| A rule for every session, such as "always" or "never" | The **Always** list in `me.md` |
+| Who you are and how you like to work | `me.md` |
+| A repository's build, tests, conventions or pitfalls | That repository's page, such as `repos/harbor-sailing-harbor-web.md` for `harbor-sailing/harbor-web` |
+| Anything else | The page whose title fits. The agent starts a new page only when none fits. |
 
 It never saves:
 
-- Secrets, keys or passwords. If one of your secret values ends up in a note anyway, it's saved as `[redacted]`, the way the transcript [hides values](/secrets#how-are-values-hidden-in-the-transcript).
+- Secrets, keys or passwords. If one of your secret values, or text that looks like a key or token, ends up on a page anyway, it's saved as `[redacted]`, the way the transcript [hides values](/secrets#how-are-values-hidden-in-the-transcript).
 - Progress on the task at hand, such as pull request numbers, branch names or what's done so far. Your earlier sessions keep that, and the agent can search them.
 - Guesses.
 - Anything your repository or its docs already say.
 
-A note is background, not an order. What you say in the session wins over a note, and the agent checks a note against the repository before acting on it. A note that turns out to be wrong gets corrected or forgotten.
+A page is background, not an order. What you say in the session wins over a page, and the agent checks a page against the repository before acting on it.
 
-## How a new session uses your notes
+## How a new session uses your memory
 
-Every new session starts with your pinned notes in full and the list of your topics, each with a one-line description of what its notes cover. The topics used most, and most recently, come first. The agent opens a topic when its description fits the task, the way it reads a [skill](/skills/overview) whose description fits, and leaves the rest closed.
+Every new session starts with:
 
-Before it tells you something isn't saved, or asks you for something an earlier session may have learned, the agent searches your notes and your earlier sessions. Opening or finding a topic counts as a use, so topics you rely on stay near the top.
+- `me.md` in full, with its **Always** list.
+- The page of each repository attached to the session, in full.
+- The list of your other pages, each with its path and title.
 
-When notes change, whether the agent changed them in another session or you edited them in **Settings**, each session gets the new list with its next message.
+The agent opens a page from the list when the task touches it, and leaves the rest closed. Before it tells you something isn't saved, or asks you for something an earlier session may have learned, it searches your pages and your earlier sessions.
 
-## Notes about you and notes about a repository
+When your pages change, whether the agent changed them in another session or you edited them in **Settings**, each session gets the new version with its next message.
 
-Notes live in one of two places:
-
-| Place | What goes there | Which sessions get it |
-| --- | --- | --- |
-| **Account** | Facts about you, or that hold across your work, such as how you like replies | Every session you own |
-| A repository, such as `harbor-sailing/harbor-web` | Facts about that repository's code, build or conventions, such as its test command | Only sessions where that repository is attached |
-
-A session with two repositories attached gets the account's notes and both repositories' notes. To attach a repository, see [Connect GitHub and add repositories](/github/connect#add-a-repository).
+To see exactly what a new session starts with, open **Settings → Memory** and click the eye icon, **What the agent sees** (see [Browse your memory](#browse-your-memory)).
 
 ## Ask the agent to remember or forget
 
@@ -60,105 +66,191 @@ Say it in plain words, in any session:
 | You want | Ask, for example |
 | --- | --- |
 | Save a fact | "Remember that the end-to-end tests need the seed database." |
-| Save something every session should know | "Always remember: I review pull requests myself, so never merge." |
-| Change a note | "The tests run with bun now, not npm. Update your note." |
-| Forget a note | "Forget what you saved about the staging server." |
-| Pin or unpin a note | "Pin the note about reply length." |
+| Add a rule every session follows | "Always remember: I review pull requests myself, so never merge." |
+| Change something saved | "The tests run with bun now, not npm. Update your memory." |
+| Forget something | "Forget what you saved about the staging server." |
+| Keep a page on one subject | "Keep a page about Harbor's booking rules." |
 | See what it knows | "What do you remember about this repository?" |
+| Find something from earlier work | "Check your memory and earlier sessions: what did we decide about booking reminders?" |
 
-The agent edits a note that already covers the subject instead of adding a second one. A correction replaces the old value, and a change over time keeps both, such as "publishes by tag (previously by merge to main)".
+The agent changes a line that already covers the subject instead of adding a second one, and a correction replaces the old value. To forget, it removes the line. It never deletes or moves a whole page: you delete pages yourself in **Settings** (see [Delete a page](#delete-a-page)).
 
 ## Browse your memory
 
-Open **Account menu → Settings** and pick **Memory** in the list of sections, beside **General**.
+Open **Account menu → Settings** and pick **Memory** in the list of sections.
 
-At the top, **Remember across sessions** turns memory on or off (see [Turn memory off](#turn-memory-off)). Below it, the page lists your notes in sections: **Account** first, then one section per repository, headed by its name, such as `harbor-sailing/harbor-web`. Each section shows:
+At the top, **Remember across sessions** turns memory on or off (see [Turn memory off](#turn-memory-off)). Below it, **Memories** lists your pages as a tree:
 
-- **Pinned notes**, if it has any: each pinned note with a pin icon, and its topic at the right. Click one to open its topic with that note unfolded.
-- **Topics**: one row each, with the topic's name, its one-line description and how many notes it holds, such as "3 notes". The first eight show, the ones used most and most recently first. **Show all 12 topics** (with your count) unfolds the rest, and **Show fewer** folds them again.
+- **me** comes first, in bold.
+- Then one row per folder, such as **Repos**, with how many pages it holds. Click a folder to unfold its pages.
+- Then the other pages. Each page row shows the page's title (its first line) and when it last changed, such as "2h ago".
 
-Type in **Search memory** to find a note or a topic. It matches topic names, descriptions and other names, and the text and detail of every note, in every section. While you search, the pinned notes are hidden, every matching topic shows, and a topic that matched through one of its notes shows that note's text in place of its description. Click the row to open the topic with that note unfolded. If nothing matches, the page says "Nothing matches “…”." with your search.
+Click a page row to unfold the first lines of the page in place, then **Read more** to open the whole page (see [Read a page](#read-a-page)). A row that changes while you watch lights up briefly.
+
+Beside the **Memories** heading are:
+
+| Control | What it does |
+| --- | --- |
+| **Import** | Opens **Import memory**, to bring in what another AI knows about you (see [Import memory from another AI](#import-memory-from-another-ai)). Hidden while memory is off. |
+| Eye icon, **What the agent sees** | Shows a card with the exact text a new session starts with, its size (such as "· 1.2 KB") and a copy button. The card says: "Every new session starts with this text. A session with a repository attached also gets that repository's page. The agent reads any other page when it needs it." Click the icon again to hide it. |
+| Graph icon, **Graph** | Opens your pages as a graph (see [Explore the graph](#explore-the-graph)). Greyed out while you have no pages. |
 
 | What you see | What it means |
 | --- | --- |
-| "No notes yet. An agent saves one when you ask it to remember something or correct how it works." | You have no notes. |
-| **Name only** on a topic | The list of topics is full, so agents see only this topic's name until they open it. |
-| "Pinned notes 85% full" or "Topic list 90% full" beside a section's name | The section is close to its room for pinned notes or topic descriptions. It shows only past 80%. |
-| "Topic list full, 3 by name only" | That many topics in the section are **Name only**. |
-| "Pinned notes over the limit" | The section's pinned notes take more than their room. Unpin a note. |
+| "No pages yet." | You have no pages. The agent starts them the first time it saves something, or you can [import](#import-memory-from-another-ai) them. |
+| A message in red under **Memories** | Your pages couldn't be loaded. Reload the page. |
 
-<Frame caption="Settings → Memory: pinned notes and topics for your account, then one section per repository.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/account/memory-page.webp" alt="The Settings page with Memory selected. A card reads Remember across sessions, Agents keep what you teach them and use it in later sessions., with the switch on, and below it a Search memory box. The Account section has two pinned notes, Never merge pull requests; I review them myself. (Publishing) and Keep status answers to four lines. (Replies), then the topics Tests (3 notes), Publishing (2 notes) and Replies (2 notes), each with its description. A section headed harbor-sailing/harbor-web holds the topic Build with 2 notes." />
-</Frame>
+Settings has no search box. To find something, ask the agent: it searches your pages and your earlier sessions.
 
-## Open a topic
+## Read a page
 
-Click a topic's row and it opens in place of the list. **‹ Memory** at the top, or <kbd>Esc</kbd>, takes you back to where you were in the list.
+**Read more** opens the page in a large window over Settings:
 
-The topic's page shows:
+- On the left, **Pages** lists every page with their count. **Hide pages** folds the list away, and **Show pages** brings it back.
+- At the top of the page are its path, such as `repos/harbor-sailing-harbor-web.md`, and when it last changed, then **Edit**, the bin icon (**Delete page**) and **Close**.
+- **Graph** switches the window to the graph and back.
 
-- Its name, with the repository it belongs to, if any, and when it was last used, such as "Used 2d ago". A **Name only** topic adds "Agents see only its name until they open it".
-- Its description, and "Also called …" with its other names, if it has any.
-- **Notes**: every note in the topic. When a topic holds more than agents read at once, the least-used notes fold under **Less used (2)**, with your count. Agents see those only when they ask for every note in the topic.
+The page shows as formatted text:
 
-**Edit** at the top right changes the topic's **Description** ("What it covers, when to read it") and its **Other names, one per line**, then **Save** or **Cancel**. **Save** stays greyed out until the description has some text. The description is what agents read to decide whether to open the topic, so name the commands, services and paths it covers.
-
-**Delete** removes the topic and every note in it, after a confirmation: "Delete the topic “…” and its 3 notes? This cannot be undone."
-
-<Frame caption="A topic opens in place of the list. Click a note to see its detail and its buttons.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/account/memory-topic.webp" alt="The Tests topic open on Settings → Memory: ‹ Memory at the top, the heading Tests with Used 2d ago, and Edit and Delete at the right. The description is followed by Also called testing, e2e. Under Notes, the first note, Run the tests with npm test; run npm run seed first for the end-to-end tests., is unfolded with its detail, Used 2d ago · from Harbor bookings, and Edit, Pin and Delete buttons. Two folded notes follow." />
-</Frame>
-
-## Edit, pin or delete a note
-
-Click a note to unfold it. You see its detail, if it has one, then when it was last used and, for a note saved in a session, "from" and that session's title as a link. Under that are three buttons:
-
-| Button | What it does |
+| On the page | What it means |
 | --- | --- |
-| **Edit** | Opens the note's text and its **Detail (optional)** box, then **Save** or **Cancel**. The note stays one line: a line break becomes a space. |
-| **Pin** / **Unpin** | A pinned note goes in full to every session that gets its section, and shows a pin icon. |
-| **Delete** | Removes the note at once, with no confirmation. A topic whose last note you delete goes with it. |
+| A link to another page | Pages name each other as `[[path]]`, such as `[[repos/harbor-sailing-harbor-web]]`, shown by the other page's title. Click it to open that page, or `[[page#Heading]]` to open it at that heading. |
+| A faint, dotted link | It names a page that doesn't exist. Its tooltip reads "No page yet". |
+| A small speech-bubble icon after a line | The fact came from an earlier session. The tooltip reads "From a past session" with the session's title and date, and a click opens that session in a new tab. |
+| An image link | An image on another site isn't loaded. Click the link to open it in a new tab. |
+| "Empty page." | The page has no text. |
+| **Linked from** under the page | The pages that link here, with their count. Click one to open it. |
+| **Mentions** under the page | Lines on other pages that name this page without linking to it, with their count. Click **Mentions** to unfold them. |
+| "This page was moved or deleted." | The page is gone since you opened it. **Back to pages** returns you to the list. |
 
-If an agent changed the note while you were editing it, saving shows "This note changed since you opened it; it now reads: “…”. Save again to replace it." **Save** again to keep your version, or **Cancel** to keep the agent's.
+Press <kbd>Esc</kbd>, click **Close** or click outside the window to close it.
 
-Pinning has a limit. If one more pinned note wouldn't fit in the section's room, a message in red asks you to unpin another first.
+## Explore the graph
+
+The graph icon beside **Memories**, or **Graph** in the page window, shows every page as a dot:
+
+- `me.md` sits at the centre.
+- Each folder is a larger dot in a colour of its own, and its pages are small dots around it.
+- At first, only `me.md` and the top folders are named. Zoom in to see every name.
+
+Hover a dot, or click it, to see its lines and dim the rest: a folder's lines go to its pages, a page's line goes to its folder, and links between pages are dotted curves with small arrows showing which way they point.
+
+| To | Do this |
+| --- | --- |
+| Read or edit a page | Click its dot. The page opens beside the graph, with **Edit** and **Delete page**. **Close page** closes it. |
+| See what a folder holds | Click its dot. Its pages are listed beside the graph, newest first. Pick one to read it, and the folder's name at the top takes you back to the list. **Close folder** closes the list. |
+| Move around | Scroll, or drag the empty canvas. Pinch to zoom. |
+| Bring everything back into view | **Fit to view** at the bottom left, which lights up when the graph is out of sight. Or press <kbd>0</kbd>, or double-click the empty canvas. |
+| Pull a dot around | Drag it. A folder's pages follow it, and everything springs back when you let go. Nothing is saved. |
+| Close what's open | <kbd>Esc</kbd> closes one layer at a time: a page opened from a folder, then the folder, then the window. Clicking the empty canvas closes the page beside the graph. |
+
+## Edit a page
+
+Open the page and click **Edit**. The page's text opens as plain Markdown. Change it, then click **Save**, or press <kbd>⌘</kbd><kbd>Enter</kbd> (<kbd>Ctrl</kbd><kbd>Enter</kbd> on Windows and Linux). **Cancel** drops your changes.
+
+To give every session a rule of your own, add a line under the `## Always` heading of `me.md`.
+
+If the page changes while you edit it, for example because the agent saved to it in a session, saving doesn't overwrite it:
+
+| What you see | What to do |
+| --- | --- |
+| "Changed while you were editing. It now reads:" with the newer text | **Use this version** replaces your text with the newer one. **Save over it** keeps your text and replaces the newer version. |
+| "Deleted while you were editing. Your text is kept here: save to make the page again with it, or Cancel to drop it." | **Make it again** saves your text as the page again. **Cancel** drops it. |
+| A message in red under the editor | The save was refused, for example because the page would be past the size of one page or your memory is full (see [Limits](#limits)). Shorten the page, or split it into pages and link them with `[[path]]`. |
+
+You can't start a new page or move one in **Settings**. To start a page, ask the agent, such as "Keep a page about Harbor's booking rules."
+
+## Delete a page
+
+Open the page and click the bin icon, **Delete page**. Deleting asks twice, because the app can't bring a page back:
+
+1. "Delete" and the page's path, such as "Delete repos/harbor-sailing-harbor-web.md?", saying "Agents stop reading it." and how many pages link to it, if any: "1 page links to it; those links will lead nowhere." Click **Continue**.
+2. "Really delete" and the page's name, saying "The app cannot bring it back." Click **Delete page**.
+
+**Cancel** at either step keeps the page.
+
+Deleting `me.md` asks differently: "Delete me.md?" explains that it goes to every session, with who you are, how you like to work and your Always rules. The second step, "Lose your Always rules?", says every Always line goes with it, and its button is **Delete me.md**.
+
+If the page changed after you opened it, it isn't deleted. The page shows "This page changed since you opened it, so it was not deleted. It now shows the latest version: read it, then delete again if you still want to."
+
+## Import memory from another AI
+
+Bring what Claude, ChatGPT, Claude Code, Codex or another AI knows about you into your pages:
+
+<Steps>
+  <Step title="Open the import">
+    Open **Settings → Memory** and click **Import**, beside **Memories**. The **Import memory** window opens: "Bring what Claude, ChatGPT or another AI knows about you into Alpha."
+  </Step>
+  <Step title="Copy the prompt into the AI you're leaving">
+    Step 1 reads "Copy this prompt into the AI you're moving from". Click **Copy** and send the prompt to that AI. It asks for everything the AI knows about you, in the sections **Always**, **About me**, **How I work**, **Projects**, **Repositories** and **Other**, one dated line per entry, with passwords, keys and tokens left out.
+
+    A chat app replies with a `memory.md` file to download, or the export in one block of text. A coding agent such as Claude Code or Codex saves a `memory-export` folder on your Desktop, holding `memory.md` and copies of its instruction and memory files, zipped as `memory-export.zip`.
+  </Step>
+  <Step title="Paste the reply or attach the file">
+    Step 2 reads "Paste its reply, or attach the .md or .zip it gives you". Paste the reply into the box, drop `memory.md`, `memory-export.zip` or a folder onto it, or use **Attach .md or .zip** or **Folder**. The box shows how many files you added and their size, such as "2 files · 14 KB", and how many were skipped. The **×** beside them, **Clear files**, removes them.
+  </Step>
+  <Step title="Add it to your memory">
+    Click **Add to memory**. A new session opens with your export attached and an import request in the composer. Send it. The agent files each part into your pages: **Always** into the Always list of `me.md`, **About me** and **How I work** into `me.md`, each repository into its own page, and the rest into the pages whose titles fit. It merges with what's already saved, and when it's done it lists what it saved, where, and what it skipped.
+  </Step>
+</Steps>
+
+What the import takes:
+
+| You add | What happens |
+| --- | --- |
+| Pasted text | Added as it is, with anything that looks like a key or password hidden first. |
+| `.md`, `.markdown` or `.txt` files | Read and added together, with anything that looks like a key or password hidden first. Up to 500 files and 5 MB in all. |
+| A `.zip` | Attached as it is, up to {uploadMax}. The agent unpacks it in the session. |
+| Anything else, or files in folders such as `node_modules` or `.git` | Skipped, and counted as skipped. |
+
+<Warning>
+Zips aren't checked for keys before they're attached, and the window says so once you add one: "Zips upload as they are and aren't scanned for secrets." The agent never copies a password, key or token into a page, but check what a zip holds before you add it.
+</Warning>
+
+| What you see | What it means |
+| --- | --- |
+| **Add to memory** greyed out | Nothing is pasted or attached yet. |
+| **Reading files…** on the button | The files you added are still being read. |
+| "That folder is too big to read whole, so only part of it was added. Drop a smaller folder, or the zip." | The folder you dropped held too many files. |
+| "Couldn't read the dropped files" | The browser couldn't read what you dropped. Try **Attach .md or .zip** instead. |
 
 ## Turn memory off
 
-Memory is on for every account. To turn it off, open **Settings → Memory** and switch off **Remember across sessions**. The line under it changes from "Agents keep what you teach them and use it in later sessions." to "Off. Agents start each session without these notes."
+Memory is on for every account. To turn it off, open **Settings → Memory** and switch off **Remember across sessions**.
 
 While memory is off:
 
-- No session gets your notes. A session already running is told with its next message that its earlier notes no longer apply.
-- The agent can't save, open, search or change notes, even when you ask it to.
-- Your notes stay. You can still browse, edit, pin and delete them in **Settings**.
+- No session gets your pages. A session already running is told with its next message that its earlier memory no longer applies.
+- The agent can't open, search or save pages, even when you ask it to.
+- **Import** is hidden, and **What the agent sees** says memory is off.
+- Your pages stay. You can still read, edit and delete them in **Settings**.
 
-Switch it back on, and every session gets your notes again with its next message. The switch belongs to your account, so it applies on every device.
+Switch it back on, and every session gets your pages again with its next message. The switch belongs to your account, so it applies on every device.
 
-<Frame caption="With memory off, agents start each session without your notes. The notes stay.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/account/memory-off.webp" alt="The Memory heading above a card that reads Remember across sessions and Off. Agents start each session without these notes., with the switch off at the right." />
-</Frame>
+## Who can see your memory?
 
-## Who can see your notes?
+Your pages are yours alone. The **Memory** page shows only your own, and only sessions you own get them. Someone who shares a session with you doesn't get your pages in it, and your pages never reach their sessions.
 
-Your notes are yours alone. The **Memory** page shows only your own, and only sessions you own get them. Someone who shares a session with you doesn't get your notes in it, and your notes never reach their sessions.
+A session's transcript is a different matter. People you [share a session](/sharing) with watch every command and reply, so in that session they can read the pages the agent opens and what it saves there. Keep that in mind before you share a session in which the agent works with memory.
 
-A session's transcript is a different matter. People you [share a session](/sharing) with watch every command and reply, so in that session they can read the notes the agent opens and the notes it saves or changes there. Keep that in mind before you share a session in which the agent works with memory.
+If you turn on **Allow forking** when you share a session, a viewer who forks it gets a copy without your memory. The share window says so: "Viewers can copy this session — files and conversation — into their own. Your secrets, sign-ins and memory are removed." The copy gets the viewer's own memory, like any session of theirs (see [Fork a session](/sessions/fork-and-delete#fork-a-session)).
 
-If you used Alpha as a guest and later sign in to an account from the same browser, your notes move to that account with the rest of your guest work (see [Using Alpha without an account](/account/your-account#using-alpha-without-an-account)).
+An outside app you connect to Alpha, such as Claude Code, can read and change your pages only if you allow "Read and write your memory, the notes every session's agent reads" when you connect it. The consent page warns: "What it writes reaches every future session's agent." **Disconnect** in **Settings → Connected apps** takes that access away.
+
+If you used Alpha as a guest and later sign in to an account from the same browser, your pages move to that account with the rest of your guest work (see [Using Alpha without an account](/account/your-account#using-alpha-without-an-account)). A guest page whose path your account already has goes into a `from-guest` folder, and pages that would take your account past its [limits](#limits) are dropped.
 
 ## Limits
 
 | What | Limit |
 | --- | --- |
-| A note | One line of up to 300 characters |
-| A note's detail | Up to 4,000 characters |
-| A topic's description | One line of up to 150 characters |
-| A topic's other names | Up to 8, each up to 40 characters |
-| Notes | 300 for the account, and 300 for each repository. Once one is full, a note there has to be forgotten before another is saved. |
-| Topics | 60 for the account, and 60 for each repository |
-| Pinned notes | 3 KB for the account, and 3 KB for each repository |
-| Topic descriptions sent to a new session | 3 KB for the account, and 3 KB for each repository. Topics past it go as **Name only**. |
+| Pages | 200 per account. Once full, delete or merge pages before the agent can start another. |
+| One page | 16 KB. Split a longer page into pages that link to each other. |
+| All pages together | 2 MB per account |
+| `me.md` in a new session | The first 3 KB. The agent opens the rest when it needs it. |
+| A repository's page in a new session | The first 2 KB. The agent opens the rest when it needs it. |
+| The list of pages in a new session | 3 KB. Past that, folders are listed by how many pages they hold, and the agent opens a folder to see the rest. |
+| Folders | Up to three deep |
+| Import | 500 text files and 5 MB of text in all. A zip can be up to {uploadMax}. |
 
 ## Next steps
 
