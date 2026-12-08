@@ -1,7 +1,7 @@
 ---
 title: "Branches, commits and pull requests"
 sidebarTitle: "Commit and open PRs"
-description: "Branch, commit, push and open pull requests from the GitHub tab, publish new work as a fresh repository, and review changes before you merge."
+description: "Branch, commit, push and open pull requests from the GitHub tab, save new work to a fresh repository, and review changes before you merge."
 ---
 
 import { reposMax } from '/snippets/limits.mdx';
@@ -9,43 +9,36 @@ import { PromptCard } from '/snippets/prompt-card.jsx';
 
 The **GitHub** tab is the session's git panel: you switch branches, commit what the agent changed, push and open pull requests without leaving Alpha. To connect an account or attach a repository first, see [Connect GitHub and add repositories](/github/connect).
 
-Open it with **GitHub** in the workspace header, beside **Share**. Only the session's owner sees it.
-
-<Frame caption="One repository, top to bottom: the account commits are authored as, the repository with its pull request button, then branch, changes and pull requests.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/github/github-tab-overview.webp" alt="The GitHub tab. A bar reads Connected as harbor-sailing, with a Manage button. Below it the repository harbor-sailing/harbor-bookings with a switcher chevron, open-on-GitHub and refresh icons, and a dark Push & create PR ↑2 button. The branch row shows feature/waitlist, a ↑2 pill and Push. CHANGES 0 reads working tree clean, and PULL REQUESTS 2 lists #11 Show instructor photos on class cards and #9 Fix time zone on Sunset cruise times." />
-</Frame>
+Open it with **GitHub** in the workspace header, beside **Share**. Only the session's owner sees it. Each repository has two tabs, **Changes** and **Pull requests**, with the branch picker at their right; the [repo switcher](/github/connect#find-your-way-around-the-github-tab) in the title moves between the session's repositories.
 
 Pick the place by what you want to do:
 
 | You want to | Use |
 | --- | --- |
-| Switch to a branch or start a new one | The branch row in the **GitHub** tab |
-| Commit and push what changed | **Changes** in the **GitHub** tab |
-| Open a pull request | The pull request button in the tab's header, **Create pull request** |
-| Put a project the agent built on GitHub for the first time | **Publish to GitHub** |
+| Switch to a branch or start a new one | The branch picker |
+| Commit and push what changed | The **Changes** tab |
+| Open a pull request | **Ready for review**, on either tab |
+| See the repository's open pull requests | The **Pull requests** tab |
+| Put a project the agent built on GitHub for the first time | **Save to a new repo** |
 | Have the changes checked before you merge | `/review` |
 | Read the raw diff in the transcript | `/diff` |
 | Merge, rebase, resolve a conflict or rewrite history | Ask the agent |
 
 ## Switch or create a branch
 
-Click the branch row to open the branch list, then type in **Filter branches…**. Local branches come first, with a check on the current one. Branches that exist only on GitHub follow under **origin**.
+Click the branch picker to open the branch list, then type in **Filter branches…**. Local branches come first, with a check on the current one. Branches that exist only on GitHub follow under **origin**. When nothing matches, it reads "No branches match".
 
 Type a name that doesn't exist yet and the list offers it, such as **Create feature/login**. Alpha creates the branch from where you are and switches to it. A name git wouldn't accept is never offered.
 
-<Frame caption="Type a new name and Create appears at the top of the list.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/github/github-branch-switcher.webp" alt="The branch list open under feature/waitlist. The filter field holds feature/waitlist-emails and the only row is Create feature/waitlist-emails. Above it are the repository header with Push & create PR ↑2 and the ↑2 and Push controls; PULL REQUESTS 2 sits below." />
-</Frame>
-
-When you switch to an existing branch with uncommitted changes, its name shows dimmed until git answers. If the changes would be overwritten, git refuses and the panel says why. If the branch row reads **detached @** and a commit, no branch is checked out: pick or create one, because the pull request button needs a branch.
+When you switch to an existing branch with uncommitted changes, its name shows dimmed until git answers. If the changes would be overwritten, git refuses and the panel says why. If the picker reads **detached @** and a commit, no branch is checked out: pick or create one, because a pull request needs a branch.
 
 <Tip>
-Create a branch before you commit on `main`. Pull requests can't be opened from the default branch.
+Create a branch before you commit on `main`. Pull requests can't be opened from the default branch, so **Ready for review** never shows there.
 </Tip>
 
 ## Read the changes
 
-**Changes** lists every file that differs from the last commit, or reads "working tree clean". Each file carries a letter, as in VS Code:
+The **Changes** tab starts with what's waiting to sync with GitHub (see [Commit, push and pull](#commit-push-and-pull)), then lists every file that differs from the last commit, such as "6 files changed". The list scrolls once it's long. Each file carries a letter, as in VS Code:
 
 | Letter | Colour | Meaning |
 | --- | --- | --- |
@@ -56,79 +49,76 @@ Create a branch before you commit on `main`. Pull requests can't be opened from 
 | **R** | Neutral | Renamed. Hover over it to see the old and new paths. |
 | **!** | Red | Conflict: git needs a decision before you can commit |
 
-Beside the branch name, a pill shows where it stands against GitHub. **unpublished** means it has never been pushed. ↑ counts commits GitHub doesn't have yet, and ↓ counts commits you don't. **Refresh from GitHub**, beside the repository name, fetches the latest from GitHub at once.
+With nothing changed and nothing to push, the tab shows **Ready for review** when a pull request can be opened. Otherwise it reads "No changes yet": "When Alpha edits files in this repo, they'll show up here, ready to commit and push.", with "Up to date with main on GitHub" when nothing is behind. **Refresh from GitHub**, in the header, fetches the latest from GitHub at once.
 
 ## Commit, push and pull
 
-Type a message in **Commit message (⌘↵ commits & pushes)** and pick one of two buttons:
+Type a message in **Commit message** and pick one of two buttons. The line beside them names the branch, such as "to feature/waitlist".
 
 | Button | What it does |
 | --- | --- |
-| **Commit & push** | Commits every change listed and pushes the branch. Shortcut: <kbd>⌘</kbd><kbd>Enter</kbd> (Ctrl on Windows and Linux). |
-| **Commit** | Commits every change listed and keeps it local. The pill counts it as ↑1. |
+| **Commit & push** | Commits every change listed and pushes the branch. Shortcut: <kbd>⌘</kbd><kbd>Enter</kbd> (Ctrl on Windows and Linux) in the message field. |
+| **Commit only** | Commits every change listed and keeps it in the session. The "not pushed yet" row counts it. |
 
-A commit always includes every listed file. To commit only some, ask the agent. If the push is refused, the commit still stands, counted as ahead, and the panel shows git's reason.
+Both wait for a message. A commit always includes every listed file. To commit only some, ask the agent. If the push is refused, the commit still stands, counted as not pushed, and the panel shows git's reason. Each repository runs one git operation at a time, so the other buttons wait while one runs.
 
-<Frame caption="One message, then Commit & push or Commit. The letters tell you what each file is about to do.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/github/github-changes-commit.webp" alt="The GitHub tab on harbor-sailing/harbor-bookings, branch feature/waitlist. CHANGES 6 lists six files with their letters: db/migrations/0004_waitlist.sql A, src/components/WaitlistButton.tsx U, src/routes/waitlist.ts U, src/routes/classes.ts M, src/lib/email.ts M and src/lib/old-waitlist.ts D. The message field reads Add a class waitlist, with Commit & push and Commit below." />
-</Frame>
+Your half-typed message stays when you look at **Pull requests** and come back.
 
-**Pull** appears in the branch row when GitHub has commits you don't. It only fast-forwards: if both sides have moved on, git refuses rather than merge behind your back. **Push** appears when everything is committed but not yet on GitHub. Each repository runs one git operation at a time, so the other buttons wait while one runs.
+Two rows can sit above the file list:
+
+| Row | Button | What it does |
+| --- | --- | --- |
+| "2 new commits on GitHub" | **Pull** | Brings them in. It only fast-forwards: if both sides have moved on, git refuses rather than merge behind your back. |
+| "3 commits not pushed yet · saved in Alpha only" | **Push** | Sends the branch's commits to GitHub. Commits you made stay on this tab until they're pushed. |
 
 ## Open a pull request
 
-The pull request button sits in the tab's header, beside **Refresh from GitHub**. It reads **Create pull request**, or **Push & create PR** with the number of commits to push when the branch has commits GitHub doesn't have yet or has never been pushed. Alpha pushes the branch for you first.
+Once the branch has commits the default branch doesn't, and no pull request is open for it, a **Ready for review** card shows on both tabs. It names the branches and the commits, such as "feature/waitlist → main · 3 commits". After a push, a red dot on **Pull requests** points you to it, until you open that tab.
 
 <Steps>
   <Step title="Commit your changes">
-    The pull request button appears only when **Changes** is empty. On the default branch it stays greyed out.
+    **Ready for review** shows on **Changes** once nothing is left to commit or push. On **Pull requests** it shows as soon as the branch has commits to offer, pushed or not.
   </Step>
   <Step title="Open the form">
-    Click the pull request button. The **New pull request** view shows your branch → a base selector set to the default branch, and a count such as "3 commits ahead of origin/main · will push first".
+    Click **Create pull request** on the card, or **Push & create PR** when the branch still has commits to push or has never been pushed. The **New pull request** view shows your branch → a base selector set to the default branch, and a count such as "3 commits ahead of origin/main · will push first".
   </Step>
   <Step title="Write the title and description">
     **Title** starts as your last commit's subject. **Describe the change… (optional)** is free text. Tick **Create as draft** for a draft pull request.
   </Step>
   <Step title="Create it">
-    Click **Create pull request**, or **Push & create pull request** when the branch still needs pushing. The button turns into **View PR #12**, which opens the pull request on GitHub.
-
-    <Frame caption="The form pushes the branch first when it needs to, then opens the pull request.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/github/github-new-pr.webp" alt="New pull request with a back arrow: feature/waitlist → main, and 3 commits ahead of origin/main · will push first. The title reads Add a class waitlist and the description Students can join a waitlist when a class is full. When a place opens, the first person on the list gets an email and 24 hours to book it. Below are an unticked Create as draft and a dark Push & create pull request button." />
-</Frame>
+    Click **Create pull request**, or **Push & create pull request** when the branch still needs pushing; Alpha pushes it first. The tab goes back to the repository, and the new pull request heads **From this session** on **Pull requests**.
   </Step>
 </Steps>
 
-The pull request button is greyed out, with the reason as its tooltip, in these cases:
+The **Pull requests** tab lists the repository's open pull requests, up to 50, most recently updated first:
 
-| Tooltip | What to do |
+| Group | What's in it |
 | --- | --- |
-| "You're on main — create a branch for the changes first" | [Create a branch](#switch-or-create-a-branch). Your commits come with it. |
-| "No commits vs origin/main yet" | Commit something on the branch first. |
-| None, while a git operation runs | Wait for the commit, push, pull or switch to finish. |
+| **From this session** | Pull requests from a branch this session has, the current branch's first. |
+| **Other open PRs in this repo** | Everything else that's open. |
 
-**Pull requests** lists up to 50 open pull requests, the current branch's pinned on top under "this branch · feature/login". Each row opens on GitHub, where you merge it.
+Each row shows the title and number, then "Draft ·" for a draft, the branches, and when it was updated and by whom. Click a row to open it on GitHub, where you merge it. With none open, the tab reads "No open pull requests in this repo."
 
-## Publish to GitHub
+## Save to a new repo
 
-**Publish to GitHub** creates a new repository from a project the agent built and pushes it. Open it from the empty tab's **Publish to GitHub** tile, or the repo switcher → **Publish to GitHub…**.
+**Save to a new repo** creates a new repository from a project the agent built and pushes it. Open it from the **Save to a new repo** row of a tab with no repositories, or the repo switcher → **Save to a new repo…**. It reads "Put what Alpha built in this session on GitHub, then keep working on it here."
 
 <Steps>
-  <Step title="Choose what to publish">
-    Alpha lists `/workspace` and each project folder in it, such as "12 items · main · 3 commits · uncommitted changes" or "will run git init". Folders already linked to GitHub are greyed out.
+  <Step title="Choose what to save">
+    Under **From**, Alpha shows the project folder, or one row per folder when the workspace has several, `/workspace` included, with what each holds, such as "12 items · main · 3 commits · uncommitted changes" or "will run git init". Folders already linked to GitHub read "already on GitHub" and can't be picked.
   </Step>
   <Step title="Pick the owner, name and visibility">
-    Under **Repository**, the **Owner** chips list your own account first, then each connected organization, and end in **Add organization**. If the owner you pick isn't connected yet, a line reads "GitHub isn't connected for harbor-dev yet — nothing can be created there until it is." with **Connect harbor-dev**, and the create button stays off until you do. The repository name is filled in from the folder: letters, digits, `-`, `_` and `.`, up to 100 characters. **Description (optional)** goes on the repository's GitHub page. Under **Visibility**, new repositories are **Private** ("Only you and people you invite") unless you pick **Public** ("Anyone on the internet can see it").
+    Under **Repository**, the owner button opens **Create the repo under**: your own account first, then each connected organization, and **Add organization**. If the owner you pick isn't connected yet, a line reads "GitHub isn't connected for harbor-dev yet — nothing can be created there until it is." with **Connect harbor-dev**, and the create button stays off until you do. The repository name is filled in from the folder: letters, digits, `-`, `_` and `.`, up to 100 characters; anything else reads "Use letters, digits, and - _ .". **Description (optional)** goes on the repository's GitHub page. Under **Visibility**, new repositories are **Private** ("Only you and people you invite can see it") unless you pick **Public** ("Anyone on the internet can see it").
+  </Step>
+  <Step title="Check what happens">
+    **When you save** lists what Alpha does to the folder: "Alpha sets up git and puts the files in a first commit" for a folder without git, or "Your uncommitted changes go into one commit"; ".env files that aren't committed yet stay out, and a .gitignore is added if there isn't one"; and "main is pushed, and this session keeps working on the repo", with the folder's branch.
   </Step>
   <Step title="Create and push">
-    Click **Create repository & push**; the line beside it says what happens, such as "Creates harbor-dev/harbor-site, initializes git with a starter .gitignore, and pushes everything." The button reads **Creating & pushing…** meanwhile. When it's done, the view reads **Published to GitHub**: "The code is pushed, and this session now works on the repository.", with the new repository, its visibility and branch, and **Open on GitHub**. Click **Go to the repository** to return to the tab with it attached.
-
-    <Frame caption="Pick the folder, the owner and the visibility. Alpha does the rest in one push.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/github/github-publish-form.webp" alt="Publish to GitHub. WHAT TO PUBLISH lists harbor-site (selected: 12 items · main · 3 commits · uncommitted changes), the workspace folder (3 items · will run git init) and harbor-bookings, greyed out as already on GitHub. REPOSITORY shows Owner harbor-sailing, the name harbor-sailing / harbor-site and the description The school's public website. VISIBILITY has Private selected over Public." />
-</Frame>
+    The bar at the bottom shows the new repository's name and visibility, such as "harbor-dev/harbor-site · Private". Click **Create repo and push**; it reads **Creating repo and pushing…** meanwhile, and **Cancel** goes back. When it's done, the tab opens the new repository with a **Saved to GitHub** notice: "Your work is pushed to main. New edits from Alpha will show up under Changes.", with **Open on GitHub**. × dismisses it.
   </Step>
 </Steps>
 
-A folder without a `.gitignore` gets a starter one that leaves out dependencies, build output, logs and `.env` files. A stray `.env` file stays out of the push either way. When every folder is already linked, the view reads **Already on GitHub**: "There's nothing new to publish. To send your latest changes there, ask the agent to commit and push them." A published repository counts toward the limit of {reposMax} ([Limits](/reference/limits)).
+The commit Alpha makes for uncommitted changes is named "Save to GitHub". A `.env` file that's already committed stays tracked and is pushed with the rest, so remove it from git first if it holds secrets. When every folder is already linked, the view reads **Already on GitHub**, names the repository each folder is linked to, and says "There's nothing new to publish. To send your latest changes there, ask the agent to commit and push them." A saved repository counts toward the limit of {reposMax} ([Limits](/reference/limits)).
 
 ## Review before you merge
 
@@ -143,11 +133,7 @@ A folder without a `.gitignore` gets a starter one that leaves out dependencies,
 
 `/review` followed by text skips the dialog and runs a custom review. A review waits for an idle session: during a turn, it answers "'/review' is disabled while a task is in progress."
 
-{/* screenshot to capture: /images/github/review-dialog-base-branch.png — Review against a base branch reads the whole branch the way a pull request would. */}
-
 `/diff` posts a **Workspace diff** card with the uncommitted changes of every repository in the workspace, new files included, one fold each. With nothing to show, it reads "No changes — the workspace matches its last commit."
-
-{/* screenshot to capture: /images/github/diff-card.png — One fold per repository; open the one you want to read. */}
 
 ## Ask the agent, or fix what git refused
 
@@ -167,14 +153,14 @@ Alpha will:
 2. Resolve the conflicts and run the tests.
 3. Push the branch and share the pull request's address.
 
-When git or GitHub refuses a commit, push, pull or branch switch, a red strip under the repository name shows its own words. Click it to dismiss it. The **New pull request** and **Publish to GitHub** views show their errors above their button.
+When git or GitHub refuses a commit, push, pull or branch switch, a red strip under the repository's header shows its own words. Click it to dismiss it. The **New pull request** and **Save to a new repo** views show their errors above their buttons.
 
 | Message | What to do |
 | --- | --- |
 | git says a switch would overwrite local changes | Commit them, or ask the agent to stash them, then switch again. |
 | git can't fast-forward on **Pull**, or rejects a push | Both sides have moved on. Ask the agent to merge or rebase, then push. |
-| "you already have a repository named harbor-landing — pick another name" | Change **Repository name**. |
-| "Resource not accessible by integration" on **Publish to GitHub** | Alpha may not create repositories under that owner yet. An owner of the account accepts Alpha's updated permissions on GitHub. |
+| "you already have a repository named harbor-landing — pick another name" | Change the repository name. |
+| "Resource not accessible by integration" on **Save to a new repo** | Alpha may not create repositories under that owner yet. An owner of the account accepts Alpha's updated permissions on GitHub. |
 
 More fixes are in [Troubleshooting and FAQ](/reference/troubleshooting).
 
@@ -182,7 +168,7 @@ More fixes are in [Troubleshooting and FAQ](/reference/troubleshooting).
 
 <CardGroup cols={2}>
   <Card title="Connect GitHub and add repositories" icon="github" href="/github/connect">
-    Add organizations, attach repositories (a limit of {reposMax}), and fix one that won't attach.
+    Add organizations, clone several repositories at once (a limit of {reposMax}), and fix one that won't attach.
   </Card>
   <Card title="Work on an existing repository" icon="route" href="/guides/existing-repo">
     The whole loop on harbor-api: plan, branch, review and open a pull request.

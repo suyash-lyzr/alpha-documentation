@@ -22,11 +22,8 @@ A live app can answer at up to three addresses. All of them are public and `http
 | Its address on your Alpha's domain | `https://harbor-bookings.apps.example.com` | The moment the app is live. You can [rename it](#rename-the-app’s-address). |
 | Your own domain | `https://www.harbor-sailing.com` | Once you [connect it](#connect-a-domain) and its state reads **Live**. |
 
-Alpha shows the best one as the app's address: your own domain once it's **Live**, else the address on your Alpha's domain. That's the address on the service's page in the **Publish** tab, in the **Publish** dialog and on the [**Published** page](/publish/monitor#see-everything-you’ve-published). The first address shows under it, after "also".
+Alpha shows the best one as the app's address: your own domain once it's **Live**, else the address on your Alpha's domain. That's the address on the service's **Overview** in the **Publish** tab and in the **Publish** dialog, and the one **Open app** and **Copy link** use on the [**Published** page](/publish/monitor#see-everything-you’ve-published). The first address shows under it, after "also". The **Publish** tab's **Domains** page lists all of them, each with **Copy**.
 
-<Frame caption="The app's page shows its address on your Alpha's domain, with a pencil to rename it. The first address stays under it.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-domain-ready.webp" alt="The harbor-bookings service page header: harbor-bookings with a menu arrow, a green live badge, Edit settings, a dark Republish button and a ⋯ menu. Below it the address harbor-bookings.apps.example.com, followed by a pencil to rename it, a copy button and Open, with the smaller line also harbor-bookings-4k2p.apps.example.com." />
-</Frame>
 
 ## Rename the app's address
 
@@ -34,7 +31,7 @@ The app's name is fixed, but its address on your Alpha's domain can change: `har
 
 <Steps>
   <Step title="Click the pencil beside the address">
-    Click **Publish** beside **Share**, or open the app's page in the **Publish** tab. Beside the address, click the pencil (tooltip "Rename the address"). In **Edit settings**, the same pencil sits beside the address on the line under **Address**.
+    Click **Publish** on the Preview's bar, or open the app's **Overview** or **Domains** page in the **Publish** tab. Beside the address, click the pencil (tooltip "Rename the address"). In the **Publish** tab's **Settings**, the same pencil sits beside the address on the line under **Address**.
   </Step>
   <Step title="Type the new name">
     The field holds the part in front of your Alpha's domain, which stays fixed beside it. Use lowercase letters, digits and dashes, start with a letter, and keep it to 40 characters.
@@ -44,9 +41,6 @@ The app's name is fixed, but its address on your Alpha's domain can change: `har
   </Step>
 </Steps>
 
-<Frame caption="Only the part in front of your Alpha's domain changes.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/address-rename.webp" alt="The harbor-bookings service page header with live, Edit settings, Republish and ⋯. In place of the address is an edit field holding harbor-bookings, followed by the fixed .apps.example.com in grey, a green check mark to save and an × to cancel. Under it: also harbor-bookings-4k2p.apps.example.com." />
-</Frame>
 
 The new address works right away and shows everywhere the old one did. The address with the app's own name keeps answering too, so links you already shared don't break. When you rename a second time, the name you picked the first time stops working.
 
@@ -64,8 +58,9 @@ A domain you own, or a subdomain of it such as `www.harbor-sailing.com`, can ser
   <Step title="Add the domain">
     Start in either place:
 
-    - **The Publish dialog.** Click **Publish** beside **Share**, then **Add domain** beside **Website URL**. If you have a domain that isn't serving an app, a menu lists it with its state; pick it, or pick **Add a new domain…**. If you don't, the **Connect a domain** dialog opens straight away.
-    - **The Domains page.** Click **Domains** in the sidebar, then **Add domain**.
+    - **The Publish dialog.** Click **Publish** on the Preview's bar, then **Add domain** beside **Website URL**. If you have a domain that isn't serving an app, a menu lists it with its state; pick it, or pick **Add a new domain…**. If you don't, the **Connect a domain** dialog opens straight away.
+    - **The Publish tab.** On a live app's **Overview**, click **Add domain** in the row under the address, or click **Connect domain** on its **Domains** page. A field opens in place: type the domain and click **Connect**. See [Pick a domain from the Publish tab](#pick-a-domain-from-the-publish-tab).
+    - **The Domains page.** Open **Account menu → Domains**, then click **Connect**.
 
     The **Connect a domain** dialog reads "A domain you own, or a subdomain of it such as www. Either takes one DNS record, shown next." Type the domain, such as `www.harbor-sailing.com`, and click **Connect**. It takes a few seconds, and the button reads **Connecting…** meanwhile.
 
@@ -112,21 +107,19 @@ A domain's state shows as a badge beside it, in the **Publish** dialog, the **Pu
 | **Live** | The domain serves its app over `https://`. | Nothing. Keep the DNS record. |
 | **Failed** | The domain couldn't be set up. The reason shows under it. | Click **Retry** on the **Domains** page once the record is right, or remove the domain and add it again. |
 
-### Pick a domain from the app's page
+### Pick a domain from the Publish tab
 
-A live app's page in the **Publish** tab has a **Your own domain** card under the address:
+A live app's **Overview** in the **Publish** tab has a row for your own domain under its address:
 
-| The card shows | What you can do |
+| The row shows | What you can do |
 | --- | --- |
-| A domain and its state | **Finish setup** (until it's **Live**) reopens the DNS steps. **Stop using** takes the domain off the app. **Manage domains** opens the **Domains** page. |
-| **Pick a domain** | Pick one of your domains that isn't serving an app, or **Add a new domain…**, then click **Use**. |
-| "No domain to use yet." | **Add a domain** opens the **Connect a domain** dialog. |
+| A domain and its state | Under it, "Your own domain" once it's **Live**, else what it's waiting for or the reason it failed. **Finish setup** (until it's **Live**) reopens the DNS steps. **Stop using** takes the domain off the app. **Manage domains** opens the **Domains** page. |
+| **Use your own domain** | "Connect a domain you already own, like harbor.com." Click **Add domain**, type the domain in the field ("example.com or app.example.com") and click **Connect**. The button reads **Connecting…**, then the DNS steps open. |
+| **Use one you've added** | Shown beside the field while you have a domain that isn't serving an app. Pick it under **Pick a domain** and click **Use**. **Enter a new domain** goes back to the field. |
 
-<Frame caption="The Your own domain card on a live app's page.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-own-domain-card.webp" alt="A card headed Your own domain with a globe icon: www.harbor-sailing.com with a green Live, a Stop using button and a Manage domains link." />
-</Frame>
+The **Domains** page in the **Publish** tab's rail, "The addresses people use to open harbor.", lists every address the app answers at, each with **Copy**: your own domain with the same controls, the address on your Alpha's domain ("Alpha address · ready to share") with its rename pencil, and the app's first address. Its header has **Manage domains**, and **Connect domain** while a live app has no domain of its own, which opens the same field.
 
-In **Edit settings**, the **Custom domain** menu does the same: "A domain of yours in front of the address, from the Domains page. It is given to the app when you republish." Pick **None** to stop using one.
+In the **Publish** tab's **Settings**, the **Custom domain** menu does the same: "A domain you own, set up on the Domains page. The app gets it when you republish." Pick **None** to stop using one.
 
 ## Ask the agent to connect a domain
 
@@ -149,13 +142,10 @@ The agent connects a domain only when you ask, and it never changes your DNS: se
 
 ## The Domains page
 
-Click **Domains** in the sidebar, between **Published** and **Artifacts**, or **Manage domains** in the **Publish** dialog's **⋯** menu or on an app's page. It lists every domain on your account, newest first, and belongs to you: domains aren't tied to a session.
+Open **Account menu → Domains**, or click **Manage domains** in the **Publish** dialog's **⋯** menu or in the **Publish** tab. It lists every domain on your account, newest first, and belongs to you: domains aren't tied to a session.
 
-The header reads **Domains**, with "2 of 3 live" under it once you have domains, and **Add domain** at the right. With none, the page reads "No domains yet. Add one here or from an app's Publish button. It takes one DNS record where the domain is hosted."
+The header reads **Domains**, with "2 of 3 live" once you have domains. Under it, a card reads **Connect a domain you own**: "Point a domain you bought elsewhere at any of your apps. It takes one DNS record." **Connect** opens the **Connect a domain** dialog. Your domains follow under **Your domains**. With none, the page reads "No domains yet. Connect one above, or from an app's Publish tab."
 
-<Frame caption="The Domains page lists every domain you own and what it serves.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/domains-page.webp" alt="The Domains page, headed Domains with 1 of 2 live under it and a dark + Add domain button at the right. Two rows: book.harbor-sailing.com with Not serving an app · checked 2 min ago, a Verify now link and an amber Verifying badge; www.harbor-sailing.com with Serves harbor-bookings and a green Live badge." />
-</Frame>
 
 Each row shows the domain, what it serves ("Serves harbor-bookings" or "Not serving an app"), when Alpha last checked it while it's **Verifying** or **Setting up**, and its state. **Verify now** sits on rows that aren't **Live** yet. Click a row to open it:
 
@@ -176,8 +166,8 @@ A domain serves one app at a time, and an app has one domain at a time.
 
 | You want to | Do this |
 | --- | --- |
-| Stop serving an app at its domain | Click × (tooltip "Stop using this domain") on the domain's row in the **Publish** dialog, **Stop using** on the app's page or on the **Domains** page, or pick **None** under **Custom domain** in **Edit settings**. The app keeps its other addresses, and the domain stays on your **Domains** page, ready for another app. |
-| Move a domain to another app | Stop using it on the first app, then pick it for the other, from that app's **Publish** dialog, its page or **Choose an app** on the **Domains** page. The DNS record stays as it is, and the domain stays **Live**. |
+| Stop serving an app at its domain | Click × (tooltip "Stop using this domain") on the domain's row in the **Publish** dialog, **Stop using** in the **Publish** tab or on the **Domains** page, or pick **None** under **Custom domain** in the **Publish** tab's **Settings**. The app keeps its other addresses, and the domain stays on your **Domains** page, ready for another app. |
+| Move a domain to another app | Stop using it on the first app, then pick it for the other, from that app's **Publish** dialog, its **Publish** tab or **Choose an app** on the **Domains** page. The DNS record stays as it is, and the domain stays **Live**. |
 | Remove a domain from your account | On the **Domains** page, open the row and click **Remove**. It asks "Remove www.harbor-sailing.com? harbor-bookings stops answering at it, and its certificate is deleted. Your DNS record stays yours to clear." Click **Remove** again, or **Keep**. |
 
 [Unpublishing an app](/publish/manage#delete-a-service), or deleting the session it came from, takes the app off its domain. The domain stays on your **Domains** page.

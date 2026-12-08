@@ -1,34 +1,31 @@
 ---
 title: "Publish your app"
 sidebarTitle: "Publish your app"
-description: "Put your app on the internet at its own https address. The agent publishes it and you watch it go live."
+description: "Put your app on the internet at its own https address. The agent publishes it, Alpha checks its security, and you watch it go live."
 ---
 
 import { sourceMax, buildMax, listenMax, publishPerSession, publishPerAccount, memory, instances, versionsKept } from '/snippets/limits.mdx';
 import { PromptCard } from '/snippets/prompt-card.jsx';
 
-Publishing puts your app on the internet at a public `https://` address that starts with a name you choose. The agent asks for the name, then Alpha builds a fresh copy of your app and runs it on Alpha's cloud, so it stays up while the session's machine sleeps. To change or roll back an app that is already live, see [Manage a published app](/publish/manage). To show work in progress instead, [share the session](/sharing).
-
-<Frame caption="Nothing is published yet, so the pill beside Share reads Publish.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-pill-idle.webp" alt="The Harbor bookings session with the chat on the left and the Preview tab on the right showing the Harbor Sailing School booking page. In the workspace header, beside the Share and GitHub buttons, a pill with a rocket icon reads Publish." />
-</Frame>
+Publishing puts your app on the internet at a public `https://` address that starts with a name you choose. The agent asks for the name, then Alpha builds a fresh copy of your app, checks it for security problems and runs it on Alpha's cloud, so it stays up while the session's machine sleeps. To change or roll back an app that is already live, see [Manage a published app](/publish/manage). To show work in progress instead, [share the session](/sharing).
 
 <Note>
-Only the session's owner sees **Publish**. While a file's tab is in front, the same pill reads **Publish as artifact** and keeps that one file as an [artifact](/artifacts) instead; switch to any other tab to publish the app. If you don't see **Publish** beside **Share** in your own session, publishing isn't turned on for your Alpha. Ask whoever runs it.
+Only the session's owner sees **Publish**. It sits on the [Preview's](/workspace/preview) bar, to the right of the drawing and editing tools. A file's tab has its own **Publish as artifact** button at the right end of its header bar, which keeps that one file as an [artifact](/artifacts) instead. If you don't see **Publish** on the Preview's bar in your own session, publishing isn't turned on for your Alpha. Ask whoever runs it.
 </Note>
 
 ## How does publishing work?
 
-Alpha takes one directory from the session, builds a fresh copy of the app and runs it on Alpha's cloud. Each publish is a new version. Visitors move to it only once it serves, so a failed build never takes down what is already live.
+Alpha takes one directory from the session, builds a fresh copy of the app, checks it for security problems and runs it on Alpha's cloud. Each publish is a new version. Visitors move to it only once it serves, so a failed build or a blocked security check never takes down what is already live.
 
 ```mermaid
 flowchart LR
   A[Copy the source] --> B[Plan the build]
   B --> C[Build the app]
-  C --> D[Publish]
-  D -->|Serving| E[Live at your address]
+  C --> D[Check its security]
+  D --> E[Publish]
+  E -->|Serving| F[Live at your address]
   classDef focus stroke:#1A54F0,stroke-width:1.5px;
-  class E focus
+  class F focus
 ```
 
 Alpha detects your stack automatically, and the agent picks the best way to build and run it.
@@ -51,7 +48,7 @@ If the app needs an extra system tool, such as `ffmpeg`, the agent sets that up 
 | The session's database and sign-in | With the database on, production gets [a database of its own](/publish/production-data). With sign-in on, it gets the same app sign-in. |
 
 <Warning>
-The production database starts empty. Rows in the session's database don't move across. Ask the agent to have the app create its own tables, or push the session's tables from the **Publish** tab. See [Production database and sign-in](/publish/production-data).
+The production database starts empty. Rows in the session's database don't move across. Ask the agent to have the app create its own tables, or copy the session's tables from the **Publish** tab's **Settings**. See [Production database and sign-in](/publish/production-data).
 </Warning>
 
 ## Before you publish
@@ -63,7 +60,7 @@ The agent checks the project before a first publish and fixes what it finds. An 
 | It runs in the [Preview](/workspace/preview) | Production builds the same code fresh. |
 | It listens on `0.0.0.0` and reads `PORT` | An app bound to `localhost`, or to a port other than the one it's given, never answers, and the version fails after {listenMax}. |
 | It runs as a production app, not a dev server | Development servers are slower and can refuse your app's public address. The agent sets this up for you. |
-| Keys are in [Secrets](/secrets) | Production gets keys only by name, from your secrets. |
+| Keys are in [Secrets](/secrets), not in the code | Production gets keys only by name, from your secrets. A key written into a file the app ships stops the publish at its [security check](#the-security-check). |
 | **Database** or **Sign-in** is on, if needed | Turn them on from the **+** menu. See [Your session's database](/workspace/database) and [Add sign-in to your app](/workspace/app-sign-in). |
 | Data lives in the database, not in files | Files a published app saves aren't kept, so data in local files, such as a SQLite database or saved uploads, disappears. |
 
@@ -73,7 +70,7 @@ Publishing is done by the agent, in the session, so you can see and answer every
 
 <Steps>
   <Step title="Click Publish">
-    With any tab but a file's in front, click **Publish** beside **Share** (tooltip "Publish this app to production"). The **Publish** dialog opens, headed "Not published". Under **Website URL** it shows the app's address with its name, usually one Alpha suggests from the project, then "Visible to anyone with the link". A line under it says where the app runs, its port, and whether it gets its own database and sign-in.
+    With the **Preview** in front, click **Publish** on its bar (tooltip "Publish this app to production"). The **Publish** dialog opens, headed "Not published". Under **Website URL** it shows the app's address with its name, usually one Alpha suggests from the project, then "Visible to anyone with the link". A line under it says where the app runs, its port, and whether it gets its own database and sign-in.
   </Step>
   <Step title="Name the app">
     The name is the first part of the address. Click the pencil (tooltip "Edit the name") or the name itself, and type. Alpha checks it as you type, and a line under it says what it found:
@@ -99,7 +96,7 @@ Publishing is done by the agent, in the session, so you can see and answer every
   </Step>
 </Steps>
 
-You can also start from the **Publish** tab: open it from **+** → **Publish**. Before anything is published, it reads "Ship this app to production" and lists the three stages, **Name it**, **Build** and **Serve**. **Publish with the agent** sends "Deploy this.", and is held at the same times as the dialog's **Publish**.
+You can also start from the **Publish** tab: open it from **+** → **Publish**. Before anything is published, it reads "Ship this app to production" and lists four stages: **Name it**, **Build**, **Scan** and **Serve**. **Publish with the agent** sends "Deploy this.", and is held at the same times as the dialog's **Publish**.
 
 You can also ask the agent in your own words.
 
@@ -115,7 +112,7 @@ Alpha will:
 
 1. Check what would be built, and fix anything that would stop it.
 2. Ask only what you haven't said. Here the name and the secret are given, so with one directory nothing is left to ask.
-3. Publish the app and post its address.
+3. Publish the app, check its security, and post its address.
 
 ### When does the agent publish?
 
@@ -126,6 +123,7 @@ The agent publishes only when you tell it to: to publish, "deploy" or "redeploy"
 | "Publish this", "deploy it", "redeploy harbor", "put it online" | Yes. |
 | A goal, such as "we need to ship this by Friday" | No. It says a publish would ship it, and stops there. |
 | A request for work or a fix, with no word about publishing | No. When the work is done, it says a publish would ship it, and stops there. |
+| **Fix and republish** on a blocked [security check](#the-security-check) | Yes. The message it sends asks the agent to fix the findings and publish the app again. |
 
 One request covers one publish of one app, until the agent reports it live. If the rollout fails, or the app refuses its own address, the agent fixes the cause and publishes again under the same request. Publishing a second directory, or republishing after the agent has reported the app live, for example to ship a fix, waits for you to ask again.
 
@@ -146,27 +144,32 @@ A taken name is refused with "the name harbor is taken — pick another". When t
 
 Every app gets its own public `https://` address that starts with the name you chose. Access is public and https is included, so anyone with the address can open it once it is live. On some Alphas a short prefix sits in front of the name.
 
-Where your Alpha has its own domain, the app also answers at `https://<name>.<domain>`, such as `https://harbor-bookings.apps.example.com`, the moment it is live. That becomes the app's main address everywhere, with the first address under it after "also". You can rename it, and you can connect a domain you own, such as `www.harbor-sailing.com`, from the **Publish** dialog or the **Domains** page. See [Custom domains](/publish/custom-domains).
-
-<Frame caption="The app's page shows its address on your Alpha's domain, with a pencil to rename it. The first address stays under it.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-domain-ready.webp" alt="The harbor-bookings service page header: harbor-bookings with a menu arrow, a green live badge, Edit settings, a dark Republish button and a ⋯ menu. Below it the address harbor-bookings.apps.example.com, followed by a pencil to rename it, a copy button and Open, with the smaller line also harbor-bookings-4k2p.apps.example.com." />
-</Frame>
+Where your Alpha has its own domain, the app also answers at `https://<name>.<domain>`, such as `https://harbor-bookings.apps.example.com`, the moment it is live. That becomes the app's main address everywhere, with the first address after "also". You can rename it, and you can connect a domain you own, such as `www.harbor-sailing.com`, from the **Publish** dialog, the **Publish** tab or the **Domains** page. See [Custom domains](/publish/custom-domains).
 
 ## Watch the rollout
 
-The build usually takes 2–6 minutes. The pill beside **Share** reads **Publishing…** meanwhile (tooltip "Publishing: where it stands"). Clicking it opens the **Publish** dialog with the app's name and the step it's on; **⋯** → **Open Publish tab** opens the tab. There, the service's state says which step it's on. On a first publish, "Your app's address appears here once it is live." holds the address's place; on a republish, the address stays, with "A new version is rolling out." under it. The new version sits at the top of **History**, marked **rolling out**, with its steps: **Export**, **Plan**, **Build**, **Publish** and **Live**, each marked **Done**, **In progress**, **Failed** or **Waiting**.
+The build usually takes 2–6 minutes. Meanwhile the **Publish** button on the Preview's bar reads **Publishing…** (tooltip "Publishing: where it stands"). Clicking it opens the **Publish** dialog with the app's name and the step it's on; **⋯** → **Open Publish tab** opens the tab.
 
-<Frame caption="The build is under way: the steps, Stop in the header, and the Log, opened with Show log, following the build.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-rollout-in-progress.webp" alt="The Publish tab for harbor-bookings, marked building. The header shows Edit settings and Republish greyed out, plus Stop and ⋯, and the pill beside Share reads Publishing…. The address harbor-bookings.apps.example.com has A new version is rolling out. under it, then the Production database card. Under History, Version 6 · rolling out · started 1 min ago · by the agent shows the steps Export Done, Plan Done, Build In progress, Publish Waiting and Live Waiting, then Building the app. Its Log, marked live, reads Publishing harbor-bookings, version 6, Detected Node · Express · start: npm start, the environment with both Stripe keys [redacted], Database: harbor_bookings, Installing dependencies… added 214 packages in 17s and Building the app…. A Details rail on the right lists the stack, start command, port, environment and services." />
-</Frame>
+The **Publish** tab opens on the service's **Overview**. Its header shows the app's name with a **Publishing** badge, and a line such as "Version 6 · started 1 min ago by the agent", followed by the folder the app comes from. The **Republish** button reads **Publishing…** and is held. On a first publish, "Your app's address appears here once it is live." holds the address's place; on a republish, the address stays, with "A new version is rolling out." under it.
 
-To read the build, click **Show log** at the end of the version's row. The version's **Log** opens under its steps. It shows the build's own output as it streams in, marked **live**, with a waiting line until the first line arrives. Secret values show as `[redacted]`. The **Details** button at the right of the header (tooltip "Show details") opens a rail with how the version is built and run.
+Under **Versions**, the new version sits at the top with a **Publishing** badge. Open, it shows its steps in a row: **Export**, **Plan**, **Build**, **Security**, **Publish** and **Live**. Each step's mark says where it stands:
+
+| Mark | Meaning |
+| --- | --- |
+| Green check | Done |
+| Spinner | In progress |
+| Red cross | Failed |
+| Dashed circle | Waiting |
+
+The **Security** step also says in words what the [security check](#the-security-check) found. Under the steps, a line says what the build is doing now, and the security check's card follows.
+
+To read the build, click **Log** at the end of the version's row. The version's log opens under it, titled "Live log · version 6" while it streams in, with "waiting for the image build…" until the first line arrives. Secret values show as `[redacted]`. To see how the version is built and run, open **⋯** in the header and choose **Details**.
 
 | Log control | What it does |
 | --- | --- |
-| **follow** | Keeps the newest lines in view. Scrolling up lets go; scrolling back to the bottom picks it up again. |
-| Copy button (tooltip "Copy the log") | Copies the whole log. |
-| **Show log** / **Hide log** | Opens the log under the open version, or folds it away. The log starts folded each time you open the app's page. |
+| **Following ↓** / **Follow ↓** | Keeps the newest lines in view. Scrolling up lets go and the button reads **Follow ↓**; scrolling back to the bottom, or a click, picks it up again. |
+| **Copy** | Copies the whole log. |
+| **Log** / **Hide log** | Opens the log under that version, or folds it away. The log starts folded each time you open the app's page. |
 
 Every version has a log, not only a failed one. A version with nothing to show reads "no build output for this version".
 
@@ -175,17 +178,78 @@ The transcript gets a card when the publish starts and one when it ends, visible
 | Card | It reads |
 | --- | --- |
 | Started | That harbor is being published, with a pointer to the **Publish** tab to follow the build. |
-| Live | That harbor is published and how long it took, what went with it, and the address. The **Publish** pill gets a green dot. It opens the **Publish** dialog with the address and **Publish changes** (see [Republish your changes](/publish/manage#republish-your-changes)). |
+| Live | That harbor is published and how long it took, what went with it, and the address. The **Publish** button gets a green dot. It opens the **Publish** dialog with the address and **Publish changes** (see [Republish your changes](/publish/manage#republish-your-changes)). |
 | Live, in yellow | The same, plus a hint starting "The service is up, but …": the app refuses its own hostname. The agent fixes the config and republishes. |
-| Failed | That publishing harbor failed and at which step, a hint and a foldable log tail. Fixes for each hint are in [Troubleshooting and FAQ](/reference/troubleshooting#a-publish-fails). |
+| Failed | That publishing harbor failed and at which step, a hint and a foldable log tail. A publish the security check stopped fails with "blocked by 2 security finding(s)". Fixes for each hint are in [Troubleshooting and FAQ](/reference/troubleshooting#a-publish-fails). |
 
 A session publishes one app at a time; meanwhile the buttons are held with "A rollout is in progress". You can close the browser. The publish runs on Alpha's side, and the machine stays awake until it ends.
 
 ### Stop a rollout
 
-While a version is queued, or in **Export**, **Plan** or **Build**, the service's header shows **Stop** (tooltip "Stop this rollout — the version serving, if any, stays as it is"). Click it to end the rollout at once. The version is marked **failed** with "the deployment was stopped", and if an earlier version was serving, it keeps serving.
+While a version is queued, or in **Export**, **Plan** or **Build**, the service's header shows **Stop** (tooltip "Stop this rollout — the version serving, if any, stays as it is"). Click it to end the rollout at once. The version is marked **Failed** with "the deployment was stopped", and if an earlier version was serving, it keeps serving.
 
-**Stop** disappears once the version reaches **Publish**, because the switch to the new version finishes either way. Stopping the agent's turn in the transcript stops only the turn, never a rollout that has started.
+**Stop** disappears once the build is done and the security check is reviewing its results, because the rest finishes either way. Stopping the agent's turn in the transcript stops only the turn, never a rollout that has started.
+
+## The security check
+
+Every publish is checked for security problems before it goes live. The check runs while the app builds, on the code being published and on the built app, and looks at the app's packages, secrets, server settings and code. Three kinds of finding stop the publish:
+
+| Finding | Example |
+| --- | --- |
+| A secret left in the code | An API key or a private key written into a file the app ships. |
+| A critical problem in a configuration file | A setting rated critical in a container or cloud setup file the app ships. |
+| A critical vulnerability in one of the app's packages, with a fix available | A package version with a known security hole that a newer version closes. |
+
+Everything else the check finds is an optional improvement: it never stops a publish. When a publish is stopped, nothing new goes live and the version that was live keeps serving. A first publish that is stopped leaves the app unpublished.
+
+The **Security** step in the version's row says where the check stands:
+
+| The step reads | Meaning |
+| --- | --- |
+| **Security** · Scanning | The check is reading the code while the app builds. |
+| **Security** · Scanned | Both scans are done while the build finishes. |
+| **Security** · Checking | Alpha is reviewing what the scans found. The version's line reads "Checking the security scan". |
+| **Security** · Passed | Nothing stops the publish. |
+| **Security** · 2 to fix | Findings stopped the publish. Fix them and publish again. |
+| **Security** · Couldn't check | The check couldn't run, so the publish stopped. |
+
+### Follow the check
+
+While the version builds, a card titled **Security check** lists the three stages, each waiting, running or done with how long it took:
+
+| Stage | What it covers |
+| --- | --- |
+| **Scanning your code** / **Scanned your code** | "Packages, secrets, server setup and code, while the app builds" |
+| **Scanning the built app** / **Scanned the built app** | "The exact image that will go live" |
+| **Reviewing what we found** / **Reviewed what we found** | "Decides whether Version 6 can go live" |
+
+On a republish, the card adds "Version 5 keeps serving until this passes."
+
+### When the check passes
+
+The card reads **Passed security check**, with "Version 6 is live." once it serves, or "Publishing continues." while it is still going live. Then it says "No issues found.", or how many optional improvements could make the app safer, such as "2 optional improvements could make it safer."
+
+| Control | What it does |
+| --- | --- |
+| **View report** | Opens the [Security tab](/publish/monitor#review-security-findings) with every finding. |
+| **Improve with Alpha** | Sends the agent the improvements, framed as optional. It makes the changes and republishes only if you ask. |
+| The chevron (**Show improvements**) | Lists the improvements, each with **Improve**, which sends that one to the agent. |
+
+### When the check stops a publish
+
+The card reads "Fix 2 issues to publish Version 6", with "Your live site is safe. Version 5 keeps serving until this is fixed." on a republish, or "Nothing was published." on a first publish. Under **Must fix** it lists the findings that stopped the publish, each with its area, its place in your code and its severity. Up to three optional improvements follow under **Optional improvements**, with "and 4 more" when there are others. **Open full report** opens the [Security tab](/publish/monitor#review-security-findings), and the card says when the version was checked, such as "Checked 2 min ago".
+
+Click **Fix and republish**. Alpha sends the agent the findings with this request: "Fix these security findings in my app, the blocking ones first (they stop publishing):", the list, then "When they are fixed, publish the app again." The agent fixes them and publishes a new version, which is checked again.
+
+Click a finding to open its details. The dialog names its area and severity and whether it "blocks publishing". Each thing it found follows with its id, which links to a public advisory page for a known vulnerability, the package's version and what to update it to, or "no fix yet", and where it was found, such as "Found in package-lock.json".
+
+### When the check can't run
+
+The version fails with "the security scan could not run, so the deploy was stopped", and the card reads "We couldn't check this version" with "So it wasn't published. Republish to try again; if it keeps happening, ask your admin." The version that was live keeps serving. Republish to run the check again.
+
+<Note>
+A [rollback](/publish/manage#roll-back-or-forward) puts back a version as it was built, without checking it again. A live app is checked only when you publish it, so a problem found in one of its packages after its last publish shows on the next one. To check the app now, republish it, or run a [deep review](/publish/monitor#run-a-quick-check-or-a-deep-review) from the **Security** tab.
+</Note>
 
 ## Limits
 
@@ -200,11 +264,7 @@ While a version is queued, or in **Export**, **Plan** or **Build**, the service'
 | Copies running at once | {instances} |
 | Versions kept | {versionsKept} |
 
-An app with no visitors goes idle, so the first request after a quiet spell is a little slower. What happens at each limit is on [Limits](/reference/limits#publishing).
-
-<Note>
-Values marked "(default)" can be different on your Alpha. Ask your admin if one gets in your way.
-</Note>
+An app with no visitors goes idle, so the first request after a quiet spell is a little slower. What happens at each limit is on [Limits](/reference/limits#publishing). Values marked "(default)" can be different on your Alpha. Ask your admin if one gets in your way.
 
 ## Next steps
 
@@ -216,7 +276,7 @@ Values marked "(default)" can be different on your Alpha. Ask your admin if one 
     Give the empty production database its tables, then browse its rows from the Database tab.
   </Card>
   <Card title="Monitor and troubleshoot production" icon="chart-line" href="/publish/monitor">
-    Read the live app's logs and request metrics, and hand an error line to the agent.
+    Read the live app's logs and metrics, and review its security findings.
   </Card>
   <Card title="Build and publish a landing page" icon="flag-checkered" href="/guides/landing-page">
     Go from one message to a public page with a working signup form, step by step.

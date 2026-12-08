@@ -56,15 +56,17 @@ Only one message runs at a time. If you press **Run** while an earlier message i
 
 ## Watch the run
 
-While a message runs, the canvas shows where it is. Each card gets a badge at its top right:
+While a message runs, the canvas shows where it is. Each card gets a small badge at its top right; hover it for its name:
 
 | Badge | Meaning |
 | --- | --- |
-| **Running**, with a spinner | The step is running now. |
-| **Done**, with a check | The step finished. The **Inputs** card shows **Done** as soon as the run starts. |
-| **Failed**, with a warning sign | The step failed. On the **Answer** card, the run failed. |
+| Spinner (**Running**) | The step is running now. |
+| Check (**Done**) | The step finished. The **Inputs** card shows it as soon as the run starts. |
+| Warning sign (**Failed**) | The step failed. On the **Answer** card, the run failed. |
 
-Cards the run hasn't reached yet are drawn faint, and fill in as their step starts. The **Answer** card gets its badge when the run ends. The header above the canvas counts the steps running and failed, such as "2 running". Zoomed out below 55%, where a badge would be too small to read, each card shows a coloured dot on its corner instead.
+Cards the run hasn't reached yet are drawn faint and flat, and lift as their step starts. Each line lights up in the accent colour once the run has reached the cards at both its ends, and stays lit after the run, so you can see the path it took. The **Answer** card gets its badge when the run ends. The header above the canvas counts the steps running and failed, such as "2 running". Zoomed out below 55%, where a badge would be too small to read, each card shows a coloured dot on its corner instead.
+
+The view follows the run: it moves to the step that's running, or to its whole lane when the lane fits, and shows the whole agent again when the run ends. **Follow the run** on the canvas bar, beside the zoom button, turns this off and on; it shows while the chat is open. Panning, scrolling, pinching, a zoom button or a zoom key while a step runs turns it off too, so the view stays where you put it. It stays off for later runs until you turn it back on.
 
 The strip under the chat header shows the steps in run order, each with a dot in the same state. Steps that run together are joined by **+**.
 
@@ -104,7 +106,6 @@ When a run fails, the card says "This run did not finish." Click **Details** to 
 
 If something is missing before you start, the chat says what it is, usually with one button that fixes it.
 
-{/* screenshot to capture: /images/agents/agent-try-it-missing-key.png — A missing key blocks Run until you add it under Secrets. */}
 
 | Notice | What it means | Button |
 | --- | --- | --- |

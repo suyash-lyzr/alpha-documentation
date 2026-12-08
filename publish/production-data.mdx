@@ -18,12 +18,12 @@ The production database starts empty. Your session's tables and rows stay in the
 
 ## How production services work
 
-The database has a session copy and a production copy, and the two never share data. Sign-in is shared: production uses the session's sign-in and the same accounts. A first publish takes whatever the session has on, and a republish keeps the app's earlier choice. To change it, use the **Database** and **Sign-in** switches under **Production services** in the **Publish** tab's **Edit settings**. [Manage a published app](/publish/manage) covers the rest of that form.
+The database has a session copy and a production copy, and the two never share data. Sign-in is shared: production uses the session's sign-in and the same accounts. A first publish takes whatever the session has on, and a republish keeps the app's earlier choice. To change it, use the **Database** and **Sign-in** switches under **Production services** in the **Publish** tab's **Settings**. [Manage a published app](/publish/manage#change-how-the-app-runs) covers the rest of that page.
 
 | | In the session | In production |
 | --- | --- | --- |
 | Database | PostgreSQL 16 on the session's machine | A PostgreSQL database of its own, run by Alpha and named after the app |
-| What's in it | Whatever you and the agent made | Nothing, until the app creates its tables or you push them |
+| What's in it | Whatever you and the agent made | Nothing, until the app creates its tables or you copy them |
 | When the machine sleeps | Sleeps with it | Keeps serving. It never touches the session's machine. |
 | Lifetime | Kept until the session's machine is reset | Made the first time you publish with the database on, kept across versions, deleted with the app |
 | Sign-in | The session's sign-in, on its preview addresses | The same sign-in and accounts, on the app's own https addresses |
@@ -32,7 +32,7 @@ The database has a session copy and a production copy, and the two never share d
 flowchart LR
   classDef focus stroke:#1A54F0,stroke-width:1.5px;
   sapp["App in the Preview"] --> sdb["Session database"]
-  sdb -- "Push: schema, or schema and data" --> pdb["Production database"]
+  sdb -- "Copy: tables, or tables and rows" --> pdb["Production database"]
   papp["Published app"] --> pdb
   sapp -. "never shared" .- pdb
   signin["Same sign-in and accounts"] --- sapp
@@ -64,59 +64,67 @@ There are two ways to give production its tables. Both leave the session's datab
     2. Republish harbor as a new version. The rollout shows in the **Publish** tab.
     3. Report the address once the new version is live.
   </Tab>
-  <Tab title="Push from the session">
-    Use this when the schema exists only in the session, such as tables the agent made by hand. The push copies the session's tables into production, and the app sees them at once, with no republish. It reads from the session's machine, so it wakes the machine if it's asleep.
+  <Tab title="Copy from the session">
+    Use this when the schema exists only in the session, such as tables the agent made by hand. The copy puts the session's tables into production, and the live app sees them at once, with no republish. It reads from the session's machine, so it wakes the machine if it's asleep.
 
     <Steps>
-      <Step title="Open the Production database card">
-        Open the **Publish** tab and pick the app. Right under the address line, above **History**, the **Production database** card says when the database was made and whether it has tables yet, for example that it's empty until the app creates them. Its lower half, **Push the session's database to production**, holds the push.
-
-        <Frame caption="Choose what goes, and whether production's own tables may be replaced, before you push.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/publish/publish-prod-db-card.webp" alt="The Production database card: Provisioned 1d ago · empty until the app's migrations run, harbor_bookings on harbor-bookings-db, and Browse it under Production in the Database tab. Below, Push the session's database to production has Schema only selected next to Schema and data, with The tables, with no rows: production's data stays its own., the switch Replace tables that already exist (off) with its warning, and the button Push schema." />
-</Frame>
+      <Step title="Open the Production database section">
+        Open the **Publish** tab and pick the app in the rail's switcher. Click **Settings** in the rail, or **Manage** on the **Production database** row of the **Overview**. The **Production database** section sits between **Production services** and **Delete deployment**, with the note "Changes here happen right away, not on the next republish." It shows even while the session's machine sleeps.
       </Step>
-      <Step title="Choose what to push">
-        **Schema only** copies the tables with no rows, so production's data stays its own. **Schema and data** copies every row as it is in the session. Pick **Schema only** for a live app: test rows rarely belong in production.
+      <Step title="Click Copy tables…">
+        The row **Copy tables from this session** reads "For an app without migrations. Copies the tables you built in this session, with or without their rows." Click **Copy tables…**. It's off while the app rolls out. The **Copy tables to production** dialog opens: "From this session's database into harbor's production database. The live app sees them right away."
+      </Step>
+      <Step title="Choose what to copy">
+        **Tables only** copies "The structure, with no rows. Production keeps its own data. Best for most apps." **Tables and rows** "Also copies every row, as it is in this session. Use it to seed demo or reference data." Pick **Tables only** for a live app: test rows rarely belong in production. The dialog opens on **Tables only** every time.
       </Step>
       <Step title="Decide about existing tables">
-        Leave **Replace tables that already exist** off unless you mean to overwrite production. With it off, a push into a database that already has tables is refused. With it on, production's tables of the same name are dropped first.
+        Leave **Replace tables that already exist** off unless you mean to overwrite production. With it off, a copy into a database that already has tables is refused. With it on, "Production tables with the same name are dropped first, and their data is lost.", and the warning turns red.
 
         <Warning>
-        **Replace tables that already exist** deletes production's rows in every table the push names. There is no confirmation and no undo. The switch turns itself off after each successful push, so you choose it again every time.
+        **Replace tables that already exist** deletes production's rows in every table the copy names. There is no undo. The box starts unticked each time the dialog opens, so you choose it again every time.
         </Warning>
       </Step>
-      <Step title="Push">
-        Click **Push schema**, or **Push schema and data**. The button reads **Pushing…** until the copy is done, and the card confirms with "Pushed … tables (…) into …". A push that fails part way changes nothing in production.
-
-        <Frame caption="The success line names the tables copied and the database they went into.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/publish/publish-prod-db-pushed.webp" alt="The same card after a push: its header reads Provisioned 1d ago · schema pushed just now, and green text beside Push schema reads Pushed 5 tables (14.2 KB) into harbor_bookings." />
-</Frame>
+      <Step title="Copy">
+        Click **Copy tables**, or **Copy tables and rows**. The button reads **Copying…** until the copy is done. The dialog closes, and the row confirms with a line such as "Copied 5 tables (14.2 KB)." A copy that fails part way changes nothing in production, and its reason shows in the dialog in red. **Cancel** closes the dialog.
       </Step>
     </Steps>
 
-    You can also ask the agent: "Push the session's schema to harbor's production database." The agent doesn't replace production's tables when they hold real data, unless you ask for exactly that.
+    You can also ask the agent: "Copy the session's tables to harbor's production database." The agent doesn't replace production's tables when they hold real data, unless you ask for exactly that.
   </Tab>
 </Tabs>
 
-## What if a push is refused?
+## Check the production database
 
-The card shows the reason under the button, in red.
+The **Production database** row at the bottom of the app's address card, on the **Overview**, and the **PostgreSQL** row in **Settings** carry the same badge:
+
+| Badge | The line reads | What it means |
+| --- | --- | --- |
+| **Attached** | "Tables appear once the app's migrations run on start, or when you copy them from this session." | The database goes with every version. Alpha can't tell from here whether it holds tables yet. |
+| **Tables copied** | "Tables copied from this session" and when, such as "2 h ago" | The last copy into it succeeded. |
+| **Not in use** | "Your DATABASE_URL is used, so this one isn't attached to the next rollout" | You set your own `DATABASE_URL`, which wins. See [Connect from your code](#connect-from-your-code). |
+| **Not attached** | "The Database service is off, so the next rollout doesn't use it" | **Database** is off under **Production services**. The database is kept, but the next version doesn't get it. |
+
+In **Settings**, the **PostgreSQL** row also says when the database was created, and **Browse data** opens it in the **Database** tab. **Connection details**, folded under the rows, lists the database's name, the server it runs on and the variable the app reads, `DATABASE_URL`, each with a copy button.
+
+## What if a copy is refused?
+
+The dialog shows the reason under its options, in red.
 
 | Message | What it means | What to do |
 | --- | --- | --- |
-| "the production database already has … tables — a push would fail on them; …" | Production has tables, usually created by the app itself. | Leave them if the app made them. To overwrite them, turn on **Replace tables that already exist**. |
-| "this deployment has no production database yet — deploy with the database on first" | The app was published without a database. | Turn on **Database** in **Edit settings** and republish, then push. |
-| "this deployment is busy — wait for the rollout to finish" | A new version is rolling out. | Push again once the rollout is done. |
-| "a push into this deployment's database is already running" | Another push into the same database hasn't finished. | Wait for it, then push again if you still need to. |
-| A message that the session's database is over 64 MB | A push is for a schema and seed rows, not for moving a lot of data. | Push **Schema only**. Load the rows from the app. |
+| "the production database already has … tables — a push would fail on them; …" | Production has tables, usually created by the app itself. | Leave them if the app made them. To overwrite them, tick **Replace tables that already exist**. |
+| "this deployment has no production database yet — deploy with the database on first" | The app was published without a database. | Turn on **Database** in **Settings** and republish, then copy. |
+| "this deployment is busy — wait for the rollout to finish" | A new version is rolling out. | Copy again once the rollout is done. |
+| "a push into this deployment's database is already running" | Another copy into the same database hasn't finished. | Wait for it, then copy again if you still need to. |
+| A message that the session's database is over 64 MB | A copy is for a schema and seed rows, not for moving a lot of data. | Copy **Tables only**. Load the rows from the app. |
 | A message that the copy needs a privilege the app doesn't have | Usually a PostgreSQL extension, which the app can't create itself. | Ask whoever runs your Alpha to create it in production, or drop it from the session's database. |
-| A message that applying the copy didn't finish within 10 minutes | The copy was too large to apply in time. | Push **Schema only**. Load the rows from the app. |
+| A message that applying the copy didn't finish within 10 minutes | The copy was too large to apply in time. | Copy **Tables only**. Load the rows from the app. |
 
 More fixes for a published app are in [Troubleshooting](/reference/troubleshooting).
 
 ## Browse production data
 
-The **Database** tab opens production's database in the same browser as the session's: the grid, **Structure** and **SQL**, explained in [Browse, edit and query data](/workspace/database-data). In the toolbar's database picker, the **Production** section lists each published app with a database. Pick one, and the pill shows the app's name with a **PROD** tag.
+The **Database** tab opens production's database in the same browser as the session's: the grid, **Structure** and **SQL**, explained in [Browse, edit and query data](/workspace/database-data). In the toolbar's database picker, the **Production** section lists each published app with a database. Pick one, and the pill shows the app's name with a **PROD** tag. **Browse data** in the app's **Settings** in the **Publish** tab opens the **Database** tab on that database.
 
 <Frame caption="Session databases first, then each published app's production database.">
   <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/publish/database-production-picker.webp" alt="The database picker open under the harbor-bookings PROD pill. SESSION lists harbor 7.8 MB, postgres 7.3 MB and New database…; PRODUCTION lists harbor-bookings with harbor_bookings and a check mark." />
@@ -171,13 +179,13 @@ const sql = postgres(
 
 To see these values for a production database, click **Connect** in the **Database** tab's toolbar. The password is never shown, and the database takes no connections from the internet.
 
-To bring your own database, add `DATABASE_URL` to the app's environment in **Edit settings**, from a [secret](/secrets) or a typed value. Your value wins and Alpha doesn't create a database. An existing production database is kept but not attached to the next version. To use a sign-in service of your own instead of Alpha's, ask the agent to point the app at it.
+To bring your own database, add `DATABASE_URL` to the app's environment in the **Publish** tab's **Settings**, from a [secret](/secrets) or a typed value. Your value wins and Alpha doesn't create a database. An existing production database is kept but not attached to the next version. To use a sign-in service of your own instead of Alpha's, ask the agent to point the app at it.
 
 ## Next steps
 
 <CardGroup cols={2}>
   <Card title="Manage a published app" icon="sliders" href="/publish/manage">
-    Turn production services on or off, republish, and roll back to an earlier version without a rebuild.
+    Turn production services on or off in Settings, republish, and roll back without a rebuild.
   </Card>
   <Card title="Monitor and troubleshoot production" icon="chart-line" href="/publish/monitor">
     Find the request that hit an empty table, and see what the app logged as it set up its tables.

@@ -14,7 +14,7 @@ The **Agent** tab draws the AI agent your session built as a team on a canvas: w
 
 The tab appears when the agent publishes an agent, and opens by itself. The agent publishes a draft as soon as it has written the agent's definition, so you can read the graph before the proof runs. Each later publish opens the tab again with the new version.
 
-The tab keeps itself current. When the session's machine [wakes](/sessions/machines), it shows grey placeholder bars and reads the agent again once the machine is up. To read it again yourself, click **Read the agent again** (the circular arrow) on the canvas bar. Close the tab with its **×**; to bring it back, click **+** at the end of the tab strip and choose **Agent**.
+The tab keeps itself current. When the session's machine [wakes](/sessions/machines), it shows grey placeholder bars and reads the agent again once the machine is up. While it reads the agent from a machine that's already up, three faint placeholder cards stand in for the drawing. To read it again yourself, click **Read the agent again** (the circular arrow) on the canvas bar. Close the tab with its **×**; to bring it back, click **+** at the end of the tab strip and choose **Agent**.
 
 A header above the canvas names the agent, with its framework's logo, and counts its steps, such as "4 steps". While a [Try it](/agents/try-it) run goes, it also counts the steps running and any that failed, such as "1 running" and "1 failed".
 
@@ -34,7 +34,7 @@ The canvas reads top to bottom, in the order the agent runs. Every card is grey:
 
 The step whose result is the answer carries an `answer` tag. Steps that don't depend on each other share a row inside an outline labelled `parallel · 2` (or however many). Nothing runs between them, so they can run at the same time; whether they do is up to the framework. Lines have no arrows, because top-down order gives the direction, and a dashed line is one Alpha inferred. An **Inputs** or **Answer** card with seven or more rows shows five and a **Show all** button, such as **Show all 9**.
 
-The small dot that travels the lines is decoration. It shows how the agent is wired, never that it's running. Real run state comes from [Try it](/agents/try-it), which marks each card as its step runs.
+The small dot that travels the lines is decoration. It shows how the agent is wired, never that it's running. Real run state comes from [Try it](/agents/try-it): while a message runs, the dot stops, each card is marked as its step runs, and each line the run has crossed lights up. See [Watch the run](/agents/try-it#watch-the-run).
 
 <Tip>
 To add a step, swap a model or give a step a tool, ask the session's agent, for example `Add a critic step that checks the reply`. The agent edits the definition, proves it again and republishes, and the canvas redraws.
@@ -48,9 +48,28 @@ A step that feeds other cards shows, at the right of its footer, how many cards 
 
 When your agent was [built for more than one framework](/agents/build-an-agent#what-does-alpha-build), a picker on the canvas bar, "The framework shown and run", shows the framework's logo and name. Click it to choose another. A framework whose live run hasn't passed reads "· not proved live" in the list. The pick switches both the drawing and the framework [Try it](/agents/try-it) runs, and the framework chip in Try it changes with it. It holds until the agent publishes again. The tab opens on the framework the agent last published.
 
+## Switch between the session's agents
+
+A session can hold more than one agent, each in its own folder. The agent shown is named on the canvas bar, with its framework's logo (tooltip "The agent shown"). Click it to open **Agents in this session**, which lists every agent in the workspace. Each row gives the agent's name, its folder and the frameworks it's built for, with "(not proved live)" after any whose live run hasn't passed, or "no framework built yet". A check marks the one shown.
+
+Click another agent to switch to it. Picking one publishes it to the **Agent** tab, through the same checks as any publish, and the canvas redraws. Alpha keeps the framework you were looking at when the other agent has it, and else takes that agent's first. If the agent can't be published yet, for example because it hasn't passed its checks, Alpha says why and the tab stays as it was. Only the session's owner sees the picker.
+
+### Clear old copies in Lyzr Studio
+
+When the agent shown is a Lyzr agent, the list ends with **In Lyzr Studio**: the agents your Lyzr account holds for this one, read when you open the list ("Reading the account" meanwhile). Each worker of the agent has a row with its name and what Lyzr Studio holds for it, such as "used by every run · 1 extra copy · 2 older versions". "made on the next run" means none exists yet.
+
+| Button | What it removes |
+| --- | --- |
+| **Remove 3 unused agents** | Extra copies and older versions that no run uses. |
+| **Remove 12 old copies** | Copies of this agent that older builds left in your account, unmarked and named after its workers. When there are unused agents too, the button adds them, such as **Remove 12 old copies and 3 unused**. |
+
+Each button asks first. The question says how many agents it deletes from Lyzr Studio and that "This cannot be undone."; for old copies, it names them and warns that "An app that calls one by its id stops working." Click **Delete 3** to go ahead, or **Cancel**. The button counts as it goes, such as "Deleted 2 of 3", and the list stays open until it's done. Then it reads, for example, "Removed 3 agents.", with "Kept 1: the account changed since you looked." when an agent changed in the meantime.
+
 ## Inspect a step or tool
 
-Click a card and its details dock to the right of the canvas, which keeps the card in view. Its lines light up and the rest dim; in a lane, the other steps stay lit and the outline takes the accent colour, because they run together. Close the panel with its **×**, a click on empty canvas, or <kbd>Esc</kbd>.
+Click a card and its details dock to the right of the canvas, which keeps the card in view. The view moves straight to the card you click, keeping your zoom unless the card wouldn't fit. Its lines light up and the rest dim; in a lane, the other steps stay lit and the outline takes the accent colour, because they run together. Close the panel with its **×**, a click on empty canvas, or <kbd>Esc</kbd>.
+
+When the panel is too narrow to read, as on a narrow workspace, it reads "Too narrow to read these details" with **Expand**. **Expand** opens the details over the whole **Agent** tab.
 
 ### Step details
 
@@ -75,7 +94,6 @@ The **Inputs** and **Answer** cards open the same way, listing every input or fi
 
 Click a tool's icon on a step card, or its chip in a step's details, to open the tool rather than its card.
 
-{/* screenshot to capture: /images/agents/agent-tab-inspector-tool.png — A tool's details show what it touches and where its code lives. */}
 
 | Field | What it tells you |
 | --- | --- |
@@ -87,7 +105,6 @@ Click a tool's icon on a step card, or its chip in a step's details, to open the
 
 The walk-through moves through the agent one card at a time, opening each card's details. It's the quickest way to explain an agent in a meeting. Click the play button ("Walk through the flow"). A row unfolds with the controls and your place, such as `3 / 6 · parallel 1/2`.
 
-{/* screenshot to capture: /images/agents/agent-tab-walk-through.png — The walk stops on each step of a lane in turn and frames it. */}
 
 | To | Click | Or press |
 | --- | --- | --- |
@@ -112,11 +129,12 @@ Drag any card to move it. This browser remembers the place for this session and 
 
 The keys work once the canvas has focus, so click an empty part of it first. Zoom runs from 30% to 200%. Below 55%, cards show only their names, large. Agents with more than 12 cards get a minimap in the bottom-right corner. Every shortcut is on [Keyboard shortcuts](/reference/keyboard-shortcuts).
 
+While the [Try it](/agents/try-it) chat is open, the canvas bar also has **Follow the run**, which moves the view to each step as a message runs. Zooming or moving the canvas yourself during a run turns it off. See [Watch the run](/agents/try-it#watch-the-run).
+
 ## See how the agent did on its evals
 
 Once an [eval](/evals/set-up) run finishes, the answer step's card carries its pass bar, such as "10 of 12 passed" and a percentage: green for passes, red for failures, orange for attempts that couldn't be graded. It always shows the latest finished run, and no other card shows eval results.
 
-{/* screenshot to capture: /images/agents/agent-tab-eval-mark.png — The latest eval run sits on the answer step, and the flask button opens its results. Illustrative values. */}
 
 The flask button sits beside **Try it**. Once a run has finished, its dot gives the verdict: green passed, red failed, amber anything else.
 

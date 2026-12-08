@@ -1,36 +1,34 @@
 ---
 title: "Monitor and troubleshoot production"
 sidebarTitle: "Logs, metrics and failures"
-description: "Read your app's live logs and metrics, see everything you've published, and fix a publish that failed."
+description: "Read your app's live logs and metrics, review its security findings, see everything you've published, and fix a publish that failed."
 ---
 
 import { memory, listenMax, buildMax } from '/snippets/limits.mdx';
 
-Once an app is live, two workspace tabs show how it behaves in production: **Production Logs** for every line it writes and every request it answers, and **Production Metrics** for its traffic, errors, speed and resource use. This page also covers the **Published** page and what to do when a version fails. To republish, roll back or change settings, see [Manage a published app](/publish/manage).
+Once an app is live, two pages of the **Publish** tab show how it behaves in production: **Logs** for every line it writes and every request it answers, and **Metrics** for its traffic, errors, speed and resource use. The **Security** tab lists what the security check found in it. This page also covers the **Published** page and what to do when a version fails. To republish, roll back or change settings, see [Manage a published app](/publish/manage).
 
-Both tabs read from the live app, not from the session's machine, so they work while the machine sleeps. Only the session's owner sees them, and they open only when you pick them from **+**: the agent reading production never opens them for you.
+**Logs** and **Metrics** read from the live app, not from the session's machine, so they work while the machine sleeps. Only the session's owner sees them. They show the app picked in the **Publish** tab's switcher; to look at another of the session's apps, [switch to it](/publish/manage#switch-between-a-session’s-apps) first.
 
 <Note>
-The production tabs appear in the **+** menu once one of the session's apps has gone live and has an address. If you don't see **Publish** at all, publishing isn't turned on for your Alpha.
+If you don't see **Publish** on the Preview's bar or in the **+** menu, publishing isn't turned on for your Alpha, and neither is the **Security** tab.
 </Note>
 
 ## Read your app's logs
 
-Open **+** → **Production Logs**. Newest lines sit at the bottom, like a terminal. The tab loads new lines by itself, or right away from the refresh button. It opens on the app you published most recently; if the session has more than one, switch with the app menu at the left of the filter row.
+Open the **Publish** tab and click **Logs** in the rail. The page reads "What harbor is doing right now. Newest at the bottom." It loads new lines every minute by itself, or right away from the refresh button beside "Updated" and the time it last read.
 
-<Frame caption="Errors stand out with a red bar and an ERR tag. The strip above the lines counts them for you.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/publish/prod-logs-tab.webp" alt="The Harbor bookings session with the Production Logs tab open. The filter row reads harbor-bookings, Search the lines…, Last hour, All levels, All lines and an updated time; the strip below reads 38 lines · last 1h · 4 error lines · 2 failed requests and newest at the bottom · reads again every minute. Request lines show the method, path, status and time, such as GET /classes/sunset-cruise 200 30 ms. Two WARN lines have amber bars, GET /favicon.ico 404 and a slow query on classes, and two red ERR pairs read POST /api/bookings 500 followed by Booking failed for sunset-cruise with a TypeError and its stack trace." />
-</Frame>
+A strip above the lines counts what's loaded, such as "38 lines", "4 error lines" and "2 failed requests". Each line shows its time, then **Error** or **Warning** for those levels, or else what kind of line it is: **Request**, **App** or **System**. A request line shows the method and path, then the status and how long it took, such as `GET /classes/sunset-cruise` and `200 · 30 ms`. Error lines are tinted red.
 
 | Control | Options | What it does |
 | --- | --- | --- |
-| **Search the lines…** | Up to 200 characters | Keeps lines that contain the text. Press <kbd>Enter</kbd> or click away to apply it. |
+| **Search logs…** | Up to 200 characters | Keeps lines that contain the text. Press <kbd>Enter</kbd> or click away to apply it. |
 | Time range | **Last hour**, **Last 24 hours**, **Last 7 days** | Starts on **Last hour**. Longer ranges add the date to each line. |
 | Level | **All levels**, **Errors**, **Warnings+**, **Info+** | Shows lines at that level and above. **Errors** includes critical lines. |
 | Kind | **All lines**, **Requests**, **App output**, **System** | **App output** is what your app prints. **Requests** has one line per request, with method, path, status and time in ms. **System** is what Alpha's hosting reports about the app, such as a crash or a memory limit. |
-| **↑ Older lines…** | 200 lines a page | Loads earlier lines. The tab keeps the newest 2,000. **Latest** jumps back to the bottom. |
+| **↑ Older lines…** | 200 lines a page | Loads earlier lines. The page keeps the newest 2,000. **Latest** jumps back to the bottom when you've scrolled up. |
 
-Log times are in UTC; hover one for the full timestamp. A new time range, level or search reads the log again from the start, while the kind only filters lines already loaded.
+Log times are in UTC; hover one for the full timestamp. A new time range, level or search reads the log again from the start, while the kind only filters lines already loaded. When nothing matches, the page says so, such as "No lines in the last 1h."
 
 ## Hand a log line to the agent
 
@@ -48,39 +46,83 @@ Hover any line and a speech-bubble icon appears. It copies the line into the com
   </Step>
 </Steps>
 
-You can also describe the symptom in your own words. When you say a live app is broken or slow, the agent reads production's logs and metrics before it changes any code, and quotes the line that explains the problem. Its reads don't open the production tabs: to look along with it, open **Production Logs** or **Production Metrics** from **+**. Once the fix is made, the agent says a republish would ship it and waits for you to ask. After you do, it reads the new version's logs once more before it reports done.
+You can also describe the symptom in your own words. When you say a live app is broken or slow, the agent reads production's logs and metrics before it changes any code, and quotes the line that explains the problem. Its reads don't change what you're looking at: to look along with it, open **Logs** or **Metrics** in the **Publish** tab. Once the fix is made, the agent says a republish would ship it and waits for you to ask. After you do, it reads the new version's logs once more before it reports done.
 
 ## Check traffic, errors and resources
 
-Open **+** → **Production Metrics**. The tab, titled **Monitoring**, has two cards, and each card has its own period: **Past one hour**, **Past 24 hours** or **Past one week**. **Performance** starts on the past week and **Resources** on the past hour.
-
-<Frame caption="Performance answers whether the app is up and fast. Resources answers whether it's running out of room. Illustrative values.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/publish/prod-metrics-tab.webp" alt="Two cards. PERFORMANCE, set to Past one week, has a Requests chart of daily traffic peaks from Nov 8 to Nov 15 with Connected and Failed lines, then HTTP Statuses (2xx, 3xx, 4xx, 5xx) and Request Durations in ms (p50, p95, p99, with occasional p99 spikes). RESOURCES, set to Past one hour, shows CPU Utilization around 25% and Memory Utilization around 40% of the limit." />
-</Frame>
+Open the **Publish** tab and click **Metrics** in the rail. The page has two sections, and each has its own period: **1 hour**, **1 day** or **1 week**. **Performance** starts on **1 week** and **Resources** on **1 hour**. Like the logs, the charts read again every minute, and the refresh button reads them at once.
 
 | Chart | Lines | Read it as |
 | --- | --- | --- |
 | **Requests** | Connected, Failed | Failed requests are the ones your app answered with a server error (5xx). |
-| **HTTP Statuses** | 2xx, 3xx, 4xx, 5xx | A rise in 4xx means the app refused requests, such as not found. A rise in 5xx means the app failed inside. |
-| **Request Durations (ms)** | p50, p95, p99 | A low p50 with a high p99 means most requests are fast but a few are slow. That's often the first request after a quiet spell, or one slow route. |
-| **CPU Utilization** | CPU | The busiest instance's share of the CPU it's allowed. |
-| **Memory Utilization** | Memory | The busiest instance's share of its {memory} memory. Near 100% means the next spike can crash the instance. |
+| **HTTP statuses** | 2xx, 3xx, 4xx, 5xx | A rise in 4xx means the app refused requests, such as not found. A rise in 5xx means the app failed inside. |
+| **Request durations** | p50, p95, p99 | A low p50 with a high p99 means most requests are fast but a few are slow. That's often the first request after a quiet spell, or one slow route. |
+| **CPU utilization** | CPU | The busiest instance's share of the CPU it's allowed. |
+| **Memory utilization** | Memory | The busiest instance's share of its {memory} memory. Near 100% means the next spike can crash the instance. |
 
-Hover a chart to see each line's value at that moment, in your time zone. Each chart title has an ⓘ that explains the chart in plain words. Request counts draw a flat line at zero when the app is quiet. A duration, CPU or memory chart with nothing to plot says "No Data Available".
+Hover a chart to see each line's value at that moment, in your time zone. Each chart title has an ⓘ that explains the chart in plain words. Request counts draw a flat line at zero when the app is quiet. A duration, CPU or memory chart with nothing to plot says "No Data Available". Metrics arrive one to three minutes behind, so the last few minutes of traffic may not show yet.
 
-<Note>
-Metrics arrive one to three minutes behind, so the last few minutes of traffic may not show yet. The tab updates by itself.
-</Note>
+## Review security findings
+
+Every publish runs a [security check](/publish/publish-your-app#the-security-check). The **Security** tab lists everything it found, and runs a deeper review when you ask. Open it from **+** → **Security**, or with **Open full report** or **View report** on the check's card in the **Publish** tab. Only the session's owner sees it.
+
+The header reads **Security**, with the app's name under it. The picker beside it ("What to review") lists each published app of the session, newest first by default, then **Choose a folder…**, which opens **Review a folder**: **Whole workspace** and the workspace's folders as a tree, with **Filter folders** to find one. With a folder picked, the header reads "Folder · harbor/" or "Whole workspace".
+
+A box holds the two checks, each with its state:
+
+| Check | What it is | Its state reads |
+| --- | --- | --- |
+| **Quick check** | "Packages, secrets, server settings and code. Runs on every publish." | "Passed" or "Blocked · 2 must fix", with the version and when it was checked; "Checking Version 6…" during a publish; "Couldn't check", with "Republish to try again; if it keeps happening, ask your admin."; or "Not checked yet". For a folder, "Quick check runs when this folder is published as an app." takes its place. |
+| **Deep review**, or **Deep review · Fast** | "Alpha reads your whole app like a security engineer. A few minutes, on request.", or for a fast one, "Fast mode: Alpha reviews this app's folder in one pass, on request." Shown once you've asked for one. | "Starting…", "Running…", "Done" with when it finished, or "Stopped early". **View report** shows the review's report under the box. |
+
+The report opens in a frame with **.md**, which downloads it, **PDF**, which opens your browser's print dialog to save it as a PDF, and **Expand**, which opens it in a large **Deep review report** window with the same two buttons. **Hide report** folds it away.
+
+### Read the findings
+
+Under the box, **Findings** lists everything the checks found, filtered by **All**, **Must fix** or **Improvements**, each with its count. **Must fix** holds the findings that stop a publish. **Improvements** holds the rest of the quick check's findings and every deep review finding, since a deep review never stops a publish.
+
+| Column | What it shows |
+| --- | --- |
+| Checkbox | Picks the finding for **Fix selected**. |
+| **Issue** | The area (**Packages**, **Secrets**, **Server setup** or **Code**), the title, such as "lodash has a known security hole", and under it the version and the fix, such as "4.17.11 → update to 4.17.12", and where it was found. Click a place to open the file at that line. Click the title to see each thing the finding covers. |
+| **Scan** | The check that found it: **Quick check**, **Deep review (fast)** or **Deep review**. |
+| **Severity** | **critical**, **high**, **medium**, **low** or **informational**, and "Blocks publishing" under one that stops a publish. A finding with no severity reads "Needs checking". |
+| Action | **Fix** on a finding that stops a publish, **Improve** on the rest. Either sends that finding to the agent. |
+
+Beside the filters, one button sends several at once:
+
+| Button | When | What it sends |
+| --- | --- | --- |
+| **Fix selected (2)** | You ticked findings | The ticked findings. |
+| **Fix and republish** | Something must be fixed | Every finding that stops a publish, asking the agent to fix them and publish the app again. |
+| **Improve all with Alpha** | Only improvements are left | Every improvement, framed as optional. |
+| **All sent to Alpha** | Everything is sent | Nothing. It's off. |
+
+A finding you've sent shows **Sent** (tooltip "Alpha is working on it. Publish again to re-check."), and a line above the table says "Alpha is working on 2 fixes. Findings clear on the next check, which runs when you publish again." **Republish to re-check** beside it republishes the app. One message carries at most 30 findings and says how many it left out. While the agent is working, your message waits in the [queue](/chat/queue-and-steer).
+
+With nothing to list after a passed check, the tab reads "No findings. Your app passed every check." For a folder with no review yet, it reads "No deep review of this folder yet."
+
+### Run a quick check or a deep review
+
+Click **Run scan** in the header. The menu offers two checks:
+
+| Check | Covers | How it runs |
+| --- | --- | --- |
+| **Quick check** | Packages, Secrets, Server settings, Code | "Runs automatically on every publish, on the exact version that goes live." The menu says which version was checked last, such as "Version 6 was checked 2 h ago · Passed". **Run quick check**, or **Republish and run scan again** once a version was checked, republishes the app ("Republishes harbor to check it.") and opens the **Publish** tab. With nothing published, **Open Publish** opens the tab instead. |
+| **Deep review**, **Fast** ("One pass, capped") | Maps your app, One hunt for weak spots, Double-checks, Writes a report | "Alpha reviews this app's folder in one pass, with a cap on how much it reads." Click **Run fast review**. |
+| **Deep review**, **Thorough** ("Full audit, slower") | Maps your app, Hunts weak spots, Double-checks, Writes a report | "Alpha reviews your whole app like a security engineer." Click **Run deep review**. |
+
+A deep review takes an optional focus in **Anything to focus on? (optional)**. It asks the session's agent to review the app's folder, or the folder you picked, so it runs in the transcript like any other request, and it waits for the agent to be free. The button reads **Review running…** until the review ends, and the tab shows the result once the agent finishes. A review never stops a publish, and it reads the code without publishing anything.
+
+<Tip>
+A deep review uses the Security Audit skill. If it isn't installed for you, the agent says where to get it: see [Install a skill from the catalog](/skills/overview#install-a-skill-from-the-catalog). The review's results stay in the session's machine, so the tab shows them only while the machine is awake.
+</Tip>
 
 ## See everything you've published
 
-The **Published** row in the sidebar, with a badge counting your apps, opens a page of every app and API published from your sessions: "Every app and API published from your sessions, and the address each one answers at." Use it to find an address, get back to the session an app came from, or clear out apps you no longer need.
+Open **Account menu → Published**, which counts your apps. The page lists every app and API published from your sessions: "Apps and APIs you've published from your sessions." Use it to find an app, get back to the session it came from, or clear out apps you no longer need.
 
-<Frame caption="One card per app, newest publish first, two to a row on a wide screen. A failed card shows its last error in red.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/publish/published-page.webp" alt="The Published page with 3 SERVICES, a search box Search by name, address or session, the filters All, Live, Publishing, Failed and Any time, and the count 3 SERVICES · 2 LIVE. The harbor-api card (API, from Harbor booking agent) reads Not published — no address with the red error The app never listened on 0.0.0.0:8080 within 4 minutes and failed · published 41 min ago. The harbor-bookings card (App, from Harbor bookings · 3 versions · database) shows harbor-bookings.apps.example.com and live · published 2 h ago with View session and Open app. The harbor-triage card (API, 2 versions) shows harbor-triage.apps.example.com and live · published 1 d ago." />
-</Frame>
-
-Above the cards, narrow the list three ways. A count line under them reads, for example, "4 services · 3 live", or "2 of 4 services · 3 live" while a filter hides some.
+Above the cards, narrow the list three ways:
 
 | Control | Options | What it does |
 | --- | --- | --- |
@@ -88,31 +130,39 @@ Above the cards, narrow the list three ways. A count line under them reads, for 
 | State | **All**, **Live**, **Publishing**, **Failed** | **Publishing** is any app with a rollout under way. |
 | Published within | **Any time**, **Today**, **Last 7 days**, **Last 30 days** | Filters by the app's last publish, counting calendar days with today included, as the sidebar does. |
 
-When nothing matches, the page reads "Nothing matches." Each card shows one app:
+When nothing matches, the page reads "Nothing matches." Cards run newest publish first, up to three in a row on a wide screen. Each card shows one app:
 
 | Part of a card | What it tells you |
 | --- | --- |
-| Mark, name, tag | The mark of the app's framework or language, its name, and a tag reading **App** or **API** (an agent's API, called from code). |
-| from *session* | The session it was published from, then its folder when it isn't the workspace root, its number of versions once there's more than one, and "database" if it has a production database. |
-| Address | Opens the app in a new tab, with a copy button (tooltip "Copy link"). It's [your own domain](/publish/custom-domains) once that's **Live**, else the address on your Alpha's domain where it has one. Reads "No address yet" until a version goes live, or "Not published — no address" for a failed app that never had one. |
-| Last error | On a failed app, the error of its last publish, in red. Hover it for the whole line. |
-| Footer | The state (**live**, **failed**, or the step a publish is on, such as **building**) and "published 2 h ago". Then **View session**, which opens the session; **Open app**, once it has an address; and a trash button. |
+| Picture | The live app as it looks, edge to edge across the top of the card. An app with no picture yet, or an agent's API, shows the mark of its framework or language instead. A badge over the picture reads **Publishing…** or **Deleting…** while that's under way, and **Build failed** or **Publish failed** after a failed publish. |
+| Name and tag | The app's name and a tag reading **App** or **API** (an agent's API, called from code). |
+| Status line | One line: "Live · updated 2 h ago", "Publishing · started 1 min ago", "Deleting…", or "Failed · 41 min ago". A failed app adds the error of its last publish in red; hover it for the whole line. |
+| **More** menu (**⋯**) | **Copy link**, once the app has an address, copies it ("Link copied"). **Delete service**, or **Delete service and its database**, which is off while the app is publishing. |
+| Buttons | **Open session**, or **Open session to fix** for a failed app, opens the session it came from. **Open app** opens the app in a new tab once it has an address. During a rollout, a held **Publishing…** button takes its place. |
 
-The trash button (tooltip "Delete service and its database", or "Delete service") is off while the app is publishing. It turns the footer into "Delete harbor and its database?" with **Keep** and **Delete**. Deleting here is the same as **Delete service** on the [Publish tab](/publish/manage#delete-a-service): the app and its production database go for good.
+Alpha takes the picture when a version goes live, after a rollback, and on the session's next turn, which fills in apps that have none yet. It's taken while the session's machine is awake, so an app published from a sleeping session gets its picture on that session's next turn. An app that asks visitors to sign in shows its sign-in page.
 
-The page lists only your own sessions. Until you publish something, it reads "Nothing is published yet" and "Open a session and ask the agent to deploy its app; it shows up here, with the address it answers at." To republish, roll back or edit settings, use the session's **Publish** tab.
+**Delete service** asks "Delete harbor and its database?" with "The app goes offline and its production data is deleted.", or "Delete harbor?" with "The app goes offline and its link stops working." **Delete** confirms and **Cancel** backs out. Deleting here is the same as **Delete deployment** in the [Publish tab](/publish/manage#delete-a-service): the app and its production database go for good.
+
+The page lists only your own sessions. Until you publish something, it reads "Nothing is published yet" and "Ask the agent in a session to publish its app." To republish, roll back or edit settings, use the session's **Publish** tab.
 
 ## When a publish fails
 
-A failed version never takes traffic. If an earlier version was serving, it keeps serving, so your live app doesn't go down. The **Publish** tab marks the step that failed and shows the first lines of the error and a hint. Under them, the version's **Log**, open as on every version, has the build's own output, and the session's transcript gets a failure card with the same hint and the end of the log.
-
-<Frame caption="The failed step is marked in red. The hint under the error says what usually causes it.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/publish/publish-failed-version.webp" alt="HISTORY with Version 4 · failed, 14 min ago · from the dialog · 1m 24s. Its steps read Export Done, Plan Done, Build Failed, then Publish and Live Waiting. A red box reads the build ended with FAILURE and Dependency install failed — make sure the lockfile matches the manifest and every dependency exists. Below it are Version 3 · live and Versions 2 and 1 · ready, each with Roll back." />
-</Frame>
+A failed version never takes traffic. If an earlier version was serving, it keeps serving, so your live app doesn't go down. In the **Publish** tab, the version's badge reads **Failed**, its row says how long it ran ("failed after 1m 24s"), and its steps mark the one that failed with a red cross. Under them come the first lines of the error and a hint, and **Log** opens the build's own output. The session's transcript gets a failure card with the same hint and the end of the log.
 
 The agent reads the same log, so asking it is usually the fastest fix. The hints below are quoted as they appear; [Troubleshooting](/reference/troubleshooting#a-publish-fails) collects them with the rest.
 
 <AccordionGroup>
+  <Accordion title="“blocked by … security finding(s)”">
+    **Causes:** The [security check](/publish/publish-your-app#the-security-check) found a secret in the code, a critical configuration problem, or a critical vulnerability with a fix available in one of the app's packages. The **Security** step reads how many there are to fix, and the check's card lists them under **Must fix**.
+
+    **Fix:** Click **Fix and republish** on the card, or in the [Security tab](#review-security-findings). The agent fixes the findings and publishes a new version, which is checked again.
+  </Accordion>
+  <Accordion title="“the security scan could not run, so the deploy was stopped”">
+    **Causes:** The security check couldn't run this time, so the publish stopped. The **Security** step reads **Couldn't check**, and the card reads "We couldn't check this version".
+
+    **Fix:** Republish to run it again. If it keeps happening, pass the message to your administrator.
+  </Accordion>
   <Accordion title="“Couldn't recognize this stack”">
     **Causes:** Alpha couldn't find an app it knows how to publish in that folder. Often the wrong folder was published.
 
@@ -125,7 +175,7 @@ The agent reads the same log, so asking it is usually the fastest fix. The hints
   <Accordion title="“No start command was found”">
     **Causes:** Alpha couldn't tell how to start the app in production.
 
-    **Fix:** Ask the agent to set how the app starts, or set **Run command** in **Edit settings** on the [Publish tab](/publish/manage#change-how-the-app-runs), then republish.
+    **Fix:** Ask the agent to set how the app starts, or set **Run command** in the **Publish** tab's [Settings](/publish/manage#change-how-the-app-runs), then republish.
   </Accordion>
   <Accordion title="“Dependency install failed”">
     **Causes:** The lockfile is out of step with the manifest, or a dependency doesn't exist under that name or version.
@@ -139,19 +189,19 @@ The agent reads the same log, so asking it is usually the fastest fix. The hints
   <Accordion title="“A build command failed” or “The build exceeded …”">
     **Causes:** The app's build step fails, often because it needs a build-time variable such as `VITE_*` or `NEXT_PUBLIC_*` that wasn't picked for production. Or the build takes longer than {buildMax}.
 
-    **Fix:** Find the failing command in the **Log**. Pick missing variables in **Edit settings** → **Environment**; only variables picked there reach production. For a slow build, drop steps production doesn't need.
+    **Fix:** Find the failing command in the version's log. Pick missing variables in **Settings** → **Environment**; only variables picked there reach production. For a slow build, drop steps production doesn't need.
   </Accordion>
   <Accordion title="“The app never listened on 0.0.0.0:PORT within …”">
     **Causes:** The app didn't start serving within {listenMax}. It may be bound to `localhost` or a fixed port instead of the `PORT` it's given. It may be running a development server. Or the app needs its database tables at start, and production's database is still empty.
 
-    **Fix:** Bind `0.0.0.0` and read `PORT`. If the app needs tables at start, ask the agent to have the app create them as it starts, or push the session's schema. See [Production database and sign-in](/publish/production-data).
+    **Fix:** Bind `0.0.0.0` and read `PORT`. If the app needs tables at start, ask the agent to have the app create them as it starts, or copy the session's tables. See [Production database and sign-in](/publish/production-data).
 
     ```text
     The publish failed because the app never listened on its port. Make it bind 0.0.0.0 on $PORT, start it as a production app, and republish.
     ```
   </Accordion>
   <Accordion title="“Out of memory at …”">
-    **Causes:** The app used more than its {memory} limit. Watch **Memory Utilization** on the **Production Metrics** tab.
+    **Causes:** The app used more than its {memory} limit. Watch **Memory utilization** on the **Metrics** page.
 
     **Fix:** Hold less in memory, such as large files read whole or big in-process caches. The limit is set for your whole Alpha; ask your administrator if the app needs more.
   </Accordion>

@@ -1,7 +1,7 @@
 ---
 title: "Connect GitHub and add repositories"
 sidebarTitle: "Connect GitHub"
-description: "Connect your GitHub accounts once, then clone any repository you've granted into a session."
+description: "Connect your GitHub accounts once, then clone any repositories you've granted into a session, several at a time."
 ---
 
 import { reposMax } from '/snippets/limits.mdx';
@@ -12,21 +12,13 @@ Connecting GitHub lets Alpha work in your repositories: search them, private one
 Public repositories attach without connecting, by typing `owner/repo`. They are read-only until you connect: nothing can be pushed.
 </Note>
 
-<Frame caption="One repository attached, on a feature branch with work to push: the account bar first, then the repository with its pull request button.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/github/github-tab-overview.webp" alt="The GitHub tab. A bar reads Connected as harbor-sailing, with a Manage button. Below it the repository harbor-sailing/harbor-bookings with a switcher chevron, open-on-GitHub and refresh icons, and a dark Push & create PR ↑2 button. The branch row shows feature/waitlist, a ↑2 pill and Push. CHANGES 0 reads working tree clean, and PULL REQUESTS 2 lists #11 Show instructor photos on class cards and #9 Fix time zone on Sunset cruise times." />
-</Frame>
-
 ## Connect GitHub
 
 You sign in on GitHub's own pages and choose the repositories there. Nothing is pasted into Alpha.
 
 <Steps>
   <Step title="Open the connect card">
-    In a session, click **GitHub** in the workspace header, beside **Share**, or open the workspace's **+** menu and choose **GitHub**. On the home screen, click **+** in the composer and choose **GitHub repos** instead. Both show **Connect GitHub**. In a session, the card above it reads "Sign in with GitHub, and choose the repositories Alpha may work in." and lists what connecting unlocks.
-
-    <Frame caption="The three perks are what connecting unlocks.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/github/github-connect-card.webp" alt="A GitHub icon above the heading Connect GitHub and the line Sign in with GitHub, and choose the repositories Alpha may work in. Three rows follow: Clone your repositories into a session; Commit, push and open pull requests; Search your repositories, private ones too. Below them a dark Connect GitHub button." />
-</Frame>
+    In a session, click **GitHub** in the workspace header, beside **Share**, or open the workspace's **+** menu and choose **GitHub**. On the home screen, click **Start from GitHub** under the composer instead. In a session with no repositories, the **GitHub** tab shows the card **Connect GitHub to Alpha**: "Work on the code in your existing GitHub repos instead of starting from scratch, then push your changes back when you're ready." It lists three promises, "You choose which repos Alpha can see", "Changes are pushed under your GitHub account" and "Nothing is pushed until you say so", then **Connect GitHub**. Under the card, **or add a public repo without connecting →** opens [Add repos](#add-a-repository) for public repositories.
   </Step>
   <Step title="Click Connect GitHub">
     GitHub opens in a new browser tab and asks you to sign in, and which GitHub account to use. If your browser blocks the new tab, this page goes to GitHub instead. On the home screen, your unsent prompt and staged repositories are kept for your return.
@@ -43,7 +35,7 @@ What you see on your return depends on what happened on GitHub:
 
 | On your return | What it means | What to do |
 | --- | --- | --- |
-| The repository list, or **No repositories yet** | Connected | Add a repository |
+| Your repositories, or **No repos in this session yet** | Connected | [Add a repository](#add-a-repository) |
 | **Choose repositories**: "Connected as harbor-dev. Pick your account or an organization on GitHub, and the repositories Alpha may work in." | You're signed in, but Alpha isn't on any account yet | Click **Choose on GitHub** and pick them |
 | "Your install request went to the organization's owners; the account appears here once they approve it." | You aren't an owner of the organization, so GitHub sent a request | Wait for an owner to approve it |
 | "GitHub was signed in to another account, so Alpha stayed connected as harbor-dev." | You added an organization while GitHub was signed in as a different person, so Alpha kept your connection | Click **Switch account** to connect as the account GitHub is signed in to, or **Keep harbor-dev** |
@@ -54,53 +46,65 @@ What you see on your return depends on what happened on GitHub:
 If the card says "GitHub isn't set up on this server yet — ask whoever runs it.", GitHub isn't turned on for your Alpha. You can still add public repositories by name.
 </Note>
 
+### Connect from a session that already has repositories
+
+A session can have repositories before you connect, for example when it started from a [setup](/sessions/setups) that clones them, or when you added a public one by name. Its **GitHub** tab then opens on the repository, with a bar across the top: "Not connected. Push and pull requests need GitHub." and **Connect GitHub**, which starts the same sign-in. Once you connect, the bar goes away and pushing works.
+
 ### If GitHub asks you to sign in again
 
 If GitHub stops accepting Alpha's connection, the **GitHub** tab reads "GitHub no longer accepts your connection — sign in again" with a **Sign in again** button. Click it and sign in on GitHub in the new tab. The tab picks up the renewed connection when you switch back, and the repositories attached to your sessions stay where they are.
 
 ## Add organizations and more accounts
 
-Alpha is connected as one GitHub account, your login, and works in every account its app is on: your own and any organizations. To add one, click **Add organization** wherever your accounts are listed: the empty **GitHub** tab's **Repositories from** row, the account chips in **Add repository**, the **Owner** chips in [Publish to GitHub](/github/branches-and-prs#publish-to-github), the **Manage** menu, or **add organization** at the top of the home screen's **Repositories** dialog. GitHub opens in a new tab to choose the account and its repositories, and the account appears when you switch back.
+Alpha is connected as one GitHub account, your login, and works in every account its app is on: your own and any organizations. To add one, click **Add organization** wherever your accounts are listed: the **GitHub** tab's account menu (**⋯**), the account menu in [Add repos](#add-a-repository), the line "Not seeing a repo? It may be in an organization Alpha can't reach yet." under its list, the owner menu in [Save to a new repo](/github/branches-and-prs#save-to-a-new-repo), or **add organization** at the top of the home screen's **Repositories** dialog. GitHub opens in a new tab to choose the account and its repositories, and the account appears when you switch back.
 
 If you connect an organization but not your own account, Alpha asks "Also connect your own account? Repositories under harbor-dev aren't reachable until you do." Click **Connect harbor-dev** or **Not now**.
 
-The bar at the top of the **GitHub** tab reads "Connected as", with your avatar and login: the account your commits are authored as. Click **Manage** beside it to change what Alpha can reach:
+The **⋯** button at the top right of the **GitHub** tab (tooltip "GitHub account") opens the account menu:
 
-| In the Manage menu | What it does |
+| In the account menu | What it does |
 | --- | --- |
-| harbor-sailing **on GitHub ↗** | One row per connected account. Opens the account's settings on GitHub, to grant or remove repositories, or uninstall. |
-| **Add organization** | Adds your own account or another organization, on GitHub's chooser |
-| **Switch account** | Signs in to GitHub again, so you can connect as a different GitHub account |
-| **Disconnect** | Disconnects GitHub from Alpha |
+| **Signed in as** harbor-dev | The login your commits are authored as. |
+| **Alpha can use repos from** | One row per connected account, marked **Organization** or **Personal account**. **Manage** opens the account's settings on GitHub, to grant or remove repositories, or uninstall. |
+| **Add organization** | Adds your own account or another organization, on GitHub's chooser. |
+| **Switch GitHub account** | Signs in to GitHub again, so you can connect as a different GitHub account. |
+| **Disconnect GitHub** | Disconnects GitHub from Alpha. |
 
-**Disconnect** asks "Disconnect GitHub? The app stays installed on GitHub (remove it there if you want). Attached repos stay, but push/PR and private access stop working." To withdraw access on GitHub's side too, uninstall it from each account's settings page before you disconnect.
+**Disconnect GitHub** asks "Disconnect GitHub? The app stays installed on GitHub (remove it there if you want). Attached repos stay, but push/PR and private access stop working." To withdraw access on GitHub's side too, uninstall it from each account's settings page before you disconnect.
 
 ## Find your way around the GitHub tab
 
-The **GitHub** tab is the session's view of its repositories. Open it from the header's **GitHub** button (tooltip "GitHub: repositories, branches, commits and pull requests"). Only the session's owner sees it; people you [share the session](/sharing) with don't.
+The **GitHub** tab is the session's view of its repositories. Open it from the header's **GitHub** button (tooltip "GitHub: repositories, branches, commits and pull requests"), which hides while the tab is open. Only the session's owner sees it; people you [share the session](/sharing) with don't.
 
-<Frame caption="Switch repositories, add one or remove one from the switcher.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/github/github-repo-switcher.webp" alt="The repository title harbor-sailing/harbor-bookings with a count of 2 and its menu open. The menu lists harbor-sailing/harbor-bookings with a check and harbor-sailing/harbor-api with an amber dot, then Add repository…, Publish to GitHub… and a red Remove harbor-bookings." />
-</Frame>
+With no repositories attached, the tab reads **No repos in this session yet**: "Add a repo to work on its code, or save what Alpha has built to a new repo on GitHub." Two rows follow: **Add repos** ("Pick repos from your GitHub to work on in this session.") and **Save to a new repo** ("Create a repo on GitHub with the code Alpha has built in this session."). A line under them names your login and the accounts your repositories come from, such as "Connected as harbor-dev · repos from harbor-dev and harbor-sailing."
+
+With repositories, the tab shows one at a time:
 
 | Part | What it shows |
 | --- | --- |
-| Account bar | "Connected as", your avatar and the login your commits are authored as, and **Manage** |
-| Repo switcher | The active repository as the title, a lock if it's private, and how many repositories the session has when there's more than one. The menu marks any with uncommitted changes with an amber dot, and ends with **Add repository…**, **Publish to GitHub…** and **Remove** followed by the active repository's name. |
-| Header buttons | **Open on GitHub**, **Refresh from GitHub**, and the pull request button once the changes are committed: **Push & create PR** or **Create pull request**, or **View PR** with its number when the branch already has one open |
-| Branch row | The current branch and how far it is ahead of or behind GitHub, or **unpublished** if GitHub doesn't have it yet. **Pull** appears when GitHub has commits you don't, and **Push** when everything is committed but not pushed. |
-| **Changes** | Every changed file, and the commit box with **Commit & push** and **Commit** |
-| **Pull requests** | Open pull requests, with the current branch's pinned on top under "this branch", and **Refresh pull requests** |
+| Repo switcher | The active repository's full name as the title, with a lock if it's private. Under it, **Private** or **Public**, and its place among the session's repositories, such as "2 of 3 repos in this session". |
+| Header buttons | **Open on GitHub**, **Refresh from GitHub**, and **⋯**, the [account menu](#add-organizations-and-more-accounts). |
+| **Changes** tab | Every changed file, what's waiting to be pushed or pulled, and the commit box. Its count shows how many files changed, or an amber dot when commits wait to be pushed. |
+| **Pull requests** tab | The repository's open pull requests, with a count of the session's own. A red dot after a push means a pull request is ready to open. |
+| Branch picker | The current branch, at the right of the tabs. Click it to switch or create one. |
 
 [Branches, commits and pull requests](/github/branches-and-prs) covers each part in use. The tab keeps itself up to date while it's open, including after the agent changes files. **Refresh from GitHub** fetches the latest from GitHub at once.
 
-With no repositories attached, the tab reads **No repositories yet** and offers **Publish to GitHub** ("A new repo from what the agent built") and **Add repository** ("Clone an existing repo into the workspace"), then **Repositories from** with your connected accounts.
+Click the title to open the repo switcher:
+
+| In the switcher | What it does |
+| --- | --- |
+| **Find a repo in this session** | Filters the list. The count beside it says how many repositories the session has, such as "3 repos". |
+| The repositories | Those with uncommitted changes come first, with an amber dot and a count, such as "2 changes". A check marks the active one. Click one to switch to it. |
+| **Add repository…** | Opens [Add repos](#add-a-repository). |
+| **Save to a new repo…** | Opens [Save to a new repo](/github/branches-and-prs#save-to-a-new-repo). Shown once you're connected. |
+| **Remove harbor-bookings from session** | Asks "Remove harbor-sailing/harbor-bookings from this session? Its directory is deleted from the sandbox." and removes it. |
 
 <Warning>
-**Remove** in the switcher deletes the repository's folder from the machine. Unpushed commits and uncommitted changes go with it and can't be recovered. Push first.
+**Remove** deletes the repository's folder from the machine. Unpushed commits and uncommitted changes go with it and can't be recovered. Push first.
 </Warning>
 
-A repository that lives at `/workspace` itself, such as one you made with [Publish to GitHub](/github/branches-and-prs#publish-to-github) from the whole workspace, shows **Unlink workspace** instead of **Remove**. It asks "Unlink the workspace from harbor-sailing/harbor-site? Files and git history stay in the sandbox.", and only detaches the repository from the session's GitHub tab.
+A repository that lives at `/workspace` itself, such as one you made with [Save to a new repo](/github/branches-and-prs#save-to-a-new-repo) from the whole workspace, shows **Unlink workspace** instead of **Remove**. It asks "Unlink the workspace from harbor-sailing/harbor-site? Files and git history stay in the sandbox.", and only detaches the repository from the session's **GitHub** tab.
 
 ## Add a repository
 
@@ -108,24 +112,35 @@ Each repository lands at `/workspace/<name>` on the session's machine, or `/work
 
 | Route | When it's cloned | Use it when |
 | --- | --- | --- |
-| **Add repository** in the GitHub tab, or **+** → **GitHub repos** in the session's composer | At once, into the running session | The session already exists |
-| **+** → **GitHub repos** in the home screen's composer | Before the agent's first turn | You know what the session will work on before you start it |
+| **Add repos** in the **GitHub** tab, or **+** → **GitHub repos** in the session's composer | At once, into the running session | The session already exists |
+| **Start from GitHub** under the home screen's composer | Before the agent's first turn | You know what the session will work on before you start it |
 | A [setup](/sessions/setups) | Already in the machine when it boots | You start many sessions on the same codebase |
 
 <Tabs>
   <Tab title="In a session">
-    Open the **GitHub** tab and click **Add repository**, or choose **Add repository…** in the repo switcher. In the session's composer, **+** → **GitHub repos** opens the same view. It's titled **Add repository**, with "Clone a repository into this session's workspace."
+    In the **GitHub** tab, click **Add repos**, or choose **Add repository…** in the repo switcher. In the session's composer, **+** → **GitHub repos** opens the same view: **Add repos**, "Pick repos from GitHub to clone into this session. Alpha works on them here and pushes when you say so."
 
-    <Frame caption="Repositories from every connected account, most recently pushed first.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/github/github-add-repo-connected.webp" alt="Add repository with a back arrow and Clone a repository into this session's workspace. A search field reads Search your repos or owner/repo, above a harbor-sailing chip and + Add organization. The list shows harbor-sailing/harbor-bookings dimmed with a check, then harbor-api 19h ago, harbor-site 2d ago, instructor-handbook 5d ago, fleet-maintenance 9d ago and harbor-landing 18d ago, private ones with a lock." />
-</Frame>
+    <Steps>
+      <Step title="Find the repositories">
+        Type in **Search your repos, or paste owner/repo**. A line above the list counts what's shown, such as "24 repos · most recently pushed first" or "2 matches for “harbor”", and how many are "already in this session". Each row shows a lock or a globe for private or public, the owner and name, the description, and when it was last pushed. A repository the session already has shows **In this session**. The list shows 50 at a time, then **show more**.
+      </Step>
+      <Step title="Narrow to one account, if you need to">
+        The button beside the search opens **Show repos from**: **All accounts** when you have more than one, then each connected account. The same menu has **Add organization** and **Choose which repos Alpha can see**, which opens that account's settings on GitHub.
+      </Step>
+      <Step title="Tick the repositories">
+        Tick each one you want. The bar at the bottom reads "Select one or more repos to clone" with **Add to session** off until you pick, then "2 selected" with a chip per repository (× drops one).
+      </Step>
+      <Step title="Clone them">
+        Click **Clone 2 repos**, or press <kbd>Enter</kbd> in the search field. Alpha clones them all at once and lands on the first. With two or more, a notice reads "2 repos added" and "harbor-api and harbor-site are being cloned. Switch between them from the title." × dismisses it. If one can't be added, the others still are, and the error says why.
+      </Step>
+    </Steps>
 
-    Search across your connected accounts, or, with more than one account, narrow to one with the chips (**All**, then each account). The chips end in **Add organization**. The list shows 50 at a time, then **show more**. For a repository that isn't listed, including anyone's public one, type its full name and press <kbd>Enter</kbd>. Click a repository and it clones straight away.
+    For a repository that isn't listed, including anyone's public one, type its full name, such as `vercel/next.js`. When nothing in your accounts matches, the view offers it on its own row, "Public repo on GitHub · clone it to read and run; pushing needs access to vercel", with **Clone**. Under it, "Is it private? Add the organization that owns it, then search again."
 
-    Before you connect GitHub, the view reads **Add any public repository**: type its full name, such as `vercel/next.js`, and press <kbd>Enter</kbd>, or click the **Add** button that names it. Below it, **Connect GitHub** ("For your own repos, private ones too.") starts the same sign-in as the connect card.
+    Before you connect GitHub, the view reads **Add any public repository**: "Type its full name, like vercel/next.js, and press Enter." **Add** followed by the name clones it. Below it, **Connect GitHub** ("For your own repos, private ones too.") starts the same sign-in as the connect card.
   </Tab>
   <Tab title="Before the session starts">
-    On the home screen, click **+** in the composer and choose **GitHub repos**. The **Repositories** dialog opens, with your login, **disconnect** and **add organization** at the top once you're connected.
+    On the home screen, click **Start from GitHub** under the composer. The **Repositories** dialog opens, with your login, **disconnect** and **add organization** at the top once you're connected.
 
     <Frame caption="Staged repositories are cloned before the agent's first turn.">
   <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/github/home-repos-popover.webp" alt="The home screen composer with a tray chip harbor-sailing/harbor-bookings ×. The open Repositories dialog has the account with disconnect and add organization at the top, a search field, the staged row harbor-sailing/harbor-bookings with its branch set to feature/waitlist and an ×, and the repository list below with harbor-bookings checked." />
@@ -139,7 +154,7 @@ Each repository lands at `/workspace/<name>` on the session's machine, or `/work
   </Tab>
 </Tabs>
 
-When a session gets a fresh machine, for example after a [reset](/sessions/machines), Alpha clones its repositories again from GitHub. Anything you hadn't pushed doesn't come back.
+While a repository clones, the tab shows "Cloning harbor-sailing/harbor-api…". When a session gets a fresh machine, for example after a [reset](/sessions/machines), Alpha clones its repositories again from GitHub. Anything you hadn't pushed doesn't come back.
 
 ## What does the agent get?
 
@@ -154,19 +169,15 @@ Once you connect, the agent in every session you own works with GitHub as you:
 
 A running session picks up a new connection at once; a sleeping one gets it when it wakes. If the agent needs GitHub before you've connected, it never asks for a token. It posts a card with its reason.
 
-{/* screenshot to capture: /images/github/github-agent-connect-card.png — The agent asks for GitHub. You connect in the GitHub tab, not in the transcript. */}
-
 The card reads "GitHub · the agent wants to use it", with the agent's reason under it. **Connect** opens the session's **GitHub** tab, where you [connect](#connect-github) as usual. Once you've connected, the card reads "GitHub is connected", with a tick, and "git and gh are signed in for the agent from its next turn." Click **Tell the agent** to send "I connected GitHub in Alpha — git and gh are authenticated now. Continue." so it picks up where it stopped. During a turn, the message says "from your next turn" instead of "now".
 
 ## If a repository won't attach
-
-{/* screenshot to capture: /images/github/github-add-repo-not-granted.png — The fix sits next to the error: grant the repository on GitHub. */}
 
 | Error | Fix |
 | --- | --- |
 | "GitHub isn't connected for harbor-sailing yet — connect that account to reach its repositories" | Click **Connect harbor-sailing** beside the error |
 | "harbor-sailing/harbor-site isn't among the repositories harbor-sailing grants — or there is no such repository. …" | Check the spelling, then click **Manage harbor-sailing on GitHub ↗** and grant it |
-| "at most 5 repos per session", or on the home screen "At most 5 repos per session — the setup already brings …" | Remove one first. A setup's repositories count toward the [limit](/reference/limits). |
+| "at most 5 repos per session", or on the home screen "At most 5 repos per session — the setup already brings …" | Remove one first. A setup's repositories count toward the [limit](/reference/limits). When you clone several at once, the ones within the limit are still added. |
 | "a repo with this name is already attached" | Two repositories would share a folder. Remove one first. |
 | "expected owner/repo or a github.com URL" (GitHub tab) or "Repositories are owner/repo (or a github.com URL)." (home screen) | Type the full name, such as `harbor-sailing/harbor-api`, or paste its github.com URL |
 | "harbor-sailing/harbor-api isn't cloned in this sandbox." | The clone failed; the reason shows beneath. Click **Clone now**. |
@@ -179,7 +190,7 @@ More fixes are on [Troubleshooting and FAQ](/reference/troubleshooting).
 
 <CardGroup cols={2}>
   <Card title="Branches, commits and pull requests" icon="code-pull-request" href="/github/branches-and-prs">
-    Commit, push and open a pull request from the GitHub tab, and see why a button is disabled.
+    Commit, push and open a pull request from the GitHub tab, or save new work as a fresh repository.
   </Card>
   <Card title="Setups" icon="layer-group" href="/sessions/setups">
     Clone your repositories and install dependencies once, so new sessions boot ready.
