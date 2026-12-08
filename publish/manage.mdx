@@ -37,6 +37,10 @@ Open **+** → **Publish**. Once the session has published something, the tab is
 | **Metrics** | Its traffic, errors, speed and resource use. See [Check traffic, errors and resources](/publish/monitor#check-traffic-errors-and-resources). |
 | **Settings** | How the next version is built and run, the production database, and **Delete deployment**. See [Change how the app runs](#change-how-the-app-runs). |
 
+<Frame caption="A live app's Overview: its address, your own domain, its database and its versions.">
+  <img src="/images/publish/publish-service-overview.webp" alt="The Publish tab with its rail (harbor-bookings · Website; Overview, Domains, Logs, Metrics, Settings). Header: harbor-bookings, Live, Version 6 · published 2 h ago by the agent, Open, Republish and ⋯. The address card shows www.harbor-sailing.com, Public · anyone with the link can open it, harbor-bookings.alpha.app with a pencil, and Copy; the row www.harbor-sailing.com · Live · Your own domain with Stop using and Manage domains; and Production database · Attached with Manage. Under VERSIONS: Version 6 Live with every step done and a Passed security check card, Version 5 with Roll back, Version 4 Failed and Version 3 with Roll back." />
+</Frame>
+
 The tab opens on **Overview** each time you come back to the session. Its parts run from the top:
 
 | Part | What it shows |
@@ -54,6 +58,10 @@ The tab opens on **Overview** each time you come back to the session. Its parts 
 ### Switch between a session's apps
 
 A session can publish up to [{publishPerSession}](/reference/limits), one per directory, such as a web app and its API. Click the switcher at the top of the rail. Its menu, headed "Deployments · 2", lists every service of the session with its kind and state, such as "Website · Live" or "Agent · Last publish failed", checks the one shown, and ends with **New deployment**, which sends the agent "Deploy this."
+
+<Frame caption="The switcher lists the session's services.">
+  <img width="217" src="/images/publish/publish-service-switcher.webp" alt="The switcher harbor-bookings · Website · 1 of 2 open on Deployments · 2: harbor-bookings, Website · Live, with a check mark, and harbor-assistant-api, Agent · Live, then + New deployment." />
+</Frame>
 
 An [AI agent's API](/agents/build-an-agent) is marked **Agent**. Its address card has **Copy endpoint** in place of **Copy**, no **Open** button, and a note under the card: "The agent's API, for calling it from code. The app people open is harbor." Click the app's name to open its page. On the [**Published** page](/publish/monitor#see-everything-you’ve-published), the same services carry an **App** or **API** tag.
 
@@ -106,6 +114,10 @@ Both buttons are held while a turn runs ("The agent is busy — ask once it is d
   </Step>
 </Steps>
 
+<Frame caption="Settings: how the next version is built and run.">
+  <img src="/images/publish/publish-settings-page.webp" alt="The Settings page, Changes apply the next time you republish., with the summary Node · Express · node 22.11.0 · $ npm start. Under Build and run: Address harbor-bookings with harbor-bookings.alpha.app and a pencil; Custom domain www.harbor-sailing.com; Port with a 3000 page chip and Or type one 3000; Run command with the placeholder npm start; Environment with STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY and Change. The bottom bar shows https://harbor-bookings.alpha.app and Republish." />
+</Frame>
+
 ### What each setting does
 
 | Setting | What it does | Rules |
@@ -143,6 +155,10 @@ Rolling back puts a version that already exists back in front of visitors. Alpha
 | No badge, with **Roll back** or **Roll forward** | Built and kept, but not serving. | Roll back or forward to it. |
 | **Failed** | Never served. Shows the error, and on the newest version a hint. A stopped rollout fails with "the deployment was stopped". A version the security check stopped shows its findings instead. | Fix the cause and republish. See [When a publish fails](/publish/monitor#when-a-publish-fails). |
 | **Gone** | No longer exists, because it was removed outside Alpha. | Nothing. It can't be served again. |
+
+<Frame caption="After a rollback: Version 5 serves, and Version 6 can be rolled forward.">
+  <img src="/images/publish/publish-versions.webp" alt="The VERSIONS timeline: Version 6, 2 h ago · by the agent · built in 2m 43s, with Log and Roll forward; Version 5 with a green Live badge, 21 h ago · from the dialog · built in 2m 38s; Version 4 Failed, failed after 1m 14s; Version 3, 1 d ago, with Log and Roll back." />
+</Frame>
 
 Each switch also posts a card in the transcript, such as "Rolled harbor back to version #3". Your next republish makes the new version live again, so a rollback never holds the app on an old version. Alpha keeps the last [{versionsKept}](/reference/limits), never removing the serving one.
 
