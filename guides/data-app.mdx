@@ -31,7 +31,7 @@ Build a class-booking app for Harbor Sailing School: this week's timetable of di
 You don't need any API keys, a hosting account or a database account. Alpha provides the database and app sign-in.
 
 <Note>
-If you don't see **Publish** beside **Share**, or the **Database** and **Sign-in** switches in Step 5 say "not offered on this Alpha", that part isn't turned on for your Alpha. Ask your administrator.
+If you don't see **Publish** on the Preview's bar, or the **Database** and **Sign-in** switches in Step 5 say "not offered on this Alpha", that part isn't turned on for your Alpha. Ask your administrator.
 </Note>
 
 ## Build it
@@ -50,13 +50,13 @@ If you don't see **Publish** beside **Share**, or the **Database** and **Sign-in
 
     Alpha will:
 
-    1. Switch on the [session's database](/workspace/database). The **Database** tab slides into the workspace and opens by itself.
+    1. Switch on the [session's database](/workspace/database). No tab opens, so your work isn't interrupted.
     2. Create the `bookings` table and point the app at the `DATABASE_URL` it now has.
     3. Add the test bookings and restart the app in the Preview.
   </Step>
 
   <Step title="Look at the data and fix one row">
-    Open the **Database** tab and pick `bookings` from the list of tables (type in the **Tables** box above it to narrow the list). The **Data** view shows its rows like a spreadsheet.
+    Click **+** at the end of the workspace's tab strip and pick **Database** under **Add a tab**. The tab opens on the session's data and stays with the session from then on. See [Open the Database tab](/workspace/database#open-the-database-tab). Pick `bookings` from the list of tables (type in the **Tables** box above it to narrow the list). The **Data** view shows its rows like a spreadsheet.
 
     Pick one test booking and change its class. Double-click the cell, type the right value, and press <kbd>Enter</kbd>. <kbd>Esc</kbd> cancels. The edit is staged, not saved: the toolbar now shows **Save 1 change** (**Save 1** when the panel is narrow) and **Discard**. Click **Save 1 change**. Alpha saves all your staged changes together and confirms with "Saved — 1 updated." More ways to filter, edit and query are in [Browse, edit and query data](/workspace/database-data).
 
@@ -90,7 +90,6 @@ If you don't see **Publish** beside **Share**, or the **Database** and **Sign-in
 
     In the new tab, create an account such as `maya@example.com` and book a class. **My bookings** should list that class and none of the test bookings. Then open the **Auth** tab. Maya is in the **Users** list. An email-and-password account whose address isn't verified carries an **unverified** chip. If your Alpha verifies email addresses, a new account has to open the emailed link before it can sign in.
 
-    {/* screenshot to capture: /images/workspace/auth-users.png — Every member who signs in to the app appears in the Auth tab. */}
   </Step>
 
   <Step title="Republish with Database and Sign-in on">
@@ -98,16 +97,16 @@ If you don't see **Publish** beside **Share**, or the **Database** and **Sign-in
 
     <Tabs>
       <Tab title="Harbor is already published">
-        1. Open the **Publish** tab and click **Edit settings**.
+        1. Open the **Publish** tab and click **Settings** in its rail.
         2. Under **Production services**, turn on **Database** and **Sign-in**.
         3. Click **Republish** in the bar at the bottom.
 
         Or send the agent: "Republish harbor with its database and sign-in."
       </Tab>
       <Tab title="Not published yet">
-        1. With the **Preview** tab in front, click **Publish** beside **Share**.
-        2. Check the popover: **Database** reads "its own, in production" and **Sign-in** reads "on".
-        3. Click **Publish**, then answer the agent's name question with `harbor`.
+        1. With the **Preview** tab in front, click **Publish** on its bar.
+        2. Type `harbor` as the name. Check the line near the bottom of the dialog: it should say "its own database" and "sign-in on".
+        3. Click **Publish**.
       </Tab>
     </Tabs>
 
@@ -118,24 +117,22 @@ If you don't see **Publish** beside **Share**, or the **Database** and **Sign-in
 </Frame>
   </Step>
 
-  <Step title="Push the schema to production">
-    Once the new version is live, the **Publish** tab shows a **Production database** card. Choose **Schema only**: the tables without their rows, so test bookings stay in the session. Leave **Replace tables that already exist** off and click **Push schema**. The card confirms with "Pushed … tables (…) into harbor_…", and Harbor sees them at once.
+  <Step title="Copy the tables to production">
+    Once the new version is live, open the **Publish** tab and click **Settings** in its rail, or **Manage** on the **Production database** row of the **Overview**. Under **Production database**, the row **Copy tables from this session** has a **Copy tables…** button. Click it, and the **Copy tables to production** dialog opens.
 
-    If the push answers "the production database already has … tables", production has tables already, usually because the app runs its migrations when it starts. There is nothing to push. See [What if a push is refused?](/publish/production-data#what-if-a-push-is-refused).
+    Pick **Tables only**: "The structure, with no rows. Production keeps its own data." Test bookings stay in the session. Leave **Replace tables that already exist** off and click **Copy tables**. The dialog closes, the row confirms with a line such as "Copied 1 table (8.0 KB).", and Harbor sees the table at once.
+
+    If the dialog answers "the production database already has … tables", production has tables already, usually because the app runs its migrations when it starts. There is nothing to copy. See [What if a copy is refused?](/publish/production-data#what-if-a-copy-is-refused).
 
     <Warning>
-    Production's database starts empty. Until it has a `bookings` table, every page that reads bookings fails. **Replace tables that already exist** drops production's tables of the same name first, and their data is lost. There is no confirmation and no undo.
+    Production's database starts empty. Until it has a `bookings` table, every page that reads bookings fails. **Replace tables that already exist** drops production's tables of the same name first, and their data is lost. There is no undo.
     </Warning>
-
-    {/* screenshot to capture: /images/guides/data-app-06-push.png — After the push, the card shows when the schema arrived. */}
   </Step>
 
-  <Step title="Check Production Logs">
+  <Step title="Check the app's logs">
     Open the live address from the **Publish** tab with **Open**. Sign up there and book a class. Production uses the same accounts, so the new member also shows up in the **Auth** tab.
 
-    Then choose **+** → **Production Logs** (under **Add a tab**). It shows the last hour and keeps itself up to date. Set the kind to **Requests** for one line per request: method, path, status and milliseconds. Set the level to **Errors** to see only failures. To ask about a line, hover it and click the speech-bubble icon. The line lands in the composer as quoted app output, unsent. See [Monitor and troubleshoot production](/publish/monitor).
-
-    {/* screenshot to capture: /images/guides/data-app-07-logs.png — One line per request, with the status coloured by class. */}
+    Then click **Logs** in the **Publish** tab's rail. It shows the last hour and loads new lines by itself. Set the kind to **Requests** for one line per request: method, path, status and milliseconds. Set the level to **Errors** to see only failures. To ask about a line, hover it and click the speech-bubble icon. The line lands in the composer as quoted app output, unsent. See [Read your app's logs](/publish/monitor#read-your-app’s-logs).
   </Step>
 </Steps>
 

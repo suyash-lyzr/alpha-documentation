@@ -27,7 +27,7 @@ By the end of this guide you will have:
 There is nothing to install, and no account with a hosting provider. Alpha runs the page on [the session's own machine](/get-started/how-alpha-works) while you build it, and publishes it for you at the end.
 
 <Note>
-If you don't see **Publish** at the right of the workspace tabs, publishing isn't turned on for your Alpha. You can still do steps 1 to 5; ask whoever runs your Alpha about step 6.
+If you don't see **Publish** on the Preview's bar, publishing isn't turned on for your Alpha. You can still do steps 1 to 5; ask whoever runs your Alpha about step 6.
 </Note>
 
 ## Build the page
@@ -106,27 +106,25 @@ If you don't see **Publish** at the right of the workspace tabs, publishing isn'
 
     Alpha will:
 
-    1. Switch on the session's own PostgreSQL database. You don't set anything up: the [**Database**](/workspace/database) tab arrives and opens by itself.
+    1. Switch on the session's own PostgreSQL [database](/workspace/database). You don't set anything up, and no tab opens to interrupt you.
     2. Create a table for signups and wire the form to it.
     3. Restart the page with the form in place. The Preview reloads with the form when the turn ends.
 
-    Test it in the Preview: type an email and submit it. Then open the **Database** tab, pick the signups table and stay on **Data**. Your test row is there. You can also [browse, edit and query the data](/workspace/database-data) from this tab.
+    Test it in the Preview: type an email and submit it. Then click **+** at the end of the workspace's tab strip and pick **Database** under **Add a tab**. The tab opens and stays with the session from then on. Pick the signups table and stay on **Data**. Your test row is there. You can also [browse, edit and query the data](/workspace/database-data) from this tab.
 
     {/* screenshot to capture: /images/guides/landing-05-signups.png — Each submission becomes a row in the session's database. */}
   </Step>
 
   <Step title="Publish and share the address">
-    Bring the **Preview** tab to the front and choose **Publish** at the right of the workspace tabs. (With a file's tab in front, that spot reads **Publish as artifact** instead.) The **Publish to production** box shows **Database** as "its own, in production" and **Access** as "Public · anyone with the URL". Choose **Publish**. It sends "Deploy this." to the agent, exactly as if you had typed it.
+    Bring the **Preview** tab to the front and click **Publish** on its bar. The **Publish** dialog opens, headed "Not published". Under **Website URL** it shows the app's address with a name Alpha suggests from the project, then "Visible to anyone with the link". A line near the bottom says whether the app gets its own database: it should say "its own database".
 
-    The agent asks for the app's name in the question dock. The name is the start of the app's address, so it can't be changed later. Take the suggestion or type your own in **Something else**: lowercase letters, digits and dashes, starting with a letter and ending with a letter or digit, at most 40 characters. The **Publish** tab opens and follows the build through **Export**, **Plan**, **Build**, **Publish** and **Live**, usually in 2–6 minutes.
+    The name is the start of the app's address, so it can't be changed later. Keep the suggestion or click the name and type your own, such as `harbor-sailing`: lowercase letters, digits and dashes, starting with a letter and ending with a letter or digit, at most 40 characters. Alpha checks it as you type. Click **Publish**. It sends "Deploy this as harbor-sailing." to the agent, exactly as if you had typed it. The **Publish** tab opens and follows the build through **Export**, **Plan**, **Build**, **Security**, **Publish** and **Live**, usually in 2–6 minutes. The **Security** step checks the page before it goes live.
 
-    Once the version is live, the agent replies with the address, and the **Publish** tab shows it with **Copy address** and **Open**. The pill at the top right now reads **Republish**: the link icon beside it copies the address ("Copy the app's link"). The full walkthrough is in [publish your app](/publish/publish-your-app).
+    Once the version is live, the agent replies with the address. The **Publish** tab shows it on the **Overview**, with **Copy** beside it and **Open** at the top. The **Publish** button on the Preview's bar now has a green dot. The full walkthrough is in [publish your app](/publish/publish-your-app).
 
     <Warning>
     The published page gets its own production database, and it starts empty. The test emails you sent in the Preview stay in the session's database and don't move across. The agent creates the signups table in production before it reports the address. To see real signups, open the **Database** tab and choose the app under **Production** in the database picker. See [production data](/publish/production-data).
     </Warning>
-
-    {/* screenshot to capture: /images/guides/landing-06-live.png — The Publish tab once the version is live: the live pill, and the address with Copy address and Open. */}
   </Step>
 </Steps>
 
@@ -136,7 +134,7 @@ Open the address on your phone and sign up with your own email. The row appears 
 
 ## What happens when I close the tab?
 
-The published page keeps running. It lives outside the session's machine, so it stays up when the machine goes to sleep, {idlePark} after you leave Alpha. The Preview shows your working copy on the session's machine, not the published app, so always share the published address. When you change the page later, ask the agent for the change, then choose **Republish** at the top right. It opens a popover with the app's **Status** (for example "Live · published 2 h ago"), its **Address** and its **Access**. **Open Publish tab** shows every version, and only the popover's own **Republish** button sends anything: a message to the agent such as "Republish harbor-sailing.". The agent publishes only when you ask, with this button or in a message that tells it to publish, republish or put the app online. Finishing a change doesn't publish it. Each republish is a new version on the same address, and you can [roll back](/publish/manage) to an earlier version without a new build.
+The published page keeps running. It lives outside the session's machine, so it stays up when the machine goes to sleep, {idlePark} after you leave Alpha. The Preview shows your working copy on the session's machine, not the published app, so always share the published address. When you change the page later, ask the agent for the change, then click **Publish** on the Preview's bar. The dialog reads "Published", with "Live · published 2 h ago" under it, then the app's address and "Visible to anyone with the link". **⋯** → **Open Publish tab** shows every version. Only the dialog's **Publish changes** button sends anything: a message to the agent such as "Republish harbor-sailing.". The agent publishes only when you ask, with this button, with **Republish** in the **Publish** tab, or in a message that tells it to publish, republish or put the app online. Finishing a change doesn't publish it. Each republish is a new version on the same address, and you can [roll back](/publish/manage) to an earlier version without a new build.
 
 ## Make it better
 
