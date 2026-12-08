@@ -4,7 +4,7 @@ sidebarTitle: "Machine environment"
 description: "What's installed, where your files live, and the environment variables your app can read."
 ---
 
-import { disk, uploadMax } from '/snippets/limits.mdx';
+import { disk, uploadMax, sizeSmall, sizeMedium, sizeLarge } from '/snippets/limits.mdx';
 
 Every session runs on a private Linux machine of its own. This page covers what's installed on it, where your files live, and the environment your app and the agent's commands can read. For when the machine sleeps, wakes or resets, see [Sleep, wake and reset](/sessions/machines). To type commands into it yourself, open the [Shell](/workspace/shell).
 
@@ -20,12 +20,14 @@ A new machine starts with the tools below. A [setup](/sessions/setups) starts wi
 | Python | Python 3.12 with `venv`, `pip` and `uv` |
 | Database | PostgreSQL 16, installed but switched off until your app needs it. See [Your session's database](/workspace/database). |
 | Browser | A browser the agent uses to open and check its own pages |
+| Containers | Docker, with `docker run`, `docker build` and `docker compose`. See [Run containers](#run-containers). |
 | Command-line tools | `git`, `gh`, `ripgrep`, `jq`, `curl`, `unzip`, `nano`, `less`, `sudo` |
 | Documents | A slide exporter for PowerPoint and PDF, and a LaTeX engine that builds `.tex` files for the PDF viewer. See [File viewers](/workspace/file-viewers). |
 | Images | Image generation the agent can use without asking you for a key |
+| CPU and memory | Set by the machine's [size](/sessions/machines#choose-a-size): small has {sizeSmall}, medium {sizeMedium}, and large {sizeLarge}. |
 | Disk | {disk}. See [Limits](/reference/limits). |
 
-The agent can install system packages and global tools, for example with `sudo apt-get install` or a global `npm` install, and whatever it installs stays on the machine through sleep and wake. A reset, which an admin does, throws it away and starts a fresh machine, from the session's setup if it has one. See [Reset the session's machine](/sessions/machines#reset-the-session’s-machine).
+The agent can install system packages and global tools, for example with `sudo apt-get install` or a global `npm` install, and whatever it installs stays on the machine through sleep and wake. `sudo` makes a command run as root, the machine's administrator, both for the agent and in the [Shell](/workspace/shell). Root reaches only this session's machine. A reset, which an admin does, throws it away and starts a fresh machine, from the session's setup if it has one. See [Reset the session's machine](/sessions/machines#reset-the-session’s-machine).
 
 ## Where do my files live?
 
@@ -84,6 +86,17 @@ When the agent starts a server, it waits until the server is listening and the P
 
 Sessions run with full access, so the agent starts servers without asking. An older session left on another permission mode may ask you to approve the start, or to switch to **Full access**. See [What about permissions?](/chat/agents-and-models#what-about-permissions)
 
+## Run containers
+
+The agent can run Docker on the session's machine: `docker run`, `docker build` and `docker compose` all work, with nothing for you to set up. The first Docker command on a fresh machine takes about 20 seconds while Docker starts. After that, commands run at their usual speed.
+
+To see an app that runs in a container, ask the agent to start it, for example "Start the app with docker compose and show it in the Preview." The agent runs the container as a server it keeps an eye on, with the port the container publishes, and that port appears in the [Preview](/workspace/preview). A container started in the background on its own, such as with `docker compose up -d`, isn't listed in the Preview.
+
+| What to know | Details |
+| --- | --- |
+| Images | Pulled anonymously from public registries. Alpha doesn't sign in to Docker Hub for you. |
+| Memory and disk | Containers share the machine's CPU, memory and disk. A stack of several containers may need a [larger size](/sessions/machines#choose-a-size). |
+
 ## What can I ask the agent for?
 
 The agent switches Alpha's services on, publishes and reads production for you. You never type commands for these. Ask in plain words, and the matching tab opens when the service comes on.
@@ -93,6 +106,7 @@ The agent switches Alpha's services on, publishes and reads production for you. 
 | A database for your app | "Save the bookings in a database." | [Your session's database](/workspace/database) |
 | User sign-in for your app | "Add user sign-in to my app." | [Add sign-in to your app](/workspace/app-sign-in) |
 | The app running in the Preview | "Start the app." | [Preview your app](/workspace/preview) |
+| An app in containers | "Run the stack with docker compose and show it in the Preview." | [Run containers](#run-containers) |
 | Your app online | "Publish this." | [Publish your app](/publish/publish-your-app) |
 | Your tables or sample data in production | "Copy my tables and sample classes to production." | [Production database and sign-in](/publish/production-data) |
 | An earlier version back | "Roll back the bookings app." | [Roll back or forward](/publish/manage#roll-back-or-forward) |
@@ -123,6 +137,7 @@ These are the places to look when something on the machine misbehaves, and the f
 | A server's output | The server logs in the [Preview](/workspace/preview#read-the-logs), or ask the agent to read them |
 | PostgreSQL's own log | Ask the agent to read it when the database misbehaves. See [Your session's database](/workspace/database). |
 | A setup's boot script | If it fails, a note in the transcript says where its output is. Ask the agent to read it. See [Keep a setup current](/sessions/setups#keep-a-setup-current). |
+| Memory | When memory runs out, the process using the most of it is stopped and everything else keeps running. The agent can see which process it was. Watch it in the **Resources** tab. See [What happens when the machine runs out of memory?](/sessions/machines#what-happens-when-the-machine-runs-out-of-memory) |
 | Disk | {disk} per machine. Writes fail once it's full, so delete build outputs or large files. See [Limits](/reference/limits). |
 | Mounting drives or file systems | Not supported, for the agent or in the Shell. Copy files into `/workspace` instead. |
 | `crontab`, timers and `sleep` loops | Not reliable. They don't run while the machine sleeps, and you can't see their runs. Ask for a [routine](/routines) instead. |

@@ -4,7 +4,7 @@ sidebarTitle: "Setups"
 description: "Save a machine with your repositories cloned and tools installed, so every new session starts ready in about a second."
 ---
 
-import { setupsMax, reposMax } from '/snippets/limits.mdx';
+import { setupsMax, reposMax, sizeSmall, sizeMedium, sizeLarge } from '/snippets/limits.mdx';
 import { PromptCard } from '/snippets/prompt-card.jsx';
 
 A setup is a saved machine that new sessions start on. It holds your repositories, already cloned, and whatever your setup script installed, so a session is ready in about a second. To copy one session, transcript included, [fork it](/sessions/fork-and-delete) instead. To add a repository to a single session, use **+ → GitHub repos** on the [home screen](/sessions/home-screen).
@@ -31,7 +31,7 @@ Not sure? If you've installed the same dependencies in more than two sessions, s
 
 Setups have a page of their own. Open it with **Account menu → Setups** (the account menu opens from your account badge at the bottom of the sidebar), or from the home screen with **+ → Machine → Manage setups →**. The page lists your own setups and the ones shared with you, one row each. With none yet, it reads "No setups yet. Add your repository and an install script once, and every session from it starts ready."
 
-Each row shows the setup's name with a status badge, its description, its repositories, when it was last built and by whom, and "Shared by" with the owner's name on a setup someone shared with you. If the last build failed, the error shows under the row.
+Each row shows the setup's name with a status badge, its description, its repositories, when it was last built, by whom and at which size, such as "Built 2m ago by Dana Reyes on Medium · 2 vCPU / 8 GB", and "Shared by" with the owner's name on a setup someone shared with you. If the last build failed, the error shows under the row.
 
 | Badge | Meaning |
 | --- | --- |
@@ -62,7 +62,7 @@ Fill in the form yourself, or ask the agent to save the session you're in. Eithe
         On the **Setups** page, click **New setup**. The form opens in sections: **Basics**, **Repositories**, **Scripts**, **Secrets & sharing** and a folded **Advanced**.
       </Step>
       <Step title="Name it and add your repositories">
-        Under **Basics**, give the setup a **Name** your team will recognise, such as `harbor dev`, and a one-line **Description**. Under **Repositories**, type `owner/repo` or paste a github.com URL, add a branch if you don't want the default, and click **Add**. Private repositories need [GitHub connected](/github/connect).
+        Under **Basics**, give the setup a **Name** your team will recognise, such as `harbor dev`, and a one-line **Description**, and pick its **Sandbox size** ([below](#choose-the-setup’s-size)). Under **Repositories**, type `owner/repo` or paste a github.com URL, add a branch if you don't want the default, and click **Add**. Private repositories need [GitHub connected](/github/connect).
 
         <Frame caption="Name the setup, add repositories and scripts, then save or build.">
   <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/setups-new-form.webp" alt="The New setup form on the Setups page. Basics holds Name harbor dev and the Description. Repositories has an owner/repo field, an optional branch and Add. Scripts holds the Setup script npm ci and npm run db:seed, with the note that it runs once when you build, and the Boot script git pull --ff-only, which runs at the start of every session. Cancel, Save without building and Save & build sit at the bottom right." />
@@ -76,8 +76,6 @@ Fill in the form yourself, or ask the agent to save the session you're in. Eithe
       </Step>
       <Step title="Click Save & build">
         Alpha opens the build log and streams it live. **Save without building** keeps the setup without building it. When the build finishes, a check mark appears under the log: "Ready — pick it on the home screen with the chip." The machine icon sits before the word "chip". On the home screen, that's **+ → Machine**.
-
-        {/* screenshot to capture: /images/sessions/setups-build-log.png — The log follows the build live. Scroll up to stop following it. */}
       </Step>
     </Steps>
   </Tab>
@@ -107,6 +105,7 @@ Fill in the form yourself, or ask the agent to save the session you're in. Eithe
 | --- | --- | --- | --- |
 | **Name** | **Basics** | Shown on the **Setups** page, in the machine picker, the tray under the home composer and session headers | 60 characters, unique across your Alpha |
 | **Description** | **Basics** | One line under the name on the **Setups** page | 300 characters |
+| **Sandbox size** | **Basics** | The size of the machine the setup is built on, and of every session started from it. A change applies at the next build. | One of the sizes your Alpha offers |
 | **Repositories** | **Repositories** | Cloned into `/workspace/<name>`, on the branch you give or the default | 5, which count toward the {reposMax} limit |
 | **Setup script** | **Scripts** | Runs once at build time, as root, with `bash -e` and no prompts. Your secrets and `GITHUB_TOKEN` are in its environment. | 32 KB |
 | **Boot script** | **Scripts** | Runs on each fresh machine from the setup, before the agent starts. Edits apply without a rebuild. | 32 KB; 5 minutes (default) per run |
@@ -117,6 +116,22 @@ Fill in the form yourself, or ask the agent to save the session you're in. Eithe
 <Note>
 If you don't see **Shared with**, sharing isn't turned on for your Alpha. It needs everyone to sign in with their own account.
 </Note>
+
+## Choose the setup's size
+
+A setup has a size, and every session started from it runs at that size. **Sandbox size**, under **Basics** in the setup's form, lists the sizes your Alpha offers, each with its CPU and memory, such as **Medium · 2 vCPU / 8 GB**. Its hint reads "Every session from this setup runs at this size. A change applies at the next build."
+
+| Size | What each machine has |
+| --- | --- |
+| Small | {sizeSmall} |
+| Medium | {sizeMedium} |
+| Large | {sizeLarge} |
+
+A new setup starts at your account's default size, which you set in **Settings → General → Default sandbox size**. Pick a bigger size when the setup script or the sessions after it need more room, such as a large build or several services at once. See [Choose a size](/sessions/machines#choose-a-size).
+
+Once a setup is built, it names the size of that build: on its row on the **Setups** page ("… on Medium · 2 vCPU / 8 GB"), as a short tag on its row in the home screen's **Machine** picker, and on its chip under the composer ("harbor dev · Medium"). After you change the size, those keep showing the built size until the next build. To use a new size, **Edit** the setup, change **Sandbox size** and click **Save & rebuild**.
+
+A session from a setup can't pick its own size, so **Sandbox size** leaves the home screen's **+** menu while a setup is picked. To run the same setup at two sizes, save it twice under different names.
 
 ## Add a secret set
 
@@ -149,23 +164,45 @@ On the home screen, the machine is part of the **+** menu. Every new session sta
 
 <Steps>
   <Step title="Pick the setup">
-    Click **+**, then **Machine**, and choose a setup in the **Setup** popover. **Blank machine** is marked **default**. Setups marked **building** or **not built** can't be picked yet. The setup you pick shows as a chip in the tray under the composer; its **×** takes it off. The **Repositories** popover then lists the setup's repositories marked "from the setup", so you don't add them twice.
+    Click **+**, then **Machine**, and choose a setup in the **Setup** popover. **Blank machine** is marked **default**. A built setup's row names its size, such as **Medium**; rest the pointer on it to read the full size. Setups marked **building** or **not built** can't be picked yet. The setup you pick shows as a chip in the tray under the composer, with its size, such as "harbor dev · Medium"; its **×** takes it off. The **Repositories** popover then lists the setup's repositories marked "from the setup", so you don't add them twice.
 
     <Frame caption="Blank machine is the default; your setups follow it.">
-      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/home-setup-picker.webp" alt="The Setup popover open under the home composer's + menu. The header reads Setup, with Manage setups → on the right. The first row is Blank machine, with a DEFAULT badge and a check mark, and below it the harbor dev setup, dimmed and marked not built. The composer above shows the + button, the model chip reading GPT-6.1-Sol, the effort chip reading xhigh, the Build chip and the send button." />
+      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/home-setup-picker.webp" alt="The Setup popover open under the home composer's + menu. The header reads Setup, with Manage setups → on the right. The first row is Blank machine, with a DEFAULT badge and a check mark, and below it the harbor dev setup, dimmed and marked not built. The composer above shows the + button, the model chip reading GPT-6.2-Sol · Extra high, the Auto chip and the send button." />
     </Frame>
   </Step>
   <Step title="Send your first prompt">
-    While the machine starts, the status line reads "Starting a machine from harbor dev".
+    While the machine starts, the working line reads "Starting a machine from the "harbor dev" setup…". If the setup has a boot script, a progress screen shows instead ([below](#watch-a-setup’s-start)).
   </Step>
   <Step title="Check the header">
     The session header names the setup beside the title for the life of the session. If the setup is later deleted, the badge reads **deleted setup**.
-
-    {/* screenshot to capture: /images/sessions/session-setup-badge.png — The badge names the setup this session's machine came from. */}
   </Step>
 </Steps>
 
 Each session starts on its own copy, so nothing you do in one session reaches the setup or other sessions.
+
+## Watch a setup's start
+
+When a session starts from a setup with a boot script, the chat shows the start as a screen of its own, under your prompt, until the agent takes over. It's titled "Starting from “harbor dev”", with the line "Its boot script brings the sandbox up to date before your prompt runs."
+
+The screen counts three steps, such as "2 of 3", with a bar and a timer:
+
+1. The machine starts from the setup.
+2. **Running its boot script**. Under the steps, a grey box shows the script's latest line of output, with your secret values shown as `[redacted]`.
+3. **Handing your prompt to the agent**. The screen leaves once the agent starts on your prompt.
+
+While the screen shows, the workspace panel stays closed, even when the boot script starts a server or the database. A tab you open yourself still opens it, and the panel opens as usual once the start is done.
+
+**Stop** can't end the turn while the boot script runs: the turn waits until the script finishes or reaches its time limit. Keep boot scripts to a few seconds, and put long work in the setup script, which runs once at build time.
+
+If something goes wrong during a start, Alpha leaves a notice in the transcript. Notices stay where they are, outside the folded steps of the agent's work, and each one is told once for the session's machine.
+
+| Notice | What to do |
+| --- | --- |
+| "The setup's boot script failed (exit 3) — continuing; its output is in … on the machine." | The session carries on with the machine as built. Ask the agent to read the boot script's output, then fix the script. |
+| "The setup's boot script timed out after 5 minutes — continuing; …" | The script ran past its time limit. Make it shorter, or move slow steps into the setup script. |
+| "Couldn't run the setup's boot script — continuing with the machine as built." | The script didn't run at all. The session carries on without it. |
+| "Couldn't load your secrets into this sandbox — commands may not see them." | Send your message again. If the agent still can't see a secret, check the setup's [secret set](#add-a-secret-set). |
+| "Couldn't clone harbor-sailing/harbor-bookings — …", with the reason from git | Check that the repository exists and that your [GitHub connection](/github/connect) can reach it. |
 
 ## Keep a setup current
 
@@ -178,7 +215,7 @@ A setup's repositories are frozen at the moment it was built. There are two ways
 
 A rebuild never touches existing sessions; they keep their machines. If a rebuild fails, the previous build stays in use. [Resetting a session's machine](/sessions/machines#reset-the-session’s-machine) started from the setup gives it the latest build.
 
-The boot script runs on a fresh machine only, never when a sleeping session wakes. Your first message waits for it, so keep it to seconds. If it fails, Alpha notes it in the transcript, continues on the machine as built, and keeps the script's output in a log on the machine for the agent to read.
+The boot script runs on a fresh machine only, never when a sleeping session wakes. Your first message waits for it, so keep it to seconds. If it fails, Alpha leaves a [notice](#watch-a-setup’s-start) in the transcript, continues on the machine as built, and keeps the script's output in a log on the machine for the agent to read.
 
 To stop a build, choose **⋯ → Cancel build** on its row, or click **Cancel build** in its log. **⋯ → Delete setup** asks first, and reminds you that sessions started from it keep their machines. A setup can't be deleted while it builds.
 
@@ -244,7 +281,7 @@ Builds are limited to 30 minutes (default), and two run at a time across your Al
 | "at most 5 setups per account" | Delete one of your own first |
 | "missing from the secret set: RESEND_API_KEY", in the build log | The build ran without your value for those names. Add them on the [**Secrets**](/secrets#when-a-value-is-missing) page, then rebuild. |
 | "This session's setup no longer exists — starting a blank machine (its repositories are cloned fresh)." | The setup was deleted or unshared. The session carries on without its installs. |
-| A line saying the setup's boot script failed and Alpha is continuing | Ask the agent to read the boot script's output on the machine, then fix the boot script |
+| A notice saying the setup's boot script failed and Alpha is continuing | Ask the agent to read the boot script's output on the machine, then fix the boot script. Other start notices are under [Watch a setup's start](#watch-a-setup’s-start). |
 
 Other start-up errors are in [Troubleshooting](/reference/troubleshooting).
 

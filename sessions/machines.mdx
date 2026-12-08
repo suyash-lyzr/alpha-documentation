@@ -1,12 +1,12 @@
 ---
 title: "Sleep, wake and reset"
 sidebarTitle: "Sleep and wake"
-description: "Machines sleep when you leave and wake exactly as you left them. Work keeps running while you're away."
+description: "Pick a machine's size, see what it uses, and know what happens when it sleeps, wakes, runs out of memory or is reset."
 ---
 
-import { idlePark, turnMax, disk } from '/snippets/limits.mdx';
+import { idlePark, turnMax, disk, sizeSmall, sizeMedium, sizeLarge, resourcesWindow } from '/snippets/limits.mdx';
 
-Every session runs on its own machine, and that machine sleeps when you're away and wakes when it's needed, with every file, package and running process as you left it. A turn never depends on your browser, so you can close the tab mid-task and come back to finished work. To copy a session's machine into a new session instead, [fork it](/sessions/fork-and-delete). To start sessions from a ready-made machine, use a [setup](/sessions/setups).
+Every session runs on its own machine, at the size you pick when you start it. That machine sleeps when you're away and wakes when it's needed, with every file, package and running process as you left it. A turn never depends on your browser, so you can close the tab mid-task and come back to finished work. To copy a session's machine into a new session instead, [fork it](/sessions/fork-and-delete). To start sessions from a ready-made machine, use a [setup](/sessions/setups).
 
 ```mermaid
 stateDiagram-v2
@@ -22,6 +22,47 @@ stateDiagram-v2
   classDef focus stroke:#1A54F0,stroke-width:1.5px;
   class Asleep focus
 ```
+
+## Choose a size
+
+A session's machine comes in one of three sizes. Medium is the default, and it suits most work.
+
+| Size | What the machine has | Good for |
+| --- | --- | --- |
+| **Small** | {sizeSmall} | Light work: a static site, a script, reading a repository |
+| **Medium** | {sizeMedium} | Most apps, with a dev server, a database and the agent's browser running together |
+| **Large** | {sizeLarge} | Heavy builds, large test suites, or several services or containers at once |
+
+Your Alpha offers only the sizes it has ready, so you may see fewer than three.
+
+<Steps>
+  <Step title="Open Sandbox size">
+    On the [home screen](/sessions/home-screen), click **+** and rest the pointer on **Sandbox size**. The row names the size your next session gets.
+  </Step>
+  <Step title="Pick a size">
+    **Default**, at the top, uses your account's default size and names it, such as **Medium**. Below it, each size shows its CPU and memory, such as **Medium** "2 vCPU / 8 GB". A check mark shows your pick, which lasts for that one session.
+  </Step>
+  <Step title="Send your first message">
+    The session starts at that size.
+  </Step>
+</Steps>
+
+To change the size every new session starts at, open **Settings → General → Default sandbox size** ("New sessions and setups start at this size unless you pick another.") and pick one, such as **Medium · 2 vCPU / 8 GB**. It applies to new setups too.
+
+| Session | Its size |
+| --- | --- |
+| Started on a blank machine | The size you picked, or your default |
+| Started from a [setup](/sessions/setups) | The setup's size. **Sandbox size** leaves the **+** menu while a setup is picked, and the setup's chip under the composer names its size, such as "harbor dev · Medium". |
+| A [fork](/sessions/fork-and-delete) | The same size as the original |
+| After a [reset](#reset-the-session’s-machine) | The same size as before |
+
+A session keeps its size for life: it can't be resized. If a session needs a bigger machine, start a new one at that size and bring your work across, for example through GitHub. To see the size of a session you're in, open its [**Resources**](#see-what-the-machine-is-using) tab.
+
+A medium machine starts fastest. A small or large one can take longer to start, so pick medium unless the work needs something else.
+
+<Note>
+If you don't see **Sandbox size** in the **+** menu, sizes aren't turned on for your Alpha.
+</Note>
 
 ## What happens when I close the tab?
 
@@ -60,14 +101,12 @@ If you send a message to a sleeping session, the working line under it says what
 | --- | --- |
 | "Resuming sandbox…", or a line saying the session's machine is being restored | The usual wake: the machine is starting again, as you left it. |
 | "Creating sandbox…" | The session has no machine, for example after a reset, and no setup. A fresh, blank one is starting. |
-| "Starting a machine from the "…" setup…" | The session has no machine and was started from a [setup](/sessions/setups). A fresh one is starting from that setup. |
-| A line saying Alpha couldn't start from the setup and is starting a blank machine, with its repositories cloned fresh | The setup couldn't be used, so Alpha starts a blank machine and clones the session's repositories again. A similar line appears when the setup was deleted or has never been built. |
+| "Starting a machine from the "…" setup…" | The session has no machine and was started from a [setup](/sessions/setups). A fresh one is starting from that setup. If the setup has a boot script, a progress screen takes the line's place: see [Watch a setup's start](/sessions/setups#watch-a-setup’s-start). |
+| A notice saying Alpha couldn't start from the setup and is starting a blank machine, with its repositories cloned fresh | The setup couldn't be used, so Alpha starts a blank machine and clones the session's repositories again. A similar notice appears when the setup was deleted or has never been built. The notice stays in the transcript. |
 
-{/* screenshot to capture: /images/sessions/session-waking-status.png — A message sent to a sleeping session: the working line says the machine is being restored. */}
 
 While the machine wakes, every workspace tab that reads from it shows grey placeholder bars: file tabs, file viewers, decks, **Preview**, **Shell**, **Database**, **GitHub**, **Agent** and **Evals**. They fill in by themselves once the machine is up, with no error and nothing to retry. The Shell reconnects on its own and can fill in a few seconds after the others. Tabs that don't read from the machine, such as **Plan**, **Auth**, **Routines** and **Secrets**, show at once.
 
-{/* screenshot to capture: /images/sessions/machine-wake-skeletons.png — A session just reopened: its tabs hold placeholder bars until the machine is back. */}
 
 The transcript loads its newest two turns first, so a long session opens quickly. Scroll up, or click the **Show earlier messages** button above them (it shows how many, as in **Show 12 earlier messages**), to load older ones.
 
@@ -92,6 +131,40 @@ Alpha never swaps a sleeping machine for a blank one behind your back. If it can
 
 More fixes are in [Troubleshooting and FAQ](/reference/troubleshooting#the-machine-won’t-wake-or-the-chat-stops-updating).
 
+## See what the machine is using
+
+The **Resources** tab shows how hard the session's machine is working: its CPU, memory and disk now, and a timeline of the last {resourcesWindow}. Open it from the workspace's **+** menu, under **Add a tab**. Only the session's owner can open it; people you [share the session](/sharing) with don't get the tab.
+
+The top of the tab names the machine's size, such as "2 vCPU · 8 GiB RAM · 30 GiB disk", beside a **Refresh** button that reads it again at once. The tab also updates on its own while it's open.
+
+| Part | What it shows |
+| --- | --- |
+| **CPU** | The share of the CPU in use now, with the number of vCPU and the highest reading in the timeline, such as "of 2 vCPU · peak 37%" |
+| **Memory** | The share of memory in use now and how much that is, such as "1,920 MiB", with the total and the memory the machine is using as cache, such as "of 8 GiB · cache 412 MiB" |
+| **Disk** | The share of the disk in use now and how much that is, such as "4.2 GiB", with the total, such as "of 30 GiB" |
+| **Last {resourcesWindow}** | One lane each for **CPU**, **Memory** and **Disk**, from 0 to 100%, on one time axis that ends at "now". The legend reads **In use**, **Memory cache** and **Above 80%**. Rest the pointer on a lane to read every value at that moment and how long ago it was, such as "2 min 15 s ago (4:41:30 PM)". |
+
+A ring or a line turns orange once it reaches 80% of the machine's capacity, and a dashed orange line marks 80% on each lane. Memory near the top for long stretches is the sign to run less at once, or to use a bigger [size](#choose-a-size) next time.
+
+| The tab says | What it means |
+| --- | --- |
+| "Waking the sandbox…" | The machine is waking. The readings appear once it's up. |
+| "Reading the sandbox…" | The machine is running, and its first readings are on their way. |
+| "No readings: this session’s sandbox has not run in the last hour." | The machine hasn't run in the past hour, so there's nothing to show. Send a message to wake it, and readings follow. |
+| "The sandbox's readings could not be read right now." | Click **Refresh** in a moment. |
+
+To close the tab, click its **×**. It's back under **Add a tab** whenever you want it.
+
+## What happens when the machine runs out of memory?
+
+The machine keeps working. When memory runs out, Alpha stops the one process using the most of it, such as a runaway build or test run, and everything else carries on. The agent can see which process was stopped, so it can tell you and try the job again in a lighter way.
+
+If it keeps happening:
+
+1. Open the [**Resources**](#see-what-the-machine-is-using) tab to see when memory fills up.
+2. Ask the agent to run one heavy job at a time, and to stop servers you no longer need.
+3. For work that needs more memory, start a new session at a [larger size](#choose-a-size).
+
 ## Reset the session's machine
 
 A reset throws the session's machine away and gives the session a fresh one on its next message. It's the fix for a machine that is broken beyond repair, or won't wake after several tries. It can also help a session that has started to wake more slowly than it used to.
@@ -111,7 +184,7 @@ Only an admin can reset a machine, and not while a turn is running or the sessio
 A reset can't be undone. Every file on the machine goes, including uncommitted or unpushed changes in your repositories, installed packages and the session's database with its data. The transcript stays on screen, but the agent starts afresh and doesn't remember earlier turns, so restate what it needs. It still gets your account's [memory](/account/memory). Push your work to GitHub, or export the database, before you ask for a reset.
 </Warning>
 
-What a reset keeps: the transcript, the session's settings, repositories, secrets and setup, and every app you published from it. Services such as the database start switched off on the new machine, and come back when you or the agent turn them on.
+What a reset keeps: the transcript, the session's settings and size, repositories, secrets and setup, and every app you published from it. Services such as the database start switched off on the new machine, and come back when you or the agent turn them on.
 
 ## What survives what
 
@@ -122,7 +195,7 @@ What a reset keeps: the transcript, the session's settings, repositories, secret
 | **Reset** | Deleted. Repositories are cloned again. | Deleted | Deleted. A setup's come back. | Transcript kept. The agent starts over. | Kept |
 | **[Delete](/sessions/fork-and-delete)** | Deleted | Deleted | Deleted | Deleted | Deleted, with their production databases |
 
-Your account's [memory](/account/memory) isn't part of any session, so none of these touch it. Notes saved in a session stay after you delete it, and a reset or a fork gets them like any other session.
+Your account's [memory](/account/memory) isn't part of any session, so none of these touch it. Pages saved in a session stay after you delete it, and a reset or a fork gets them like any other session.
 
 The session's machine has {disk} of disk. Other limits are in [Limits](/reference/limits).
 

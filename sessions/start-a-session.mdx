@@ -8,30 +8,26 @@ import { reposMax, uploadMax, imageMax, disk, turnMax } from '/snippets/limits.m
 
 A session starts the moment you send your first message from the [home screen](/sessions/home-screen). Alpha creates the session, starts a machine for it alone, and hands your prompt to the agent, usually before you have finished reading your own message. To choose the agent, model, machine or repositories first, set them on the home screen. To go back to a session you already started, find it in the [sidebar](/sessions/organize).
 
-{/* screenshot to capture: /images/sessions/session-first-turn.png — A few seconds in: the agent is working, with the files panel open beside the chat. */}
-
 ## What happens when you press Enter?
 
 Starting a session takes four stages. Keep the tab open until your message has gone: attached files upload from your browser, and the message follows them. Once the agent has it, the turn no longer needs your browser, so you can close the tab and the work carries on.
 
 <Steps>
   <Step title="Send the first message">
-    Press <kbd>Enter</kbd> in the home composer, or click the arrow button (**Start the session**). Everything you set on the home screen goes with the message: the agent, the model and effort, **Build** or **Plan**, the machine, the repositories, the secret set and any name you gave the session. Alpha creates the session and starts its machine at once, while your message is still on its way. While the session is being created, a second <kbd>Enter</kbd> does nothing, so you never get two sessions by accident.
+    Press <kbd>Enter</kbd> in the home composer, or click the arrow button (**Start the session**). Everything you set on the home screen goes with the message: the agent, the model and effort, **Auto** or **Plan**, the machine and its [size](/sessions/machines#choose-a-size), the repositories, the secret set and any name you gave the session. Alpha creates the session and starts its machine at once, while your message is still on its way. While the session is being created, a second <kbd>Enter</kbd> does nothing, so you never get two sessions by accident.
   </Step>
   <Step title="Watch the session open">
     The home screen dissolves into the session's layout, and the composer glides down to the bottom of the chat. Your message appears straight away as your bubble at the top of the transcript, and the header already carries the session's name: at first, the opening of your message. If sending takes more than a second, "Sending…" shows under the bubble. Browsers without view transitions, and systems set to reduce motion, skip the animation.
 
     <Frame caption="Your message sits at the top, with the agent’s first reply and the working line under it.">
-      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/session-starting.webp" alt="A new session a few seconds after its first message, with the sidebar collapsed. The header shows the title Harbor Sailing Classes and a pill with the Codex mark reading codex, and at its right the +, GitHub, Share and files buttons. The message reads Make a simple one-page website for Harbor Sailing School that lists this week's classes with times and seats left, and show it in the Preview. Under it, the agent replies that it is using the design-system skill to build a clean sailing-school page with a weekly class schedule, seat availability and a layout that works on phones, using sample class details, and will open the finished site in Preview; then a folded row reads 2 commands, and the working line reads Reading the workspace… with a 3s counter. The composer at the bottom shows Add a follow-up, GPT-6.1-Sol, xhigh, Build and a round stop button." />
+      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/session-starting.webp" alt="A new session a few seconds after its first message, with the sidebar collapsed. The header shows the title Harbor Sailing Classes and a pill with the Codex mark reading codex, and at its right the +, GitHub, Share and files buttons. The message reads Make a simple one-page website for Harbor Sailing School that lists this week's classes with times and seats left, and show it in the Preview. Under it, the agent replies that it is using the design-system skill to build a clean sailing-school page with a weekly class schedule, seat availability and a layout that works on phones, using sample class details, and will open the finished site in Preview; then a folded row reads 2 commands, and the working line reads Reading the workspace… with a 3s counter. The composer at the bottom shows Add a follow-up, the model chip reading GPT-6.2-Sol · Extra high, Auto and a round stop button." />
     </Frame>
   </Step>
   <Step title="Let your files upload">
     Attached files wait for the machine, then upload into `/workspace/uploads/`. Meanwhile a status line directly above the composer reads "Uploading 2 files…", with a seconds counter after three seconds. Each file adds a line such as `[Attached file: uploads/class-schedule.csv (12.4 KB)]` to your message, so the agent knows where to look. Images up to {imageMax} also reach the model as pictures it can see. [Files and uploads](/workspace/files) covers attaching more later.
-
-    {/* screenshot to capture: /images/sessions/session-uploading.png — Files go up once the machine is running, then the message goes to the agent. */}
   </Step>
   <Step title="Follow the first turn">
-    The machine is ready in about a second, with the agent ready to work. Repositories you chose are cloned before the turn begins; a [setup](/sessions/setups) starts with them in place. While the agent works, a pixel loader shows a rotating word such as "Thinking…" or "Striking while hot…" and counts the seconds. Then the transcript streams commands, edits and messages live; [Follow the agent's work](/chat/transcript) explains each part. Until the machine is up, the files panel reads "Sandbox is loading…" and workspace tabs that read from the machine, such as **Preview** and **Database**, show grey placeholder bars. They fill in by themselves once it is running.
+    The machine is ready in about a second, with the agent ready to work. A small or large machine can take longer to start than a medium one. Repositories you chose are cloned before the turn begins; a [setup](/sessions/setups) starts with them in place. If the setup has a boot script, a "Starting from “harbor dev”" screen counts through its three steps first, with a timer and the script's latest line of output ([Watch a setup's start](/sessions/setups#watch-a-setup’s-start)). While the agent works, a pixel loader shows a rotating word such as "Thinking…" or "Striking while hot…" and counts the seconds. Then the transcript streams commands, edits and messages live; [Follow the agent's work](/chat/transcript) explains each part. Until the machine is up, the files panel reads "Sandbox is loading…" and workspace tabs that read from the machine, such as **Preview** and **Database**, show grey placeholder bars. They fill in by themselves once it is running.
   </Step>
 </Steps>
 
@@ -85,7 +81,7 @@ Each session lives at a permanent address, `/s/{code}`, where the code is 16 ran
 | Open it in a new window | <kbd>⇧</kbd>-click |
 | Open it here | Click |
 
-**New session** and the page rows at the top of the sidebar, such as **Published** and **Artifacts**, open in a new tab the same way.
+**New session**, the page rows at the top of the sidebar, such as **Artifacts**, and the pages in the account menu, such as **Published**, open in a new tab the same way.
 
 Your browser's Back and Forward buttons move between the pages, sessions and home screen you visited in Alpha. Going back to a session that has since been deleted lands on the home screen, with the reason in a banner.
 
@@ -100,6 +96,14 @@ A start can fail in two places. Neither loses what you typed.
 | Creating the session | You stay on the home screen with your prompt and files back in the composer. The error shows in red near the top of the page. | Read the error, click it to dismiss it, and press <kbd>Enter</kbd> again. |
 | Sending the first message | The session opens with your message back in its composer, and the error shows in red. | Fix what the error names, then press <kbd>Enter</kbd> to send it again. |
 
+If part of the machine's start goes wrong, the session still opens and the turn carries on, and Alpha leaves a notice in the transcript. Notices stay in view, outside the folded steps of the agent's work, and each one is told once for the session's machine.
+
+| Notice | What to do |
+| --- | --- |
+| "Couldn't clone harbor-sailing/harbor-bookings — …", with the reason from git | Check that the repository exists and that your [GitHub connection](/github/connect) can reach it, then ask the agent to clone it. |
+| "Couldn't load your secrets into this sandbox — commands may not see them." | Send your message again. If the agent still can't see a secret, check it on the [**Secrets**](/secrets) page. |
+| A notice that the setup's boot script failed or timed out, or couldn't run | The session carries on with the setup's machine as built. See [Watch a setup's start](/sessions/setups#watch-a-setup’s-start). |
+
 For other messages and their fixes, see [Troubleshooting and FAQ](/reference/troubleshooting).
 
 ## What limits apply from the start?
@@ -111,6 +115,7 @@ These apply from the first message. Values marked "(default)" can be changed by 
 | Repositories in a session | {reposMax} |
 | Size of one uploaded file | {uploadMax} |
 | Image the agent can see as a picture | {imageMax} |
+| CPU and memory of the session's machine | Set by its [size](/sessions/machines#choose-a-size) |
 | Disk on the session's machine | {disk} |
 | Length of one turn | {turnMax} |
 

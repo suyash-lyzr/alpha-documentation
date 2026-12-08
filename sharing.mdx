@@ -6,7 +6,7 @@ description: "Let people watch a session live and read-only: anyone with the lin
 
 import { idlePark } from '/snippets/limits.mdx';
 
-Sharing lets other people watch one of your sessions as it happens: the chat, the plan, the files and the app in **Preview**. It is always read-only. Nobody you share with can send a message, run a command or change anything. To let someone build on your work in their own sessions, [save a setup](/sessions/setups) and share it with them. A [fork](/sessions/fork-and-delete) is a copy for you, not for them. To show a finished app to the world, [publish it](/publish/publish-your-app). To hand over one finished file, such as a report or a deck, save it as an [artifact](/artifacts).
+Sharing lets other people watch one of your sessions as it happens: the chat, the plan, the files and the app in **Preview**. It is always read-only. Nobody you share with can send a message, run a command or change anything. To let them carry on from where the session is, [allow forking](#let-viewers-fork-the-session), and they can copy it into a session of their own. To let someone start their own sessions from your codebase, [save a setup](/sessions/setups) and share it with them. To show a finished app to the world, [publish it](/publish/publish-your-app). To hand over one finished file, such as a report or a deck, save it as an [artifact](/artifacts).
 
 ## Who can see a session?
 
@@ -59,6 +59,28 @@ If Alpha refuses a change, the dialog shows the reason in red and puts the setti
 If **Specific people** is greyed out with "Needs accounts — this server runs in guest mode.", your Alpha runs without accounts, so there are no emails to match. Ask whoever runs it, or share by link.
 </Note>
 
+## Let viewers fork the session
+
+With **Allow forking** on, the people who can open the session can also copy it into a session of their own, with its files, its installed packages and its conversation, and carry on from there. Your session doesn't change.
+
+<Steps>
+  <Step title="Turn on Allow forking">
+    In the **Share** dialog, with **Anyone with the link** or **Specific people** picked, turn on the **Allow forking** switch. Its line reads "Viewers can copy this session — files and conversation — into their own. Your secrets, sign-ins and memory are removed." It's off by default, it applies at once, and picking **Private** turns it off too.
+  </Step>
+  <Step title="Viewers click Fork">
+    A viewer signed in to Alpha now sees **Fork** beside the **view only** badge. Their copy lands in their own sidebar. See [Fork a session shared with you](/sessions/fork-and-delete#fork-a-session-shared-with-you) for what they see.
+  </Step>
+  <Step title="See who forked it">
+    Each time someone forks it, your transcript gets a line such as "Forked by Emma Wilson into a session of their own".
+  </Step>
+</Steps>
+
+A viewer's fork belongs to them. It carries none of your sign-ins, such as your GitHub connection or your ChatGPT or Claude sign-in. Your secret values read `[redacted]` wherever they appear in its files or in the agent's history, and your account memory is taken out.
+
+<Warning>
+A fork copies the session's database with all its data, and any secret that sits in a repository's git history or inside a binary file, as they are. Before you allow forking, make sure the session holds nothing there you wouldn't hand to the people you share it with, and turn the switch off when you no longer need it.
+</Warning>
+
 ## What can viewers do?
 
 Someone you've shared with, signed in to Alpha, gets the same workbench you use, read-only. The header shows a **view only** badge, followed by "· shared by" and your name when the chat column is wide enough. Its tooltip spells out the deal: they can watch, browse the files and open the preview, but not send messages or change anything.
@@ -67,9 +89,10 @@ Someone you've shared with, signed in to Alpha, gets the same workbench you use,
 | --- | --- |
 | Watch the chat live, with every command, file edit and tool call | Send a message, steer, queue or stop a turn, or use slash commands |
 | Follow the **Plan** and the agents working under it | Open the **Shell**, **Database**, **Auth**, **Secrets** or **Routines** tabs |
-| Browse the [files](/workspace/files), read-only, with your secret values shown as `[redacted]` | Publish, or open **Publish**, **Production Logs** or **Production Metrics** |
+| Browse the [files](/workspace/files), read-only, with your secret values shown as `[redacted]` | Publish, or open the **Publish** tab with its **Logs** and **Metrics** pages |
 | Open the [**Preview**](/workspace/preview) and use the app | Use **GitHub**, see the session's cost, or add a service from **+** |
-| See the **Agent** tab, and eval results under **Evals** | Rename, fork or delete the session, or change its sharing |
+| See the **Agent** tab, and eval results under **Evals** | Rename or delete the session, or change its sharing |
+| [Fork the session](/sessions/fork-and-delete#fork-a-session-shared-with-you) into a session of their own, if you turn on **Allow forking** | Fork the session while **Allow forking** is off |
 | Tag the session with `@session:` in their own sessions, so [their agent can read it](#hand-a-shared-session-to-your-agent) | See your secret values, in the session or through their agent |
 
 A session with nothing in it yet shows "Nothing here yet — you'll see this session live as its owner works."
@@ -116,7 +139,7 @@ A few more rules:
 
 | Rule | What it means |
 | --- | --- |
-| A fork starts private | `/fork` gives the new session its own link and never copies the sharing policy. |
+| A fork starts private | A fork gets its own link and never copies the sharing policy, whether you or a viewer made it. |
 | Viewers don't keep the machine awake | It sleeps {idlePark} after you leave unless the agent is working, however many people are watching. See [Sleep, wake and reset](/sessions/machines). |
 | Admins can watch any session | They see it read-only, like a viewer, and can switch a session's sharing off. |
 | Your own link opens your workbench | Opening your own `/s/` link takes you straight into the full session. |
