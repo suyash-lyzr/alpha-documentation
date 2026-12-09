@@ -19,6 +19,11 @@ You sign in on GitHub's own pages and choose the repositories there. Nothing is 
 <Steps>
   <Step title="Open the connect card">
     In a session, click **GitHub** in the workspace header, beside **Share**, or open the workspace's **+** menu and choose **GitHub**. On the home screen, click **Start from GitHub** under the composer instead. In a session with no repositories, the **GitHub** tab shows the card **Connect GitHub to Alpha**: "Work on the code in your existing GitHub repos instead of starting from scratch, then push your changes back when you're ready." It lists three promises, "You choose which repos Alpha can see", "Changes are pushed under your GitHub account" and "Nothing is pushed until you say so", then **Connect GitHub**. Under the card, **or add a public repo without connecting →** opens [Add repos](#add-a-repository) for public repositories.
+
+    <Frame caption="The connect card, before GitHub is connected.">
+      <img src="/images/github/github-connect-card.webp" alt="The Alpha mark linked to a GitHub icon, above the heading Connect GitHub to Alpha and the line Work on the code in your existing GitHub repos instead of starting from scratch, then push your changes back when you're ready. Three ticked rows follow: You choose which repos Alpha can see; Changes are pushed under your GitHub account; Nothing is pushed until you say so. Below them a dark Connect GitHub button with an external-link icon, and the link or add a public repo without connecting →." />
+    </Frame>
+
   </Step>
   <Step title="Click Connect GitHub">
     GitHub opens in a new browser tab and asks you to sign in, and which GitHub account to use. If your browser blocks the new tab, this page goes to GitHub instead. On the home screen, your unsent prompt and staged repositories are kept for your return.
@@ -78,6 +83,10 @@ The **GitHub** tab is the session's view of its repositories. Open it from the h
 
 With no repositories attached, the tab reads **No repos in this session yet**: "Add a repo to work on its code, or save what Alpha has built to a new repo on GitHub." Two rows follow: **Add repos** ("Pick repos from your GitHub to work on in this session.") and **Save to a new repo** ("Create a repo on GitHub with the code Alpha has built in this session."). A line under them names your login and the accounts your repositories come from, such as "Connected as harbor-dev · repos from harbor-dev and harbor-sailing."
 
+<Frame caption="A connected session with no repositories yet.">
+  <img src="/images/github/github-tab-empty.webp" alt="The GitHub tab of a session with no repositories. A GitHub icon beside the heading No repos in this session yet and the line Add a repo to work on its code, or save what Alpha has built to a new repo on GitHub., with a menu button at the right. A card holds two rows with chevrons: Add repos, Pick repos from your GitHub to work on in this session., and Save to a new repo, Create a repo on GitHub with the code Alpha has built in this session. Below it: Connected as harbor-dev · repos from harbor-dev and harbor-sailing." />
+</Frame>
+
 With repositories, the tab shows one at a time:
 
 | Part | What it shows |
@@ -87,6 +96,10 @@ With repositories, the tab shows one at a time:
 | **Changes** tab | Every changed file, what's waiting to be pushed or pulled, and the commit box. Its count shows how many files changed, or an amber dot when commits wait to be pushed. |
 | **Pull requests** tab | The repository's open pull requests, with a count of the session's own. A red dot after a push means a pull request is ready to open. |
 | Branch picker | The current branch, at the right of the tabs. Click it to switch or create one. |
+
+<Frame caption="The GitHub tab shows one repository at a time, with its changes and branch.">
+  <img src="/images/github/github-tab-overview.webp" alt="The Harbor bookings session with the GitHub tab open beside the chat; the tab strip reads Preview, Shell, Auth, Secrets and GitHub with a count of 3. A lock icon sits beside the title harbor-sailing/harbor-bookings with up and down arrows, over Private · 1 of 3 repos in this session, with Open on GitHub, Refresh from GitHub and a menu button at the right. Below are the Changes tab with a count of 3 and Pull requests, and the branch picker reading feature/waitlist. Under 3 files changed: src/routes/waitlist.js marked U, public/classes.js marked M and db/migrations/004_waitlist.sql marked A. The commit message reads Add the class waitlist, above Commit & push, Commit only and to feature/waitlist." />
+</Frame>
 
 [Branches, commits and pull requests](/github/branches-and-prs) covers each part in use. The tab keeps itself up to date while it's open, including after the agent changes files. **Refresh from GitHub** fetches the latest from GitHub at once.
 
@@ -99,6 +112,10 @@ Click the title to open the repo switcher:
 | **Add repository…** | Opens [Add repos](#add-a-repository). |
 | **Save to a new repo…** | Opens [Save to a new repo](/github/branches-and-prs#save-to-a-new-repo). Shown once you're connected. |
 | **Remove harbor-bookings from session** | Asks "Remove harbor-sailing/harbor-bookings from this session? Its directory is deleted from the sandbox." and removes it. |
+
+<Frame caption="The repo switcher lists the session's repositories, those with changes first.">
+  <img src="/images/github/github-repo-switcher.webp" alt="The repo switcher open under the title harbor-sailing/harbor-bookings. A search field reads Find a repo in this session, with 3 repos. Rows: harbor-sailing/harbor-bookings with a lock, an amber dot, 3 changes and a check; harbor-sailing/harbor-site with a GitHub icon, an amber dot and 2 changes; harbor-sailing/harbor-api with a lock. Below a line: Add repository… and Save to a new repo…, then in red Remove harbor-bookings from session with a bin icon." />
+</Frame>
 
 <Warning>
 **Remove** deletes the repository's folder from the machine. Unpushed commits and uncommitted changes go with it and can't be recovered. Push first.
@@ -129,6 +146,11 @@ Each repository lands at `/workspace/<name>` on the session's machine, or `/work
       </Step>
       <Step title="Tick the repositories">
         Tick each one you want. The bar at the bottom reads "Select one or more repos to clone" with **Add to session** off until you pick, then "2 selected" with a chip per repository (× drops one).
+
+        <Frame caption="Tick the repositories to clone, then clone them in one go.">
+          <img src="/images/github/github-add-repos.webp" alt="The Add repos view in a session's GitHub tab: Pick repos from GitHub to clone into this session. Alpha works on them here and pushes when you say so. A search field reads Search your repos, or paste owner/repo, beside an All accounts menu. Above the list, 10 repos · most recently pushed first and 1 already in this session. harbor-sailing/harbor-bookings is greyed with In this session; harbor-sailing/harbor-site and harbor-sailing/harbor-api are ticked; the other rows, such as harbor-sailing/instructor-app and harbor-dev/harbor-sailing-assistant, show a lock or globe, a description and when they were last pushed. Under the list: Not seeing a repo? It may be in an organization Alpha can't reach yet. Add organization. The bar at the bottom reads 2 selected with chips harbor-site and harbor-api, and Clone 2 repos." />
+        </Frame>
+
       </Step>
       <Step title="Clone them">
         Click **Clone 2 repos**, or press <kbd>Enter</kbd> in the search field. Alpha clones them all at once and lands on the first. With two or more, a notice reads "2 repos added" and "harbor-api and harbor-site are being cloned. Switch between them from the title." × dismisses it. If one can't be added, the others still are, and the error says why.

@@ -127,9 +127,17 @@ A setup has a size, and every session started from it runs at that size. **Sandb
 | Medium | {sizeMedium} |
 | Large | {sizeLarge} |
 
+<Frame caption="Sandbox size sits under Basics, with the size the setup builds at.">
+  <img src="/images/sessions/setups-size-field.webp" alt="The Basics section of the Edit harbor dev form: Name harbor dev, Description Harbor booking app, dependencies installed and the database seeded, and Sandbox size set to Medium · 2 vCPU / 8 GB with a chevron, above the hint Every session from this setup runs at this size. A change applies at the next build." />
+</Frame>
+
 A new setup starts at your account's default size, which you set in **Settings → General → Default sandbox size**. Pick a bigger size when the setup script or the sessions after it need more room, such as a large build or several services at once. See [Choose a size](/sessions/machines#choose-a-size).
 
 Once a setup is built, it names the size of that build: on its row on the **Setups** page ("… on Medium · 2 vCPU / 8 GB"), as a short tag on its row in the home screen's **Machine** picker, and on its chip under the composer ("harbor dev · Medium"). After you change the size, those keep showing the built size until the next build. To use a new size, **Edit** the setup, change **Sandbox size** and click **Save & rebuild**.
+
+<Frame caption="Each built setup names the size it was built on.">
+  <img src="/images/sessions/setups-row-built-size.webp" alt="Two rows on the Setups page, each with a machine icon, a green Ready badge, Edit and a more-actions button. harbor dev: Harbor booking app, dependencies installed and the database seeded, the private repository harbor-sailing/harbor-bookings, and Built 2h ago by Maya Chen on Medium · 2 vCPU / 8 GB. harbor load tests: The booking app with k6 and a 10,000-booking test database, the same repository, and Built 2d ago by Maya Chen on Large · 4 vCPU / 16 GB." />
+</Frame>
 
 A session from a setup can't pick its own size, so **Sandbox size** leaves the home screen's **+** menu while a setup is picked. To run the same setup at two sizes, save it twice under different names.
 
@@ -190,6 +198,10 @@ The screen counts three steps, such as "2 of 3", with a bar and a timer:
 2. **Running its boot script**. Under the steps, a grey box shows the script's latest line of output, with your secret values shown as `[redacted]`.
 3. **Handing your prompt to the agent**. The screen leaves once the agent starts on your prompt.
 
+<Frame caption="The boot script runs before the agent gets your prompt.">
+  <img src="/images/sessions/setup-boot-screen.webp" alt="A new session titled Harbor waitlist, with the codex pill and a harbor dev setup badge in its header. Under the prompt Add a waitlist to Harbor bookings: when a class is full, students can join a waitlist and are offered the next free spot., a screen with a machine icon reads Starting from “harbor dev” and Its boot script brings the sandbox up to date before your prompt runs. A bar reads 2 of 3 with a timer at 8s, above three steps: Starting a sandbox from its snapshot, checked; Running its boot script, current; and Handing your prompt to the agent, waiting. A grey box under them shows the script's latest line, added 3 packages, and audited 215 packages in 4s." />
+</Frame>
+
 While the screen shows, the workspace panel stays closed, even when the boot script starts a server or the database. A tab you open yourself still opens it, and the panel opens as usual once the start is done.
 
 **Stop** can't end the turn while the boot script runs: the turn waits until the script finishes or reaches its time limit. Keep boot scripts to a few seconds, and put long work in the setup script, which runs once at build time.
@@ -203,6 +215,10 @@ If something goes wrong during a start, Alpha leaves a notice in the transcript.
 | "Couldn't run the setup's boot script — continuing with the machine as built." | The script didn't run at all. The session carries on without it. |
 | "Couldn't load your secrets into this sandbox — commands may not see them." | Send your message again. If the agent still can't see a secret, check the setup's [secret set](#add-a-secret-set). |
 | "Couldn't clone harbor-sailing/harbor-bookings — …", with the reason from git | Check that the repository exists and that your [GitHub connection](/github/connect) can reach it. |
+
+<Frame caption="A start notice stays in the transcript, outside the agent's folded steps.">
+  <img src="/images/sessions/setup-start-notice.webp" alt="Part of the Harbor waitlist transcript: the prompt Add a waitlist to Harbor bookings…, then a line with an info icon, Couldn't run the setup's boot script — continuing with the machine as built., then the agent's reply that the machine started without its boot script, so it will pull the latest code first, and a folded row reading 1 command." />
+</Frame>
 
 ## Keep a setup current
 

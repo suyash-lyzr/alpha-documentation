@@ -52,6 +52,10 @@ When your agent was [built for more than one framework](/agents/build-an-agent#w
 
 A session can hold more than one agent, each in its own folder. The agent shown is named on the canvas bar, with its framework's logo (tooltip "The agent shown"). Click it to open **Agents in this session**, which lists every agent in the workspace. Each row gives the agent's name, its folder and the frameworks it's built for, with "(not proved live)" after any whose live run hasn't passed, or "no framework built yet". A check marks the one shown.
 
+<Frame caption="The agent picker on the canvas bar lists every agent in the session.">
+  <img width="638" src="/images/agents/agent-tree-picker.webp" alt="The bottom of the Agent tab canvas, with the Reply writer card tagged answer and the Answer card listing reply, topic, booking_reference and needs_staff. Above the canvas bar, the agent picker is open: Harbor booking assistant, harbor-assistant · Google ADK, LangGraph (not proved live), with a check; Waitlist offer writer, waitlist-offers · OpenAI Agents SDK; and Instructor briefing, instructor-briefing · no framework built yet. The canvas bar below reads Harbor booking a… with a chevron, Google ADK, Read the agent again, Try it and the flask button." />
+</Frame>
+
 Click another agent to switch to it. Picking one publishes it to the **Agent** tab, through the same checks as any publish, and the canvas redraws. Alpha keeps the framework you were looking at when the other agent has it, and else takes that agent's first. If the agent can't be published yet, for example because it hasn't passed its checks, Alpha says why and the tab stays as it was. Only the session's owner sees the picker.
 
 ### Clear old copies in Lyzr Studio
@@ -70,6 +74,10 @@ Each button asks first. The question says how many agents it deletes from Lyzr S
 Click a card and its details dock to the right of the canvas, which keeps the card in view. The view moves straight to the card you click, keeping your zoom unless the card wouldn't fit. Its lines light up and the rest dim; in a lane, the other steps stay lit and the outline takes the accent colour, because they run together. Close the panel with its **×**, a click on empty canvas, or <kbd>Esc</kbd>.
 
 When the panel is too narrow to read, as on a narrow workspace, it reads "Too narrow to read these details" with **Expand**. **Expand** opens the details over the whole **Agent** tab.
+
+<Frame caption="On a narrow workspace, the details panel offers Expand.">
+  <img width="478" src="/images/agents/agent-inspector-expand.webp" alt="A narrow Agent tab headed Harbor booking a… and 4 steps. The canvas shows the Inputs, Question router, Booking lookup (selected, inside a parallel · 2 outline), Reply writer and Answer cards, cut off on the right by the details panel. The panel reads Too narrow to read these details, with an Expand button. The canvas bar at the bottom shows harbor-assistant and Google, with the zoom and play buttons below." />
+</Frame>
 
 ### Step details
 
