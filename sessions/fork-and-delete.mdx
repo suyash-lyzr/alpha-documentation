@@ -4,11 +4,11 @@ sidebarTitle: "Fork and delete"
 description: "Fork a session to try another direction with everything copied, or delete one for good."
 ---
 
-A fork is a new session that starts as an exact copy of another one. Its machine, its files and its transcript are copied, so it can take a different direction while the original carries on. Deleting a session removes it, its machine and every app it published, and it can't be undone. Artifacts saved from it stay. To keep the transcript but replace a broken machine, ask an admin to [reset the machine](/sessions/machines#reset-the-session’s-machine) instead.
+A fork is a new session that starts as an exact copy of another one. Its machine, its files and its transcript are copied, so it can take a different direction while the original carries on. You can fork your own sessions at any time, even while the agent works, and a session someone shared with you when its owner allows it. Deleting a session removes it, its machine and every app it published, and it can't be undone. Artifacts saved from it stay. To keep the transcript but replace a broken machine, ask an admin to [reset the machine](/sessions/machines#reset-the-session’s-machine) instead.
 
 ## Fork, start fresh, reset or delete?
 
-All four actions start from a session you own. They differ in what survives.
+All four actions start from a session you own; a fork can also start from a session [shared with you](#fork-a-session-shared-with-you). They differ in what survives.
 
 | | Fork | New session | Reset the machine | Delete |
 | --- | --- | --- | --- | --- |
@@ -21,19 +21,41 @@ All four actions start from a session you own. They differ in what survives.
 
 ## Fork a session
 
-Fork when the next step could go wrong, or when you want two versions side by side. For example, fork "Harbor bookings" before you ask the agent to move the booking flow to a new payment provider. If the attempt fails, the original is still where you left it. Only the session's owner can fork it, and only between turns.
+Fork when the next step could go wrong, or when you want two versions side by side. For example, fork "Harbor bookings" before you ask the agent to move the booking flow to a new payment provider. If the attempt fails, the original is still where you left it. You can fork a session of your own at any moment, including while its agent is working.
 
 <Steps>
   <Step title="Type /fork in the composer">
-    Open the session and type `/fork`, then pick it from the palette. If a turn is running, wait for it to end or [stop it](/chat/queue-and-steer) first. Forking mid-turn is refused.
+    Open the session and type `/fork`, then pick it from the palette. You don't need to wait for a running turn to end.
   </Step>
   <Step title="Confirm with Fork session">
-    The **Fork this session?** dialog explains what happens: Alpha copies the whole session, with its machine, workspace files and conversation, into a new session you can take in a different direction. It takes about 15 seconds. Click **Fork session**, or **Cancel** to back out. If the original is asleep, Alpha wakes it to take the copy.
+    The **Fork this session?** dialog explains what happens: Alpha copies the whole session, with its machine, workspace files and conversation, into a new session you can take in a different direction. It takes about 15 seconds. While a turn is running, the dialog adds "The running turn stops in the copy; this session keeps going." Click **Fork session**, or **Cancel** to back out. If the original is asleep, Alpha wakes it to take the copy.
+  </Step>
+  <Step title="Watch the copy">
+    The fork opens at once at the top of the sidebar, named after the original with "(fork)" added, for example "Harbor bookings (fork)". Until the copy is ready, the chat shows a screen titled "Forking “Harbor bookings”", with the line "Its sandbox, files and conversation become a session of your own.", a counter such as "3 of 5", a bar, a timer and five steps:
+
+    1. **Waking the session**
+    2. A step that copies the original's machine
+    3. **Copying the conversation**
+    4. **Starting your copy**
+    5. **Finishing your copy**
+
+    The composer stays below it, reading "Write your next message — it runs once the copy is ready". A message you send now waits and runs as soon as the fork is ready.
+
+    <Frame caption="The fork screen counts the copy's five steps.">
+      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sessions/fork-progress.webp" alt="A session titled Harbor bookings (fork), with the codex pill. In the middle of the chat, a fork icon sits above Forking “Harbor bookings” and Its sandbox, files and conversation become a session of your own. A bar reads 3 of 5 with a timer at 7s, above five steps: Waking the session and Snapshotting its sandbox, checked; Copying the conversation, current; Starting your copy and Finishing your copy, waiting. The composer at the bottom reads Write your next message — it runs once the copy is ready." />
+    </Frame>
+
   </Step>
   <Step title="Work in the fork">
-    The fork opens at once at the top of the sidebar, named after the original with "(fork)" added, for example "Harbor bookings (fork)". It shows the copied transcript while its machine is starting. When the copy is ready, a line with a fork icon appears at the end of the transcript: "Forked from Harbor bookings", followed by a note that the machine, files and transcript were copied and that the fork now goes its own way. Send your next message from there.
+    When the copy is ready, the screen gives way to the copied transcript, and a line with a fork icon appears at its end: "Forked from Harbor bookings", followed by a note that the machine, files and transcript were copied and that the fork now goes its own way. Send your next message from there.
   </Step>
 </Steps>
+
+### Fork while the agent works
+
+A fork taken mid-turn copies the session as it is at that moment. In the fork, the running turn is stopped where the copy was taken, and its transcript ends there. In the original, nothing changes: the agent keeps working on the turn and finishes it as usual. The fork's agent remembers the conversation up to the copy, so you can ask it to pick up the stopped work, or take it somewhere else.
+
+If the copy fails, the screen says "The fork failed:" and the reason, with **Back to Harbor bookings**, which opens the original, and **Stay here**, which shows the fork's transcript. Delete the fork, then fork the original again.
 
 The fork's name is trimmed to 80 characters. Rename it from the sidebar's **⋯** menu or with `/rename`, as described in [Find and organize sessions](/sessions/organize). Later, `/status` in the fork shows a **Forked from** row with the original's name.
 
@@ -46,22 +68,58 @@ A fork takes everything the machine holds and the messages that built it. The ag
 | The transcript, including the agent's own memory of it | Sharing: the fork is private, with its own `/s/` link ([Share a session](/sharing)) |
 | Workspace files, installed packages and uncommitted changes | The group: the fork starts ungrouped, and it isn't pinned |
 | The session database and the data in it | Published apps, and the **Publish** tab |
-| The agent, model, effort, permissions and plan mode | [Session secrets](/secrets), and the [secret set](/secrets#secret-sets) attached to the session. Global secrets apply to every session anyway, and a setup's secret set still applies because the fork keeps the setup. |
+| The agent, model, effort, permissions and plan mode, and the machine's [size](/sessions/machines#choose-a-size) | [Session secrets](/secrets), and the [secret set](/secrets#secret-sets) attached to the session. Global secrets apply to every session anyway, and a setup's secret set still applies because the fork keeps the setup. |
 | The repositories attached to the session, and the setup it came from | [Routines](/routines) |
-| The **Preview**, **Database**, **Auth** and **Agent** tabs | The **Shell**, **Secrets**, **Production Logs** and **Production Metrics** tabs. Open them again from the workspace's **+** menu |
+| The **Preview**, **Database**, **Auth** and **Agent** tabs | The **Shell**, **Publish**, **Secrets**, **Security** and **Resources** tabs. Open them again from the workspace's **+** menu |
 
 After the "Forked from" line appears, the two sessions are separate. Nothing you do in one reaches the other. The fork works the same way for Codex and Claude Code sessions.
+
+## Fork a session shared with you
+
+When someone shares a session with you and turns on **Allow forking** in its [share dialog](/sharing#let-viewers-fork-the-session), you can copy it into a session of your own and carry on from there. The original stays theirs and unchanged.
+
+<Steps>
+  <Step title="Click Fork">
+    Open the shared session. Beside the **view only** badge at the top right of the chat, click **Fork** ("Fork into a session of your own"). Without the button, the owner hasn't allowed forking.
+
+    <Frame caption="Fork sits beside view only when the owner allows forking.">
+      <img width="562" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sessions/fork-shared-button.webp" alt="The header of a shared session seen by a viewer: the menu button, the title Harbor bookings and the codex pill on the left, and on the right a view only badge with an eye icon and a Fork button with a fork icon." />
+    </Frame>
+
+  </Step>
+  <Step title="Confirm with Fork session">
+    The **Fork this session?** dialog says Alpha copies the session, with its machine, workspace files and conversation, into a session of your own, without the owner's secrets or sign-ins, in about 15 seconds. Click **Fork session**.
+  </Step>
+  <Step title="Work in your copy">
+    The fork opens in your sidebar, with the same forking screen as above. Its last step reads **Removing the owner's secrets and sign-ins**. Once the "Forked from" line appears, the session is yours: you send its messages, its usage counts toward your account, and it runs with your own GitHub connection and secrets.
+  </Step>
+</Steps>
+
+The owner's transcript gets a line saying who forked it: "Forked by Emma Wilson into a session of their own".
+
+| Your copy gets | Your copy doesn't get |
+| --- | --- |
+| The transcript, and the agent's memory of it | The owner's sign-ins, such as their GitHub connection and their ChatGPT or Claude sign-in |
+| Workspace files, installed packages and the session database | The owner's secret values. Wherever they appear in the copied files or the agent's history, they read `[redacted]`. |
+| The repositories attached to the session | The owner's account [memory](/account/memory), which is taken out of the agent's history. Your agent gets your own memory instead. |
+| The setup the session came from, if it's shared with you too | The original's sharing, group, published apps and routines, as with any fork |
+
+You can have one fork of a given shared session being copied at a time. A second click while the first copy runs is refused with "a fork of this session is already being copied".
+
+<Warning>
+If you share a session and allow forking, check what it holds first. A fork removes your sign-ins, your secret values and your memory, but it copies the session's database with its data, and secrets kept in git history or inside binary files, as they are. Allow forking only on sessions whose data you'd hand to the people you shared with.
+</Warning>
 
 ## Delete a session
 
 Deleting is for work you're finished with. Before you delete, push anything worth keeping to GitHub ([Branches, commits and pull requests](/github/branches-and-prs)), because the machine's files go with the session. Only the session's owner can delete it. Sessions shared with you have no **⋯** menu.
 
-There are two ways to delete, and only one of them asks first.
+There are two ways to delete, and both ask first.
 
-| Where | Asks first? | What you see |
-| --- | --- | --- |
-| Sidebar: hover the row, click **⋯**, then **Delete** | No | The row disappears at once. If a turn or a publish may be running, it stays until Alpha has answered. |
-| Composer: type `/delete` ("permanently delete this session") | Yes | The **Delete this session?** dialog: "Cannot be undone. The session's sandbox and its files are deleted with it." Click **Delete session** to confirm. |
+| Where | What you see |
+| --- | --- |
+| Sidebar: hover the row, click **⋯**, then **Delete** | The **Delete session?** dialog: "“Harbor bookings” will be deleted. This cannot be undone. The session's sandbox and its files are deleted with it." Click **Delete** to confirm, or **Cancel**. The row then disappears. If a turn or a publish may be running, it stays until Alpha has answered. |
+| Composer: type `/delete` ("permanently delete this session") | The **Delete this session?** dialog: "Cannot be undone. The session's sandbox and its files are deleted with it." Click **Delete session** to confirm. |
 
 If the session was open, you land on the [home screen](/sessions/home-screen). Another tab that had it open shows "This session was deleted."
 
@@ -79,7 +137,7 @@ If the session was open, you land on the [home screen](/sessions/home-screen). A
 | | Your [domains](/publish/custom-domains#the-domains-page): one that served an app from the session stays on your **Domains** page, free for another app |
 
 <Warning>
-Deleting can't be undone. There is no trash and no archive. **Delete** in the sidebar doesn't ask for confirmation, and a published app from the session goes offline for everyone, along with its production data. To set a session aside instead, move it into a group ([Find and organize sessions](/sessions/organize)).
+Deleting can't be undone. There is no trash and no archive. A published app from the session goes offline for everyone, along with its production data. To set a session aside instead, move it into a group ([Find and organize sessions](/sessions/organize)).
 </Warning>
 
 ## When fork or delete is refused
@@ -88,19 +146,19 @@ A refusal shows as a red banner at the top of the chat, and nothing changes. If 
 
 | Message | When it appears | What to do |
 | --- | --- | --- |
-| "'/fork' is disabled while a task is in progress." | You typed `/fork` while a turn is running. | Wait for the turn to end, or [stop it](/chat/queue-and-steer), then fork. |
 | "'/delete' is disabled while a task is in progress." | You typed `/delete` while a turn is running. | Wait for the turn to end, or stop it. |
 | "a turn is running" | You deleted a session while its turn is running, from the sidebar or after a turn started behind the `/delete` dialog. | Stop the turn, or wait for it to end. Closing the tab doesn't stop it. |
 | "a deployment is in progress" | The session is publishing an app. | Wait for the version to finish ([Publish your app](/publish/publish-your-app)). |
-| "this session is still being forked — try again in a moment" | You acted on a fork's machine, or deleted the fork, before its "Forked from" line appeared. | Wait for the "Forked from" line, then try again. |
-| "Fork failed: …" in the fork's transcript | The copy couldn't be made. The reason follows the colon. | Delete the fork, then fork the original again. |
-| "Fork failed: the server restarted" | The copy was interrupted and couldn't be finished. | Delete the fork, then fork the original again. |
+| "this session is still being forked — try again in a moment" | You acted on a fork's machine, forked it, or deleted it, before its "Forked from" line appeared. | Wait for the "Forked from" line, then try again. |
+| "a fork of this session is already being copied" | You forked a session again while your earlier fork of it was still being copied. | Wait for the first fork to finish. |
+| "The fork failed: …" on the forking screen, and "Fork failed: …" in the fork's transcript | The copy couldn't be made. The reason follows the colon. | Delete the fork, then fork the original again. |
+| "The fork failed: the server restarted" | The copy was interrupted and couldn't be finished. | Delete the fork, then fork the original again. |
 | "Nothing to fork yet — this session begins with your first prompt." | You typed `/fork` on the home screen. | Open the session you want to fork first. |
 | "Nothing to delete — no session has been started yet." | You typed `/delete` on the home screen. | Use **⋯ → Delete** on the session's row instead. |
 
 ## Limits and caveats
 
-A fork's copy is taken from the original's machine at the moment you confirm, so later changes in the original don't reach it. Session search shows the shared messages in both sessions, because both transcripts hold them. A fork starts with none of the original's published apps, so it can publish its own up to the per-session limit in [Limits](/reference/limits).
+A fork's copy is taken from the original's machine a moment after you confirm, so later changes in the original, including the rest of a turn that was running, don't reach it. Session search shows the shared messages in both sessions, because both transcripts hold them. A fork starts with none of the original's published apps, so it can publish its own up to the per-session limit in [Limits](/reference/limits).
 
 ## Next steps
 

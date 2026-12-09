@@ -6,7 +6,7 @@ description: "Let people watch a session live and read-only: anyone with the lin
 
 import { idlePark } from '/snippets/limits.mdx';
 
-Sharing lets other people watch one of your sessions as it happens: the chat, the plan, the files and the app in **Preview**. It is always read-only. Nobody you share with can send a message, run a command or change anything. To let someone build on your work in their own sessions, [save a setup](/sessions/setups) and share it with them. A [fork](/sessions/fork-and-delete) is a copy for you, not for them. To show a finished app to the world, [publish it](/publish/publish-your-app). To hand over one finished file, such as a report or a deck, save it as an [artifact](/artifacts).
+Sharing lets other people watch one of your sessions as it happens: the chat, the plan, the files and the app in **Preview**. It is always read-only. Nobody you share with can send a message, run a command or change anything. To let them carry on from where the session is, [allow forking](#let-viewers-fork-the-session), and they can copy it into a session of their own. To let someone start their own sessions from your codebase, [save a setup](/sessions/setups) and share it with them. To show a finished app to the world, [publish it](/publish/publish-your-app). To hand over one finished file, such as a report or a deck, save it as an [artifact](/artifacts).
 
 ## Who can see a session?
 
@@ -21,7 +21,7 @@ Every session has one permanent, unguessable address, `/s/` followed by a 16-cha
 Pick **Anyone with the link** to show work to someone who won't sign in to Alpha. Pick **Specific people** when the session holds anything you wouldn't post publicly: a forwarded link does nothing for someone who isn't on the list.
 
 <Frame caption="Every session starts Private: only you can open it.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sharing/share-dialog-link.webp" alt="The Share this session dialog, with a close button at its top right. The description reads: People you let in get a live, read-only view — the chat, the files and the app preview as they happen. They can't send messages, run commands, or change anything. Their watching doesn't keep the machine on: it sleeps once you've been away half an hour, unless the agent is working. Below it, the Private option, Only you. The link is dead for everyone else., is selected with a check mark, above Anyone with the link, No account needed — anyone who opens the URL can watch." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sharing/share-dialog-link.webp" alt="The Share this session dialog, with a close button at its top right. The description reads: People you let in get a live, read-only view — the chat, the files and the app preview as they happen. They can't send messages, run commands, or change anything. Their watching doesn't keep the machine on: it sleeps once you've been away half an hour, unless the agent is working. Below it, the Private option, Only you. The link is dead for everyone else., is selected with a check mark, above Anyone with the link, No account needed — anyone who opens the URL can watch." />
 </Frame>
 
 ## Share a session
@@ -39,7 +39,7 @@ Only the session's owner can change its sharing. Every change takes effect the m
     For **Specific people**, type an address into the field ("viewer@example.com — nobody is whitelisted yet") and press <kbd>Enter</kbd> or click **Add**. Each address becomes a chip. Click its **Remove** (×) to take it off. You can list up to 20 addresses, and they must match the emails people sign in to Alpha with.
 
     <Frame caption="Each chip is an Alpha account that can watch. The session shows up in their sidebar.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/sharing/share-dialog-specific-people.webp" alt="The Share this session dialog with Specific people selected: Only the Alpha accounts you list below — the session shows up under Shared with you in their sidebar. Below are the chips emma.wilson@example.com and james.parker@example.com, each with a remove ×, an Add another email… field with Add, and the session link with a copy button." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sharing/share-dialog-specific-people.webp" alt="The Share this session dialog with Specific people selected: Only the Alpha accounts you list below — the session shows up under Shared with you in their sidebar. Below are the chips emma.wilson@example.com and james.parker@example.com, each with a remove ×, an Add another email… field with Add, and the session link with a copy button." />
 </Frame>
   </Step>
   <Step title="Copy the link">
@@ -59,6 +59,33 @@ If Alpha refuses a change, the dialog shows the reason in red and puts the setti
 If **Specific people** is greyed out with "Needs accounts — this server runs in guest mode.", your Alpha runs without accounts, so there are no emails to match. Ask whoever runs it, or share by link.
 </Note>
 
+## Let viewers fork the session
+
+With **Allow forking** on, the people who can open the session can also copy it into a session of their own, with its files, its installed packages and its conversation, and carry on from there. Your session doesn't change.
+
+<Steps>
+  <Step title="Turn on Allow forking">
+    In the **Share** dialog, with **Anyone with the link** or **Specific people** picked, turn on the **Allow forking** switch. Its line reads "Viewers can copy this session — files and conversation — into their own. Your secrets, sign-ins and memory are removed." It's off by default, it applies at once, and picking **Private** turns it off too.
+
+    <Frame caption="Allow forking shows once the session is shared.">
+      <img width="462" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sharing/share-dialog-allow-forking.webp" alt="The Share this session dialog with a close x, reading A live, read-only view of the chat, files and preview. Viewers can't change anything. Below, Private (Only you can open the link.), Anyone with the link (Anyone who opens it can watch, no account needed.), selected with a check, and Specific people (Only the Alpha accounts you list. It shows under Shared with you in their sidebar.). The Allow forking switch is on, with the line Viewers can copy this session — files and conversation — into their own. Your secrets, sign-ins and memory are removed. At the bottom, the link https://alpha.example.com/s/IiVJOc2khexDOVyb with a copy button." />
+    </Frame>
+
+  </Step>
+  <Step title="Viewers click Fork">
+    A viewer signed in to Alpha now sees **Fork** beside the **view only** badge. Their copy lands in their own sidebar. See [Fork a session shared with you](/sessions/fork-and-delete#fork-a-session-shared-with-you) for what they see.
+  </Step>
+  <Step title="See who forked it">
+    Each time someone forks it, your transcript gets a line such as "Forked by Emma Wilson into a session of their own".
+  </Step>
+</Steps>
+
+A viewer's fork belongs to them. It carries none of your sign-ins, such as your GitHub connection or your ChatGPT or Claude sign-in. Your secret values read `[redacted]` wherever they appear in its files or in the agent's history, and your account memory is taken out.
+
+<Warning>
+A fork copies the session's database with all its data, and any secret that sits in a repository's git history or inside a binary file, as they are. Before you allow forking, make sure the session holds nothing there you wouldn't hand to the people you share it with, and turn the switch off when you no longer need it.
+</Warning>
+
 ## What can viewers do?
 
 Someone you've shared with, signed in to Alpha, gets the same workbench you use, read-only. The header shows a **view only** badge, followed by "· shared by" and your name when the chat column is wide enough. Its tooltip spells out the deal: they can watch, browse the files and open the preview, but not send messages or change anything.
@@ -67,15 +94,16 @@ Someone you've shared with, signed in to Alpha, gets the same workbench you use,
 | --- | --- |
 | Watch the chat live, with every command, file edit and tool call | Send a message, steer, queue or stop a turn, or use slash commands |
 | Follow the **Plan** and the agents working under it | Open the **Shell**, **Database**, **Auth**, **Secrets** or **Routines** tabs |
-| Browse the [files](/workspace/files), read-only, with your secret values shown as `[redacted]` | Publish, or open **Publish**, **Production Logs** or **Production Metrics** |
+| Browse the [files](/workspace/files), read-only, with your secret values shown as `[redacted]` | Publish, or open the **Publish** tab with its **Logs** and **Metrics** pages |
 | Open the [**Preview**](/workspace/preview) and use the app | Use **GitHub**, see the session's cost, or add a service from **+** |
-| See the **Agent** tab, and eval results under **Evals** | Rename, fork or delete the session, or change its sharing |
+| See the **Agent** tab, and eval results under **Evals** | Rename or delete the session, or change its sharing |
+| [Fork the session](/sessions/fork-and-delete#fork-a-session-shared-with-you) into a session of their own, if you turn on **Allow forking** | Fork the session while **Allow forking** is off |
 | Tag the session with `@session:` in their own sessions, so [their agent can read it](#hand-a-shared-session-to-your-agent) | See your secret values, in the session or through their agent |
 
 A session with nothing in it yet shows "Nothing here yet — you'll see this session live as its owner works."
 
 <Frame caption="A viewer's workbench: the view only badge replaces the controls, and there's no composer.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/sharing/share-viewer-workbench.webp" alt="The read-only workbench of the Harbor bookings session. The chat header shows Harbor bookings and a view only badge at its right, and there is no message box under the chat. On the right, the Preview shows the Harbor Sailing School booking page with Good days start on the water., Make time for the tide. and the Beginner dinghy, Intermediate keelboat and Sunset cruise cards." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sharing/share-viewer-workbench.webp" alt="The read-only workbench of the Harbor bookings session. The chat header shows Harbor bookings and a view only badge at its right, and there is no message box under the chat. On the right, the Preview shows the Harbor Sailing School booking page with Good days start on the water., Make time for the tide. and the Beginner dinghy, Intermediate keelboat and Sunset cruise cards." />
 </Frame>
 
 ## Watch without an Alpha account
@@ -85,7 +113,7 @@ On an Alpha that uses accounts, a visitor who opens an **Anyone with the link** 
 To see the files and the app as well, the visitor clicks **Sign in for files & preview**. After signing in they land back on the same link, in the read-only workbench. With **Specific people**, a visitor who isn't signed in is asked to sign in first and returns to the link afterwards.
 
 <Frame caption="No account needed to watch the chat. Signing in adds the files and the preview.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/sharing/share-observer-page.webp" alt="The transcript-only page for Harbor bookings. The header shows the Alpha mark, Harbor bookings and Alpha · shared session, then a green live pill, a view only pill and a dark Sign in for files & preview button. Below, the chat streams on its own, with no files or preview." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sharing/share-observer-page.webp" alt="The transcript-only page for Harbor bookings. The header shows the Alpha mark, Harbor bookings and Alpha · shared session, then a green live pill, a view only pill and a dark Sign in for files & preview button. Below, the chat streams on its own, with no files or preview." />
 </Frame>
 
 ## Find sessions shared with you
@@ -95,7 +123,7 @@ Sessions shared with your email appear in your sidebar under **Shared with you**
 Hover a row for its card: "Shared by Priya · view only" and the machine's state. A machine that's asleep reads "Machine asleep · wakes when its owner is back". Watching doesn't wake it while its owner is away from Alpha. The transcript is always there, but the files say "this session's machine is asleep while its owner is away" until the owner returns or work starts.
 
 <Frame caption="Shared sessions get their own section, with the owner's name on every row.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/sharing/sidebar-shared-with-you.webp" alt="The sidebar session list under SESSIONS 7, with the Today and Yesterday groups of Harbor sessions and a SHARED WITH YOU section listing Waitlist emails with Priya Shah under it and Instructor rota with James Parker. The pointer rests on Waitlist emails, which opens a card with the session's first prompt, Shared by Priya Shah · view only, and Machine asleep · wakes when its owner is back." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sharing/sidebar-shared-with-you.webp" alt="The sidebar session list under SESSIONS 7, with the Today and Yesterday groups of Harbor sessions and a SHARED WITH YOU section listing Waitlist emails with Priya Shah under it and Instructor rota with James Parker. The pointer rests on Waitlist emails, which opens a card with the session's first prompt, Shared by Priya Shah · view only, and Machine asleep · wakes when its owner is back." />
 </Frame>
 
 ### Hand a shared session to your agent
@@ -116,7 +144,7 @@ A few more rules:
 
 | Rule | What it means |
 | --- | --- |
-| A fork starts private | `/fork` gives the new session its own link and never copies the sharing policy. |
+| A fork starts private | A fork gets its own link and never copies the sharing policy, whether you or a viewer made it. |
 | Viewers don't keep the machine awake | It sleeps {idlePark} after you leave unless the agent is working, however many people are watching. See [Sleep, wake and reset](/sessions/machines). |
 | Admins can watch any session | They see it read-only, like a viewer, and can switch a session's sharing off. |
 | Your own link opens your workbench | Opening your own `/s/` link takes you straight into the full session. |
@@ -147,7 +175,7 @@ Each of these is a full-page card with an **Open your own Alpha** button that le
 | **Can't open this session** | The reason, from Alpha | Something else went wrong, such as a network error. | Usually nothing. Reload the page, and send the owner the message if it persists. |
 
 <Frame caption="A private session and a missing one look identical, so a link reveals nothing.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/sharing/share-nothing-here.webp" alt="A card centred on a blank page with a crossed-out eye icon, the heading Nothing here, the text This share link isn't active — it may be wrong, or sharing was turned off. and an Open your own Alpha button." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sharing/share-nothing-here.webp" alt="A card centred on a blank page with a crossed-out eye icon, the heading Nothing here, the text This share link isn't active — it may be wrong, or sharing was turned off. and an Open your own Alpha button." />
 </Frame>
 
 ## Next steps

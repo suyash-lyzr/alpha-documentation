@@ -4,9 +4,77 @@ sidebarTitle: "Changelog"
 description: "New features, improvements and fixes in Alpha."
 ---
 
-import { appUrl, feedbackFiles, turnMax, uploadMax, imageMax, fileDownloadMax, folderDownloadMax, queueMax, routineMinInterval } from '/snippets/limits.mdx';
+import { appUrl, sizeMedium, sideChatsMax, resourcesWindow, feedbackFiles, turnMax, uploadMax, imageMax, fileDownloadMax, folderDownloadMax, queueMax, routineMinInterval } from '/snippets/limits.mdx';
 
 The changelog lists what changed in Alpha, newest release first. Each entry describes something you can see or do, and links to the section that explains it. For what Alpha does today, start with [How Alpha works](/get-started/how-alpha-works).
+
+<Update label="December 8, 2026" description="v0.3.0: Lyzr Account, Alpha from other agents, side chats, machine sizes, safer publishing" tags={["New", "Improved", "Fixed"]}>
+
+v0.3.0 signs you in with a **Lyzr Account**, lets outside agents such as Claude Code [work in Alpha as you](/integrations/use-alpha-from-other-agents), and adds [side chats](/chat/side-chats) for a question while the agent works. Sessions get a [machine size](/sessions/machines#choose-a-size) and a **Resources** tab, every publish passes a [security check](/publish/publish-your-app#the-security-check) first, and memory is now a [tree of pages](/account/memory).
+
+### New
+
+- **Use Alpha from other agents.** Connect Claude Code or another MCP client to your Alpha, [choose what it may do on a consent page](/integrations/use-alpha-from-other-agents#read-the-consent-page), and [disconnect it](/integrations/use-alpha-from-other-agents#see-and-disconnect-connected-apps) under **Settings → Connected apps**.
+- **Side chats.** Type `/btw` or pick **Side chat** in the workspace's **+** menu to [ask a question on the side](/chat/side-chats) without stopping the agent, up to {sideChatsMax}.
+- **Machine sizes.** [Pick small, medium or large](/sessions/machines#choose-a-size) for each session and setup under **Sandbox size**, and set your default in **Settings**.
+- **Resources tab.** [See the machine's CPU, memory and disk](/sessions/machines#see-what-the-machine-is-using) now and over the last {resourcesWindow}.
+- **Security check on every publish.** Leaked secrets, critical configuration problems and fixable critical vulnerabilities [stop a publish](/publish/publish-your-app#the-security-check), your live version keeps serving, and **Fix and republish** hands the findings to the agent.
+- **Security tab.** [Read every finding](/publish/monitor#review-security-findings) and run a quick check or a deep review on request.
+- **Memory as pages.** The agent keeps `me.md`, with an **Always** list every session follows, a page for each repository and pages for other subjects. [Read, edit and delete pages](/account/memory#browse-your-memory) in **Settings → Memory**, and [see them as a graph](/account/memory#explore-the-graph).
+- [Import memory from another AI](/account/memory#import-memory-from-another-ai): copy one prompt into it, then paste its reply or attach its export.
+- **Docker.** The agent can [run containers](/reference/machine-environment#run-containers) on the session's machine, and an app in a container shows in the Preview.
+- **Canvas.** The agent can [draw a small interactive page in a reply](/chat/interactive-answers#see-a-canvas-in-a-reply), such as a simulation you drive with a slider.
+- [Fork a session while its agent works](/sessions/fork-and-delete#fork-while-the-agent-works), with a progress screen while the copy is made.
+- [Let the people you share a session with fork it](/sharing#let-viewers-fork-the-session) into their own account.
+- Select text in a reply and click [**Ask about this**](/chat/composer#ask-about-part-of-a-reply) to quote it in your next message.
+- [Fold finished turns](/chat/transcript#fold-finished-turns) down to their final reply with a setting in **Settings → General**.
+- [Put workspace tabs in your order](/workspace/overview#put-the-tabs-in-your-order): drag a tab, or press <kbd>⌥</kbd><kbd>←</kbd> / <kbd>⌥</kbd><kbd>→</kbd>.
+- [Draw on a video frame](/workspace/file-viewers#draw-on-a-video-frame) and send it to the agent.
+- [Attached files show upload progress](/chat/composer#attach-files) as a ring and a percent.
+- A session started from a setup [shows its start step by step](/sessions/setups#watch-a-setup’s-start).
+- Clone [several repositories at once](/github/connect#add-a-repository) with **Add repos**, and put a project on GitHub with [**Save to a new repo**](/github/branches-and-prs#save-to-a-new-repo).
+- [Switch between the session's agents](/agents/agent-tab#switch-between-the-session’s-agents) on the Agent tab and clear unused Lyzr Studio copies. While Try it runs, the canvas [lights the path the run takes](/agents/try-it#watch-the-run).
+
+### Improved
+
+- **Sign in again, with a Lyzr Account.** Alpha now [signs you in with a Lyzr Account](/account/your-account#sign-in-to-alpha): Google, or email and password, with sign-up and password reset on the same screen. Use the email address you used before: an account whose email was already confirmed, for example by signing in with Google, comes back with its work. An account that only ever used a password starts empty.
+- **Memory starts empty.** Notes, pins and topics saved before this release don't carry over to pages. Ask the agent to remember what matters, or [import memory](/account/memory#import-memory-from-another-ai).
+- **New sessions get a medium machine** ({sizeMedium}). Pick large under **Sandbox size** for more CPU and memory.
+- **Open the Database tab yourself.** Switching a database on no longer opens the tab. Pick [**Database** in the workspace's **+** menu](/workspace/database#open-the-database-tab) once, and it stays.
+- **Plan mode lives in the chat.** A plan arrives as a card with **View plan →**, [**Revise**](/chat/plan-mode#revise-the-plan) and [**Accept and use auto mode**](/chat/plan-mode#build-the-plan). The mode that builds right away is now called **Auto**.
+- Reasoning effort moves into the model chip, which reads "model · effort", and [efforts are named in words](/chat/agents-and-models#set-reasoning-effort).
+- Codex lists GPT-6.2-Sol and GPT-6.2-Astra, and [new Codex sessions start on GPT-6.2-Sol](/chat/agents-and-models#choose-a-model) at Extra high effort.
+- **Publish** sits on the Preview's toolbar, and the Publish tab has [a rail with Overview, Domains, Logs, Metrics and Settings](/publish/manage#read-a-service’s-page). A published app's logs and metrics are its **Logs** and **Metrics** pages.
+- Copy the session's tables to production with [**Copy tables…**](/publish/production-data#fill-the-production-database) in the Publish tab's **Settings**.
+- The [Published page](/publish/monitor#see-everything-you’ve-published) shows a picture of each live app, up to three cards in a row, and opens from the account menu.
+- The GitHub tab has a repository switcher with search, **Changes** and **Pull requests** tabs, and [**Ready for review**](/github/branches-and-prs#open-a-pull-request).
+- [Search](/sessions/organize#search-every-session) covers sessions, artifacts, routines and published apps, with a tab for each, and can start a session from what you typed.
+- [Drag sessions between Pinned and your groups](/sessions/organize#drag-sessions-between-pinned-and-groups), resize the sidebar, and find **Shared with you** at the top of the list.
+- The [account menu](/account/your-account#find-everything-in-the-account-menu) holds **Published**, **Domains** and a **Support** list, and **Sign in with** names your ChatGPT account by its email and plan.
+- The Sign-in tab has [**Try sign-in** and a users table](/workspace/app-sign-in#manage-your-app’s-users) with search and CSV download.
+- The Secrets tab adds [**Edit .env**](/secrets#edit-a-session’s-secrets-as-a-env) and [deleting several secrets at once](/secrets#delete-several-secrets-at-once).
+- When the machine runs out of memory, [the process using the most is stopped](/sessions/machines#what-happens-when-the-machine-runs-out-of-memory) instead of the machine freezing.
+- [Hover the send button](/chat/queue-and-steer#choose-what-enter-does) while the agent works to steer or queue the other way.
+- The agent writes formulas as typeset math and [adds diagrams to explanations of flows](/chat/interactive-answers#read-formulas-in-a-reply) on its own.
+- A setup's failed start script, secrets that didn't load and a repository that didn't clone [leave a notice in the chat](/sessions/start-a-session#what-if-the-session-doesn’t-start).
+- More Word files open, and Excel sheets show connector shapes in the [file viewer](/workspace/file-viewers#read-word-excel-and-powerpoint-files).
+- A tab that crashes shows "This panel failed." with [**Retry**](/workspace/overview#what-if-a-tab-stops-working), and the rest of the page keeps working.
+
+### Fixed
+
+- Web search works again in Codex sessions.
+- Clicking the send button while the agent worked sent nothing. A click now [sends with your default mode](/chat/queue-and-steer#choose-what-enter-does).
+- A routine that runs fine no longer posts a card on every run. A failing routine posts one card when it starts to fail.
+- The files panel no longer leaves files out of folders in [very large workspaces](/workspace/files#open-the-files-panel).
+- The [workspace download](/workspace/files#download-what-the-agent-made) is named after the session instead of `workspace.zip`.
+- An attachment no longer waits for a setup to finish starting, the chat scrolls while a message waits on its upload, and an image alone can be [steered or queued](/chat/queue-and-steer#steer-queue-or-stop).
+- Long sessions open faster.
+- [**Connect GitHub**](/github/connect#connect-from-a-session-that-already-has-repositories) shows in sessions that already have repositories.
+- One sidebar button sits at the top left and slides the sidebar in when you rest the pointer on it.
+- On the Agent tab, clicking between agents no longer jumps the zoom, and a step's details offer **Expand** when the panel is too narrow.
+- Cut-off titles end in "…", colour codes become swatches only in a colour question, and the feedback panel and account menu fit on phones.
+
+</Update>
 
 <Update label="November 20, 2026" description="v0.2.1: memory, video and audio, phones and tablets, custom domains" tags={["New", "Improved", "Fixed"]}>
 

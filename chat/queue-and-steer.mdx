@@ -20,8 +20,6 @@ You never have to wait for the agent to finish before you type. A message you se
 Not sure? Queue. A queued message never interrupts anything, and you can still edit it, delete it or send it now.
 </Tip>
 
-{/* screenshot to capture: /images/chat/steer-loop.mp4 — A correction steered in mid-turn lands where the agent took it, marked as steered. */}
-
 ## Steer, queue or stop?
 
 All three work only while a turn is running. When the agent is idle, every message you send starts a normal turn.
@@ -33,16 +31,18 @@ All three work only while a turn is running. When the agent is idle, every messa
 | What you see | The message, dimmed, with "Steering — joining the running turn…", then the **Steered into the running turn** badge | A row in the queue panel, under a count such as "2 queued messages" | The Stop button dims and its square pulses, and the working indicator reads "Stopping…" |
 | Use it for | Corrections and extra detail for the current task | The next task | Work going the wrong way |
 
-Steer and Queue are the only two modes. A message sent while files are still uploading waits for them and says so: "Steering — waiting for the upload to finish…" or "Queuing — waiting for the upload to finish…".
+Steer and Queue are the only two modes. A message can be text, files or an image alone, with no text. A message sent while files are still uploading waits for them and says so, with how much has uploaded: "Steering — waiting for the upload to finish…" or "Queuing — waiting for the upload to finish…", followed by a percent such as "48%".
 
 ## Choose what Enter does
 
-While the agent works, <kbd>Enter</kbd> and the **↑** button send your message your default way, and <kbd>⌘</kbd><kbd>Enter</kbd> sends it the other way. Use Ctrl instead of ⌘ on Windows and Linux. Hover **↑** to check: its tooltip reads "Queue · ⌘⏎ to steer" or "Steer · ⌘⏎ to queue".
+While the agent works, <kbd>Enter</kbd> and a click on the **↑** button send your message your default way, and <kbd>⌘</kbd><kbd>Enter</kbd> sends it the other way. Use Ctrl instead of ⌘ on Windows and Linux.
+
+Rest the pointer on **↑** to reach the other way with the mouse. A small pop-up opens above it with one button, the mode that isn't your default and its keys: **Steer** <kbd>⌘</kbd><kbd>↵</kbd> when your default is Queue, or **Queue** <kbd>⌘</kbd><kbd>↵</kbd> when it's Steer. Click it to send this one message that way. Your typing isn't interrupted while the pop-up is open. On a touch screen there's no pop-up, and a tap on **↑** sends your default way.
 
 Until you choose, the default is Queue. The first time a message lands in the queue, a card above it asks **Steer new messages?**: "Steering sends new messages to the agent while it works, without stopping it. You can change this later in Settings." A line under it reminds you that <kbd>⌘</kbd><kbd>Enter</kbd> "sends a message the other way, whichever you choose."
 
 <Frame caption="The first time you send while the agent works, Alpha asks which way new messages should go.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-queue-or-steer-card.webp" alt="The tray above the composer while the agent works. Under the plan's step line, 1 Add a small Weather note beneath the class list. with 0/3 at its right, a card asks Steer new messages? and explains that steering sends new messages to the agent while it works, without stopping it, that you can change this later in Settings, and that ⌃ ↵ sends a message the other way, whichever you choose. Its buttons read Switch to Steer and Keep queuing. Below, a fold reads 1 queued message, with the queued text Then add a short &quot;What to bring&quot; section under t…, above the composer with the placeholder Add a follow-up." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-queue-or-steer-card.webp" alt="The tray above the composer while the agent works. Under the plan's step line, 1 Add a small Weather note beneath the class list. with 0/3 at its right, a card asks Steer new messages? and explains that steering sends new messages to the agent while it works, without stopping it, that you can change this later in Settings, and that ⌃ ↵ sends a message the other way, whichever you choose. Its buttons read Switch to Steer and Keep queuing. Below, a fold reads 1 queued message, with the queued text Then add a short &quot;What to bring&quot; section under t…, above the composer with the placeholder Add a follow-up." />
 </Frame>
 
 | You pick | Your default becomes | And |
@@ -59,7 +59,7 @@ Buttons and forms inside the agent's [interactive answers](/chat/interactive-ans
 The queue panel sits on top of the composer. Its toggle, a count such as "3 queued messages", folds the list away. Each row shows one message, with any context chips inline. Hover a row to see its actions.
 
 <Frame caption="A queued message waits above the composer until the agent finishes.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-queue-panel.webp" alt="The tray above the composer with the fold 1 queued message open, listing Then add a short &quot;What to bring&quot; section under t…, above the composer with the placeholder Add a follow-up." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-queue-panel.webp" alt="The tray above the composer with the fold 1 queued message open, listing Then add a short &quot;What to bring&quot; section under t…, above the composer with the placeholder Add a follow-up." />
 </Frame>
 
 | Action | What it does |
@@ -77,8 +77,6 @@ Queued messages run in whatever mode the session is in, [plan mode](/chat/plan-m
 
 A queue never runs on blindly after something went wrong. It pauses, and a strip at the top of the panel reads "Paused — " followed by the reason. Click **Resume** to start the next message.
 
-{/* screenshot to capture: /images/chat/chat-queue-paused.png — After a Stop, waiting messages hold until you say so. */}
-
 | Reason on the strip | What happened | What to do |
 | --- | --- | --- |
 | "you stopped the agent" | You pressed Stop while messages were waiting. | **Resume** when you're ready, or delete the messages that no longer apply. |
@@ -91,8 +89,6 @@ While paused, **Send now** sends only that one message, and the rest stay paused
 ## Steer the running turn
 
 A steer is part of the turn, not a new one. It shows dimmed with "Steering — joining the running turn…" until the agent takes it. In the transcript it then sits at the point it joined, with a corner-arrow badge underneath. [Follow the agent's work](/chat/transcript) explains the rest of the transcript.
-
-{/* screenshot to capture: /images/chat/chat-steer-badge.png — The badge marks where your message entered the agent's work. */}
 
 ### Steer while the agent asks
 
@@ -107,7 +103,7 @@ Some activity can't take a steer. Alpha then queues the message instead, and it 
 While the agent works and the composer is empty, the send button becomes a square **Stop** button. Click it, or press <kbd>Esc</kbd> in the composer. <kbd>Esc</kbd> stops the turn even when you have text typed, and your text stays in the composer.
 
 <Frame caption="While the agent works, the round button at the right stops the turn.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-stop-button.webp" alt="The composer of the Harbor bookings session while the agent is working. Above it, a queued message reads Then add a short &quot;What to bring&quot; section under t…. The composer shows the placeholder Add a follow-up, and its bottom row holds the + button, GPT-6.1-Sol, xhigh, Build and a black round stop button in place of Send." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-stop-button.webp" alt="The composer of the Harbor bookings session while the agent is working. Above it, a queued message reads Then add a short &quot;What to bring&quot; section under t…. The composer shows the placeholder Add a follow-up, and its bottom row holds the + button, GPT-6.2-Sol · Extra high, Auto and a black round stop button in place of Send." />
 </Frame>
 
 The button dims and its square pulses, and the working indicator reads "Stopping…". Pressing again does nothing. If the agent hasn't stopped within 10 seconds, Alpha stops it outright. Nothing in your workspace is undone either way.

@@ -99,6 +99,7 @@
             "pages": [
               "chat/composer",
               "chat/queue-and-steer",
+              "chat/side-chats",
               "chat/transcript",
               "chat/plan-mode",
               "chat/agents-and-models",
@@ -161,6 +162,7 @@
               "integrations/overview",
               "integrations/connect-apps",
               "integrations/mcp-servers",
+              "integrations/use-alpha-from-other-agents",
               "integrations/in-your-app"
             ]
           },

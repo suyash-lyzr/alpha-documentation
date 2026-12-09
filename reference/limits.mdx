@@ -4,7 +4,7 @@ sidebarTitle: "Limits"
 description: "Every size, count and time limit in Alpha in one place."
 ---
 
-import { idlePark, turnMax, disk, reposMax, uploadMax, imageMax, fileDownloadMax, folderDownloadMax, dictationMax, queueMax, artifactMax, artifactsMax, artifactsTotal, feedbackFiles, sourceMax, buildMax, listenMax, publishPerSession, publishPerAccount, memory, instances, versionsKept, routinesMax, routineMinInterval, setupsMax, secretsMax, secretSetsMax, secretSetNames, secretsTotal } from '/snippets/limits.mdx';
+import { idlePark, turnMax, disk, reposMax, uploadMax, imageMax, fileDownloadMax, folderDownloadMax, dictationMax, queueMax, artifactMax, artifactsMax, artifactsTotal, feedbackFiles, sourceMax, buildMax, listenMax, publishPerSession, publishPerAccount, memory, instances, versionsKept, sizeSmall, sizeMedium, sizeLarge, sideChatsMax, resourcesWindow, routinesMax, routineMinInterval, setupsMax, secretsMax, secretSetsMax, secretSetNames, secretsTotal } from '/snippets/limits.mdx';
 
 This page lists every size, count and time limit in Alpha, and what you see when you reach one. Every feature page quotes these same values, so the numbers never disagree. If something fails without reaching a limit, go to [Troubleshooting](/reference/troubleshooting).
 
@@ -20,6 +20,10 @@ Each session runs on its own machine. These limits apply to each session, and to
 | --- | --- | --- |
 | Idle time before a machine sleeps | {idlePark} | Once no Alpha page of yours has been visible for this long, each session with nothing running goes to sleep. Nothing is lost. The machine wakes when you open the session, or when work arrives for it. |
 | Length of one turn | {turnMax} | The turn is stopped. Your next message carries on from the session so far. |
+| A small machine | {sizeSmall} | Pick it under **Sandbox size** when you start a session. A session keeps its size for life. See [Choose a size](/sessions/machines#choose-a-size). |
+| A medium machine (the default) | {sizeMedium} | The size a new session gets unless you pick another or change your default in **Settings**. |
+| A large machine | {sizeLarge} | Pick it for heavy builds and tests. It can take longer to start. |
+| Readings in the **Resources** tab | The last {resourcesWindow} | Older readings drop off the timeline. See [See what the machine is using](/sessions/machines#see-what-the-machine-is-using). |
 | Disk per session's machine | {disk} | Writes inside the machine fail once the disk is full. Delete large files or build outputs to free space. |
 | Repositories in a session | {reposMax} | You can't add another. Repositories that a [setup](/sessions/setups) brings count toward this. |
 | Session name | 80 characters | A longer name, from **Rename session** or `/rename`, is cut to 80 characters. The same applies to a fork's "(fork)" title. |
@@ -34,6 +38,7 @@ These limits shape what you send and how much can wait its turn. [Queue, steer o
 
 | Limit | Value | What happens when you hit it |
 | --- | --- | --- |
+| [Side chats](/chat/side-chats) open in a session | {sideChatsMax} | Another is refused with "at most 3 side chats can be open — close one first". Close a side chat's tab to make room. |
 | Queued messages | {queueMax} | Another is refused with "at most 20 queued messages" until one has run. |
 | `/compact` instructions <Badge>Claude Code only</Badge> | 2,000 characters | The command is refused with "compact instructions must be at most 2000 characters". |
 | Length of one dictation | {dictationMax} | Recording stops by itself. Start the mic again to keep talking. |
@@ -82,6 +87,18 @@ The **Database** tab applies the same limits to your session's database and to a
 | Changes in one save | 1,000 | The save is refused with "commit at most 1000 changes at a time", and nothing is applied. Save in smaller batches. |
 | Wait for a locked table | 5 seconds | A read or save gives up, for example while the agent runs a migration. Try again once the agent's turn ends. |
 
+## Memory
+
+These limits apply to [your memory](/account/memory), counted for your whole account.
+
+| Limit | Value | What happens when you hit it |
+| --- | --- | --- |
+| Pages | 200 | The agent can't start another page until you delete or merge some. |
+| One page | 16 KB | The save is refused. Split the page into pages that link to each other. |
+| All pages together | 2 MB | The save is refused until you shorten or delete pages. |
+| `me.md` in a new session | The first 3 KB | The agent opens the rest when it needs it. |
+| Folders | Three deep | A deeper page isn't saved. |
+
 ## Publishing
 
 Each published app runs as its own service with its own versions. [Publish your app](/publish/publish-your-app) and [Manage a published app](/publish/manage) cover the flow.
@@ -100,8 +117,8 @@ Each published app runs as its own service with its own versions. [Publish your 
 | CPU per copy of the app | 1 (default) | Each copy gets this much CPU. Busy periods are handled by more copies, up to the limit below. |
 | Copies running at once | {instances} | Your app never runs more copies than this at the same time, however busy it gets. When nobody has used the app for a while, the first request after the quiet spell is slower. |
 | Versions kept | {versionsKept} | The oldest versions and their logs are removed as new ones arrive. The version serving traffic is never removed. |
-| **Production Logs** search text | 200 characters | The **Search the lines…** box takes no more. |
-| **Production Logs** lines kept on screen | 2,000 | As newer lines arrive, the oldest drop off the view. **↑ Older lines…** loads earlier lines 200 at a time. |
+| Search text on the Publish tab's **Logs** page | 200 characters | The **Search logs…** box takes no more. |
+| Lines kept on screen on the **Logs** page | 2,000 | As newer lines arrive, the oldest drop off the view. **↑ Older lines…** loads earlier lines 200 at a time. |
 
 ## Routines, setups and secrets
 

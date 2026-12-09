@@ -33,15 +33,15 @@ Each session runs one agent, **Codex** or **Claude Code**, picked in the home sc
 
 ## The agent remembers you across sessions
 
-A new session doesn't carry over your other sessions' conversations, but its agent doesn't start from zero. What it learns about you and your repositories, such as your test command, a publishing rule or how you like replies, it keeps as notes in your account's memory. Every new session starts with your pinned notes and the list of topics, and the agent opens a topic when it fits the task. Notes about one repository reach only the sessions where that repository is attached. Ask the agent to remember or forget something, or review every note in **Settings → Memory**.
+A new session doesn't carry over your other sessions' conversations, but its agent doesn't start from zero. What it learns about you and your repositories, such as your test command, a publishing rule or how you like replies, it keeps as pages in your account's memory. Every new session starts with the page about you, the page of each repository attached to it, and the list of your other pages, and the agent opens a page when it fits the task. Ask the agent to remember or forget something, or read and edit your pages in **Settings → Memory**.
 
 <Card title="Memory" icon="brain" href="/account/memory">
-  Deep dive: what the agent saves and never saves, editing and pinning notes, and turning memory off.
+  Deep dive: what the agent saves and never saves, editing pages, and turning memory off.
 </Card>
 
 ## Every session has its own machine
 
-The session's machine is a small Linux computer that belongs to that session alone. The agent installs packages and runs your app there.
+The session's machine is a small Linux computer that belongs to that session alone. The agent installs packages and runs your app there. It comes in a size, small, medium or large, which you can pick when you start the session; medium is the default. A session keeps its size for life.
 
 | Part | On every new machine |
 | --- | --- |
@@ -49,6 +49,7 @@ The session's machine is a small Linux computer that belongs to that session alo
 | Languages | Node.js 22 and Python 3.12 |
 | Database | PostgreSQL 16, switched off until your app needs it |
 | Browser | A built-in browser the agent uses to check its own pages |
+| Size | Small, medium or large, picked in the home screen's **+** menu under **Sandbox size**. See [Choose a size](/sessions/machines#choose-a-size). |
 | Disk | {disk} |
 | Your project | `/workspace`, the folder the agent works in |
 
@@ -92,9 +93,9 @@ Work keeps its machine until the work ends: a turn (even one waiting on your ans
 
 ## The workspace shows the machine
 
-The workspace is the panel beside the chat: your window into the machine. Nothing is switched on until it's needed. The **Preview** opens by itself when the agent starts a server, and **Database** and **Auth** arrive when the agent switches them on. To switch a service on yourself, or bring back a tab you closed, use the **+** menu.
+The workspace is the panel beside the chat: your window into the machine. Nothing is switched on until it's needed. The **Preview** opens by itself when the agent starts a server, and **Sign-in** arrives when the agent switches sign-in on. The **Database** tab waits until you open it: pick **Database** under **Add a tab** in the **+** menu. The same menu switches a service on, brings back a tab you closed, and adds tabs such as **Resources** and **Side chat**.
 
-The files belong to the agent, so the viewers are read-only. To change something, ask, [point at it](/workspace/point-and-draw) in the Preview with **Select**, or switch on **Edit** to retype text right on the page and send the changes to the agent.
+The files belong to the agent, so the viewers are read-only. To change something, ask, [point at it](/workspace/point-and-draw) in the Preview, or retype text right on the page with the Preview's edit tool and send the changes to the agent.
 
 <Card title="The workspace" icon="table-columns" href="/workspace/overview">
   Deep dive: every tab and how tabs are remembered.
@@ -121,7 +122,7 @@ Every session has one owner, who can share it with viewers. Admins can open any 
 | --- | --- | --- | --- |
 | Chat | Read and send | Read only, no composer | Read only |
 | Files | Browse and download | Browse, with the owner's secret values masked | Same as a viewer |
-| Preview | Use it, including **Draw**, **Select** and **Edit** | View it, without **Draw**, **Select** or **Edit** | Same as a viewer |
+| Preview | Use it, including drawing on it, pointing at elements and editing text | View it, without those tools | Same as a viewer |
 | Shell | Yes | Not shown | Not shown |
 | Database | Yes | Not shown | Not shown |
 | Secrets | Yes | Not shown | Not shown |
@@ -134,16 +135,16 @@ Every session has one owner, who can share it with viewers. Admins can open any 
 ## Find your way around the workbench
 
 <Frame caption="One session: the chat on the left, the workspace and its Preview on the right.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/get-started/workbench-annotated.webp" alt="The Harbor bookings session. The chat on the left shows the agent adding a Weather note to the booking page, with folded rows such as 5 commands · 1 edit · 4 tools and 3 commands, and a summary: Added Weather beneath the class list, checked desktop and 390px layouts, and ran the tests with 10 passed, 0 failed. The user then asks what a first-time sailor sees on the booking page now, and the agent answers that they see this week's Beginner dinghy, Intermediate keelboat and Sunset cruise classes, each with a Book a place button. Below is the composer with the + button, GPT-6.1-Sol, xhigh and Build. The workspace on the right has the tabs Preview, Shell, Database, Auth and Secrets and the + button, with GitHub, Share and the files button at the top right. The Preview toolbar holds the device buttons, Back, Forward and Reload, node · 3000, Draw, Select and Edit. The Harbor Sailing School app fills the Preview: the links This week's classes, My bookings and Good to know, a Sign in button, the headline Good days start on the water., a sailboat photo, and under Make time for the tide., 3 classes for Nov 9 – 15, 2026: Beginner dinghy, Intermediate keelboat and Sunset cruise, each with its date, time, instructor, seats left and a Book a place button." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/get-started/workbench-annotated.webp" alt="The Harbor bookings session. The chat on the left shows the agent adding a Weather note to the booking page, with folded rows such as 5 commands · 1 edit · 4 tools and 3 commands, and a summary: Added Weather beneath the class list, checked desktop and 390px layouts, and ran the tests with 10 passed, 0 failed. The user then asks what a first-time sailor sees on the booking page now, and the agent answers that they see this week's Beginner dinghy, Intermediate keelboat and Sunset cruise classes, each with a Book a place button. Below is the composer with the + button, the model chip reading gpt-6.2-sol, and Auto. The workspace on the right has the tabs Preview, Shell, Auth and Secrets and the + button, with GitHub, Share and the files button at the top right. The Preview toolbar holds the device buttons, Back, Forward and Reload, node · 3000, the logs button, the Draw, Select and Edit text icons, and Publish. The Harbor Sailing School app fills the Preview: the links This week's classes, My bookings and Good to know, a Sign in button, the headline Good days start on the water., a sailboat photo, and under Make time for the tide., 3 classes for Nov 9 – 15, 2026: Beginner dinghy, Intermediate keelboat and Sunset cruise, each with its date, time, instructor, seats left and a Book a place button." />
 </Frame>
 
-- **Sidebar**: **New session**, **Search**, **Published**, **Artifacts**, **Skills**, **Routines**, **Integrations**, your sessions, and the account menu at the bottom. When it's collapsed, as in the picture, the menu button at the top left opens it.
-- **Session header**: the session's title, its agent, the logos of connected services the agent used in this session, and its cost so far. In a narrow chat column, as here, the agent shows as its mark alone and the cost is hidden.
+- **Sidebar**: **New session**, **Search**, **Artifacts**, **Skills**, **Routines**, **Integrations**, your sessions, and the account menu at the bottom, which holds **Published**, **Settings** and more. When it's collapsed, as in the picture, the button at the top left opens it, and resting the pointer on that button slides it in. See [Find and organize sessions](/sessions/organize).
+- **Session header**: the session's title, its agent, the logos of connected services the agent used in this session, and its cost so far. In a narrow chat column, as here, the cost is hidden.
 - **Transcript**: the agent's messages, commands and edits as they happen. See [Follow the agent's work](/chat/transcript).
-- **Composer**: where you write. **+** adds files, GitHub repos, a skill or a secret set; the chips set the model, the reasoning effort, and **Build** or **Plan** mode. See [The composer](/chat/composer).
+- **Composer**: where you write. **+** adds files, a machine, a **Sandbox size**, a skill or a secret set; the model chip sets the model and the reasoning effort, and the mode chip sets **Auto** or **Plan**. See [The composer](/chat/composer).
 - **Workspace tabs**: the **Preview**, the services you've switched on, open files and the **+** menu.
 - **Files panel**: the `/workspace` tree, opened with **Show files**.
-- **Share** and **Publish**: at the top right, beside **GitHub**. Let others watch, or have the agent publish the app. With a file's tab in front, **Publish** becomes **Publish as artifact**, which keeps that file as an [artifact](/artifacts). The bug icon beside them reports a problem to the team that runs Alpha; see [Report a bug](/account/your-account#report-a-bug-or-suggest-an-improvement).
+- **Share** and **Publish**: **Share**, at the top right beside **GitHub**, lets others watch. **Publish** sits at the right of the Preview's toolbar and has the agent publish the app. With a file's tab in front, **Publish as artifact** in the file's bar keeps that file as an [artifact](/artifacts). The bug icon beside **Share** reports a problem to the team that runs Alpha; see [Report a bug](/account/your-account#report-a-bug-or-suggest-an-improvement).
 
 <Note>
   If you don't see **Publish**, or a choice between Codex and Claude Code at the top of the home screen's model chip, it isn't turned on for your Alpha.
@@ -164,7 +165,7 @@ Every session has one owner, who can share it with viewers. Admins can open any 
 | Published app | Your app running at a public address, outside the machine | [Publish your app](/publish/publish-your-app) |
 | Artifact | A file kept outside its session, with its own page, link and sharing | [Artifacts](/artifacts) |
 | Skill | Saved instructions every session's agent can use | [Skills](/skills/overview) |
-| Memory | Notes the agent keeps about you and your repositories, for the sessions that follow | [Memory](/account/memory) |
+| Memory | Pages the agent keeps about you and your repositories, for the sessions that follow | [Memory](/account/memory) |
 | Integration | An outside service, such as Slack or Google, that the agent and your app can use | [Integrations](/integrations/overview) |
 | Secret | A key or password the agent gets as an environment variable, never in a message | [Secrets](/secrets) |
 | Secret set | A named list of secret names attached to a session or a setup, where each person fills in their own values | [Secret sets](/secrets#secret-sets) |
@@ -179,7 +180,7 @@ Every session has one owner, who can share it with viewers. Admins can open any 
     What to put in a first message so the agent asks less and builds more.
   </Card>
   <Card title="Choose the right tool" icon="signs-post" href="/get-started/choose-the-right-tool">
-    Plan or build, queue or steer, fork or new session, share or publish.
+    Plan or auto, queue or steer, fork or new session, share or publish.
   </Card>
   <Card title="Sleep, wake and reset" icon="moon" href="/sessions/machines">
     What to do when a machine won't come back, without losing the transcript.

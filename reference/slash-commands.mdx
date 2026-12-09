@@ -7,7 +7,7 @@ description: "Every command you can type after /, what it does, and where it wor
 A slash command is a message that starts with `/` and acts on the session instead of going to the agent as a message. This page lists every command for Codex and Claude Code sessions and for the home screen, with what each one does and when it's refused. For `@` file mentions and `$` skill mentions, see [The composer](/chat/composer#mention-files-sessions-and-skills). The keys that move through the list are in [Keyboard shortcuts](/reference/keyboard-shortcuts).
 
 <Frame caption="A slash at the start of a message opens the command list above the composer.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-slash-palette-codex.webp" alt="The Harbor documents session with a single slash typed in the composer and the command palette open above it, over the transcript. Rows read /model, /skills, /review, /rename, /new, /delete, /fork, /init and /compact, each with an icon and a short description, with /model highlighted. On the right, the workspace shows the Harbor summer pitch deck in the deck viewer." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-slash-palette-codex.webp" alt="The Harbor documents session with a single slash typed in the composer and the command palette open above it, over the transcript. Rows read /model, /skills, /review, /rename, /new, /delete, /fork, /init and /compact, each with an icon and a short description, with /model highlighted. On the right, the workspace shows the Harbor summer pitch deck in the deck viewer." />
 </Frame>
 
 ## How commands work
@@ -31,12 +31,13 @@ These are Alpha's commands. Both agents get most of them. The **During a turn** 
 
 | Command | What it does | Agents | On the home screen | During a turn |
 | --- | --- | --- | --- | --- |
-| `/model` | Opens the model chip's popover to pick the [model](/chat/agents-and-models#choose-a-model). In Claude Code, `/model <name>` switches straight to that model. The effort has a chip of its own beside it. | Both | Edits the draft | Works |
-| `/effort <level>` | Sets [reasoning effort](/chat/agents-and-models#set-reasoning-effort) to `low`, `medium`, `high`, `xhigh`, `max` or `ultracode`. `/effort auto` or `/effort default` goes back to the model's own. Bare `/effort` opens the model chip's popover; to pick an effort from a list, use the effort chip. | <Badge>Claude Code only</Badge> | Edits the draft | Works |
-| `/plan` | Bare, switches [plan mode](/chat/plan-mode#switch-plan-mode-on) on or off, as <kbd>⇧</kbd><kbd>Tab</kbd> does. The chip on the composer's right then reads **Plan** or **Build**. `/plan on` and `/plan off` set it directly. `/plan` followed by a request switches it on and sends the request as your next message. | Both | Switches the draft's mode, and `/plan` with a request starts the session in plan mode | Refused |
+| `/model` | Opens the model chip's popover to pick the [model](/chat/agents-and-models#choose-a-model) and, from its **Effort** row, the [reasoning effort](/chat/agents-and-models#set-reasoning-effort). In Claude Code, `/model <name>` switches straight to that model. | Both | Edits the draft | Works |
+| `/effort <level>` | Sets [reasoning effort](/chat/agents-and-models#set-reasoning-effort) to `low`, `medium`, `high`, `xhigh`, `max` or `ultracode`. `/effort auto` or `/effort default` goes back to the model's own. Bare `/effort` opens the model chip's popover, whose **Effort** row lists the efforts. | <Badge>Claude Code only</Badge> | Edits the draft | Works |
+| `/plan` | Bare, switches [plan mode](/chat/plan-mode#switch-plan-mode-on) on or off, as <kbd>⇧</kbd><kbd>Tab</kbd> does. The chip on the composer's right then reads **Plan** or **Auto**. `/plan on` and `/plan off` set it directly. `/plan` followed by a request switches it on and sends the request as your next message. | Both | Switches the draft's mode, and `/plan` with a request starts the session in plan mode | Refused |
 | `/review` | Opens **Start a review**. `/review <instructions>` skips the dialog and runs a custom [review](/github/branches-and-prs#review-before-you-merge). In Claude Code, `/code-review` opens the same dialog. Typed with arguments, it runs Claude Code's own review instead, such as `/code-review high --fix`. | Both | Starts the session as a review | Refused |
 | `/new` | Goes to the home screen. The new session starts with your next prompt. | Both | Clears the composer and takes off the machine, repositories, secret set and name you picked | Refused |
-| `/fork` | Asks "Fork this session?", then **Fork session** copies the machine, files and transcript into a new session. See [Fork a session](/sessions/fork-and-delete#fork-a-session). | Both | Says there's nothing to fork yet | Refused |
+| `/fork` | Asks "Fork this session?", then **Fork session** copies the machine, files and transcript into a new session. See [Fork a session](/sessions/fork-and-delete#fork-a-session). While the agent works, the dialog adds "The running turn stops in the copy; this session keeps going." | Both | Says there's nothing to fork yet | Works |
+| `/btw` | Opens a [side chat](/chat/side-chats) in a new workspace tab, so you can ask something on the side without stopping the agent. `/btw <question>` asks the question there straight away. If the side chat can't open, your text goes back into the composer. | Both | Says "/btw isn't available in Alpha yet." | Works |
 | `/init` | Starts a turn in which the agent writes its instructions file: `AGENTS.md` for Codex, `CLAUDE.md` for Claude Code. | Both | Starts the session with it | Refused |
 | `/compact` | Summarizes the session so far to free up context. A `/compact` chip and a "Context compacted" divider mark the spot in the [transcript](/chat/transcript). In Claude Code, `/compact <instructions>` says what the summary must keep, up to 2,000 characters. | Both | Says there's nothing to compact yet | Refused |
 | `/diff` | Posts a **Workspace diff** card: the uncommitted changes of every repository in the workspace, new files included. | Both | Says there's no workspace yet | Works |
@@ -63,8 +64,6 @@ If you don't see `/harness`, your Alpha offers one agent only, so there's nothin
 
 <Badge>Claude Code only</Badge> In a Claude Code session, the list goes on past Alpha's commands with Claude Code's own and the session's own. Alpha doesn't handle these. It passes them to Claude Code, which runs each one as a turn in the session. The tag at the end of the row says where a command comes from.
 
-{/* screenshot to capture: /images/chat/chat-slash-palette-claude.png — Tags mark the commands Claude Code runs itself. */}
-
 | Tag | Where the command comes from | Examples |
 | --- | --- | --- |
 | claude | Claude Code's built-in commands that run without a terminal | `/context`, `/security-review`, `/simplify`, `/verify`, `/debug`, `/recap`, `/cost` |
@@ -86,7 +85,7 @@ The session's own commands join the list when you open it, so a skill the agent 
 
 Some commands are listed but can't be used yet, and some are refused outright.
 
-**In Codex sessions**, commands that Codex offers but Alpha doesn't support yet are greyed out and marked **not in Alpha yet**. Picking one says "/resume isn't available in Alpha yet." Currently the list holds `/experimental`, `/approve`, `/memories`, `/hooks`, `/archive`, `/resume`, `/recap`, `/goal`, `/agents`, `/side`, `/btw`, `/export`, `/warnings`, `/apps`, `/plugins` and `/subagents`. Commands that only make sense in a terminal, such as `/quit`, `/clear`, `/copy`, `/theme` and `/logout`, aren't listed at all. Typed anyway, they get "Unknown command: /quit".
+**In Codex sessions**, commands that Codex offers but Alpha doesn't support yet are greyed out and marked **not in Alpha yet**. Picking one says "/resume isn't available in Alpha yet." Currently the list holds `/experimental`, `/approve`, `/memories`, `/hooks`, `/archive`, `/resume`, `/recap`, `/goal`, `/agents`, `/side`, `/export`, `/warnings`, `/apps`, `/plugins` and `/subagents`. Commands that only make sense in a terminal, such as `/quit`, `/clear`, `/copy`, `/theme` and `/logout`, aren't listed at all. Typed anyway, they get "Unknown command: /quit".
 
 **In Claude Code sessions**, these commands are left out of the list. Typed anyway, each is refused with "/name isn't available in Alpha —" followed by the reason in the table.
 
@@ -116,8 +115,6 @@ Some commands are listed but can't be used yet, and some are refused outright.
 ## Read the session status card
 
 `/status` posts a **Session status** card into the transcript. It's the quickest way to check what a session runs on before you ask for something big. On the home screen the same command shows the **Next session** card instead, described on [The home screen](/sessions/home-screen#use-commands-before-the-session-exists).
-
-{/* screenshot to capture: /images/chat/chat-status-card.png — Token usage is the whole session's total. The bar shows how full the context is right now. */}
 
 | Row | What it tells you |
 | --- | --- |

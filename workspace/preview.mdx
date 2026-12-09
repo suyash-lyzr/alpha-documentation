@@ -9,7 +9,7 @@ import { idlePark } from '/snippets/limits.mdx';
 The **Preview** is your app, live, running on the session's machine and framed in the workspace next to the chat. It opens by itself the moment the agent starts a server that serves a page, and it reloads at the end of every turn so you always see the finished work. To show the agent a part of the page or draw on it, see [Point at and draw on your app](/workspace/point-and-draw). For the other tabs around it, see [The workspace](/workspace/overview).
 
 <Frame caption="The Preview's toolbar: the device switch on the left, the app's own navigation and port in the middle, and the tools on the right.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/preview-toolbar.webp" alt="A close crop of the Preview toolbar in three groups. On the left, the Desktop, Tablet and Mobile buttons. In the middle, Back, Forward and Reload, a status dot and the Node mark with node · 3000 and a chevron, and the Logs button. On the right, Draw, Select and Edit with their names, then the Open in new tab button." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/preview-toolbar.webp" alt="A close crop of the Preview toolbar in three groups. On the left, the Desktop, Tablet and Mobile buttons. In the middle, Back, Forward and Reload, a status dot and the Node mark with node · 3000 and a chevron, and the Logs button. On the right, the Draw, Select and Edit text icons, a Publish button with a rocket, then the Open in new tab button." />
 </Frame>
 
 ## How does my app get here?
@@ -25,6 +25,8 @@ Four rules decide what you see:
 | The home page must be a web page | An API, a file listing or a slide deck is listed in the port menu but not framed. |
 | The frame reloads when a turn ends | Less than a second after the agent finishes, the Preview reloads on the app's home page, so the latest version is on screen. |
 
+An app the agent runs in a Docker container shows here the same way, once the agent starts it for you. A container started in the background, outside the app the agent runs for you, isn't listed.
+
 If the app stops for more than a few seconds, the tab goes away until it runs again. A restart doesn't make it blink. Closing the tab with its × only hides it, and the app keeps running. While the app runs, the **+** menu brings the tab back.
 
 ### Which server does the Preview open on?
@@ -34,12 +36,12 @@ Many apps run more than one server, such as a web front end, an API and a backgr
 If the Preview shows an API or a helper instead of your app, pick the front end from the port menu, or ask the agent: "Start the front end as the app I look at in the Preview."
 
 <Frame caption="The front end stays on screen; an API that also runs waits in the menu.">
-  <img width="486" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/preview-port-menu-default.webp" alt="The Preview's port menu under node · 3000: SERVING with node · 3000 checked, and under ALSO LISTENING · NO PAGE TO FRAME a faded node · 8787 with 404 at /." />
+  <img width="486" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/preview-port-menu-default.webp" alt="The Preview's port menu under node · 3000: SERVING with node · 3000 checked, and under ALSO LISTENING · NO PAGE TO FRAME a faded node · 8787 with 404 at /." />
 </Frame>
 
 ## Use the toolbar
 
-The toolbar works like a small browser for your app. Its controls sit in three groups: the device switch on the left, the address bar in the middle, and the tools on the right, followed by **Open in new tab**. **Back** and **Forward** move through the app's own history, single-page routes included, and never move Alpha's own address bar.
+The toolbar works like a small browser for your app. Its controls sit in three groups: the device switch on the left, the address bar in the middle, and the tools on the right, followed by **Publish** and **Open in new tab**. **Back** and **Forward** move through the app's own history, single-page routes included, and never move Alpha's own address bar.
 
 | Group | Control | What it does |
 | --- | --- | --- |
@@ -48,17 +50,18 @@ The toolbar works like a small browser for your app. Its controls sit in three g
 | Address bar | **Reload preview** | Reloads the app's home page. |
 | Address bar | Port, such as **node · 3000** | Shows the process and port on screen, with a dot that pulses while it serves. Click it to [switch ports](#switch-ports). Reads "no page yet" or "no ports" when there's nothing to frame. |
 | Address bar | **Logs** | Opens the [logs panel](#read-the-logs). A red dot and a tooltip such as "Logs · 2 errors" mean the app logged errors. |
-| Tools | **Draw**, **Select**, **Edit** | Mark up the page, point at an element, or retype text on the page and send the changes to the agent. The one that is on is highlighted. See [Point at and draw on your app](/workspace/point-and-draw). |
+| Tools | Pencil (**Draw**), dashed pointer (**Select**), T (**Edit**) | Mark up the page, point at an element, or retype text on the page and send the changes to the agent. They show as icons; hover one for its tooltip. The one that is on is highlighted. See [Point at and draw on your app](/workspace/point-and-draw). |
+| — | **Publish** | Publishes your app, or shows the one already live. A green dot means the app is live, and the button reads **Publishing…** while a publish runs. Click it for the app's address and **Publish** or **Publish changes**. See [Publish your app](/publish/publish-your-app). |
 | — | **Open in new tab** | Opens the app at its own address, where its sign-in cookies work normally. |
 
-When the workspace is narrow, the device switch is hidden first, then the tools show their icons without their names, and a long port name is cut short. People you [share the session](/sharing) with see the same Preview, without **Draw**, **Select** or **Edit**.
+When the workspace is narrow, the device switch is hidden first, **Publish** shows its icon alone, and a long port name is cut short. **Publish** shows only when publishing is turned on for your Alpha. People you [share the session](/sharing) with see the same Preview, without the tools or **Publish**.
 
 ## Switch ports
 
 When your app runs more than one server, such as a web front end and an API, click the port to list them all. The Preview opens on the front end, and the others wait here (see [Which server does the Preview open on?](#which-server-does-the-preview-open-on)). The menu opens under the port. Ports that serve a page come first, under **Serving**, with a check on the one on screen. The rest sit under **Also listening · no page to frame**, each with its reason. Only servers the agent started appear here.
 
 <Frame caption="With one server running, the menu holds one port, checked as the one on screen.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/preview-port-menu.webp" alt="The Preview's port menu open under the address bar, which reads node · 3000 with a status dot. The menu is headed SERVING and holds one row, node · 3000 with the Node mark, checked. Draw and Select sit to the right of the bar, and the Harbor app's Sign in button and headline show behind the menu." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/preview-port-menu.webp" alt="The Preview's port menu open under the address bar, which reads node · 3000 with a status dot. The menu is headed SERVING and holds one row, node · 3000 with the Node mark, checked. Draw and Select sit to the right of the bar, and the Harbor app's Sign in button and headline show behind the menu." />
 </Frame>
 
 | Reason in the menu | What is on that port |
@@ -75,7 +78,7 @@ Click a row ("Open it anyway") to frame that port regardless.
 Pick **Tablet · 834px** or **Mobile · 390px** to narrow the frame to that width. The app's own layout rules apply, so you see its real phone layout, not a scaled-down desktop. **Desktop** fills the workspace again.
 
 <Frame caption="Mobile narrows the frame, and the app’s phone layout takes over.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/preview-mobile.webp" alt="The Harbor bookings session with the Preview tab in front and the Preview at phone width: the toolbar with the Desktop, Tablet and Mobile buttons, the Mobile button highlighted, Back, Forward, Reload, node · 3000 and Logs, then Draw, Select and Edit. The Harbor Sailing School app sits in a narrow frame in the middle of the workspace, showing the Harbor logo and Sign in, This week's classes and My bookings, the headline Good days start on the water., the sailboat photo, and Make time for the tide. with 3 classes and THIS WEEK Nov 9 – 15, 2026. The chat on the left shows the agent's report on adding a Weather note and its short answer about what a first-time sailor sees." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/preview-mobile.webp" alt="The Harbor bookings session with the Preview tab in front and the Preview at phone width: the toolbar with the Desktop, Tablet and Mobile buttons, the Mobile button highlighted, Back, Forward, Reload, node · 3000 and Logs, then Draw, Select and Edit. The Harbor Sailing School app sits in a narrow frame in the middle of the workspace, showing the Harbor logo and Sign in, This week's classes and My bookings, the headline Good days start on the water., the sailboat photo, and Make time for the tide. with 3 classes and THIS WEEK Nov 9 – 15, 2026. The chat on the left shows the agent's report on adding a Weather note and its short answer about what a first-time sailor sees." />
 </Frame>
 
 To check a width the switch doesn't offer, use **Open in new tab** and resize that browser window.
@@ -83,8 +86,6 @@ To check a width the switch doesn't offer, use **Open in new tab** and resize th
 ## Sign in through another site
 
 Sign-in pages such as Google's refuse to be shown inside another page. So when your app sends the frame to another site, such as a sign-in or a checkout, Alpha opens that site in a window of its own. If you clicked something in the app, the window opens by itself. Otherwise click **Continue to** that site. Finish there, and the app picks up in the Preview.
-
-{/* screenshot to capture: /images/workspace/preview-signin-escape.png — A Google sign-in opens in its own window. The app picks up in the frame when you finish there. */}
 
 If the frame ends up on another site's page anyway, a pill along the bottom says so, such as "weather.example.com is outside the app.", with **Open in new tab** and **Back to the app**. If sign-in keeps looping in the frame, use **Open in new tab**, where cookies behave as in any browser tab. To add sign-in to your app, see [App sign-in](/workspace/app-sign-in).
 
@@ -95,8 +96,6 @@ Each port has its own preview address, and that address is the only key. Anyone 
 ## Read the logs
 
 Click **Logs** to open a panel under the frame. **Console** shows the app's browser console and uncaught errors, with a "Page loaded" divider at each load. Beside it is one tab per server the agent started, showing that server's log.
-
-{/* screenshot to capture: /images/workspace/preview-logs-console.png — The console shows the error the page hit. The web tab holds the server's own log. */}
 
 | Button | What it does |
 | --- | --- |
@@ -112,8 +111,6 @@ A machine sleeps once you've been away for {idlePark}, and opening the session w
 
 The Preview may not wait at all. It can show the last version of your app at once, with a note along the bottom, while the machine wakes. When the live app is ready, it fades in at the same address and scroll position, without a reload. **Edit** waits for the live app, with the tooltip "Editing waits for the live app, a moment away".
 
-{/* screenshot to capture: /images/workspace/preview-cached-copy.png — The last version is on screen at once. The live app replaces it by itself. */}
-
 Only pages a signed-out visitor would see are shown this way, so a signed-in page never reaches anyone else. If you're signed in to your app, you see the signed-out version until the live app takes over.
 
 <Note>
@@ -123,8 +120,6 @@ If the Preview always waits for the live app, showing the last version isn't tur
 ## Why does the Preview show a message?
 
 The frame, or a preview address opened in its own tab, says why there's no app. Most fixes are one sentence to the agent. More are in [Troubleshooting and FAQ](/reference/troubleshooting).
-
-{/* screenshot to capture: /images/workspace/preview-loopback.png — The app is running, but it only answers inside the machine, so the Preview can't show it. */}
 
 | Message | What it means | What to do |
 | --- | --- | --- |

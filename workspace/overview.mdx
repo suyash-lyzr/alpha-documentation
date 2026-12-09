@@ -4,12 +4,12 @@ sidebarTitle: "Workspace overview"
 description: "The panel beside the chat that shows your session's machine: its app, files, terminal, database and services."
 ---
 
-import { idlePark } from '/snippets/limits.mdx';
+import { idlePark, sideChatsMax } from '/snippets/limits.mdx';
 
-The workspace is the panel to the right of the chat. It shows your session's machine: the app the agent is running, the files it wrote, a terminal, the database and the services you've switched on. Each of those is a tab in one strip across the top, and new tabs appear only when there's something to put in them. To look at your app, go straight to [Preview your app](/workspace/preview). To find a file, see [Files and uploads](/workspace/files).
+The workspace is the panel to the right of the chat. It shows your session's machine: the app the agent is running, the files it wrote, a terminal, the database and the services you've switched on. Each of those is a tab in one strip across the top, and new tabs appear only when there's something to put in them. A new tab joins the end of the strip, and you can put the tabs in any order. To look at your app, go straight to [Preview your app](/workspace/preview). To find a file, see [Files and uploads](/workspace/files).
 
 <Frame caption="The chat sits on the left and the workspace on the right, with the Preview in front.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/workspace/workspace-overview.webp" alt="The Harbor bookings session in the light theme. On the left, the chat shows the agent's progress notes with folded rows such as 5 commands · 1 edit · 4 tools and a numbered summary: the Weather note added beneath the class list, desktop and 390px layouts checked, and npm test run with 10 passed, 0 failed, then Preview remains running on port 3000., a follow-up question about what a first-time sailor sees and the agent's short answer. The composer at the bottom has the + button, the model chip reading GPT-6.1-Sol, the effort chip reading xhigh, the Build chip and the round send button. On the right, the workspace has the Preview, Shell, Database, Auth and Secrets tabs and the + button, with the GitHub, Share and files buttons at the top right. The Preview toolbar holds the Desktop, Tablet and Mobile buttons, the Back, Forward and Reload buttons with node · 3000 and the Logs button, then Draw, Select and Edit, and Open in new tab. The Harbor Sailing School app fills the Preview: the headline Good days start on the water. beside a photo of a sailboat, then Make time for the tide. with cards for Beginner dinghy, Intermediate keelboat and Sunset cruise, each with its date, time, instructor, seats left and a Book a place button." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/workspace-overview.webp" alt="The Harbor bookings session in the light theme. On the left, the chat shows the agent's progress notes with folded rows such as 5 commands · 1 edit · 4 tools and a numbered summary: the Weather note added beneath the class list, desktop and 390px layouts checked, and npm test run with 10 passed, 0 failed, then Preview remains running on port 3000., a follow-up question about what a first-time sailor sees and the agent's short answer. The composer at the bottom has the + button, the model chip reading GPT-6.2-Sol · Extra high, the Auto chip and the round send button. On the right, the workspace has the Preview, Shell, Database, Auth and Secrets tabs and the + button, with the GitHub, Share and files buttons at the top right. The Preview toolbar holds the Desktop, Tablet and Mobile buttons, the Back, Forward and Reload buttons with node · 3000 and the Logs button, then Draw, Select and Edit, Publish, and Open in new tab. The Harbor Sailing School app fills the Preview: the headline Good days start on the water. beside a photo of a sailboat, then Make time for the tide. with cards for Beginner dinghy, Intermediate keelboat and Sunset cruise, each with its date, time, instructor, seats left and a Book a place button." />
 </Frame>
 
 ## What each tab shows
@@ -23,13 +23,15 @@ Most tabs arrive by themselves when the agent starts using something. The rest y
 | **[Shell](/workspace/shell)** | A terminal on the machine | **+** → **Shell**. The agent never opens it for you. | No |
 | **[Agent](/agents/agent-tab)** | The flow of the AI agent you're building, and the tools each step uses | By itself when the agent publishes an AI agent | Yes |
 | **[Evals](/evals/set-up)** | That AI agent's evals. Each eval you open gets a tab of its own, named after it, such as **booking-flow eval**, and **New eval** opens a tab with the form for another. | By itself when the agent publishes its evals | Yes, results only |
-| **[Database](/workspace/database)** | The session's PostgreSQL, and your published apps' production databases | By itself when the agent starts the database, or **+** → **Database** | No |
+| **[Database](/workspace/database)** | The session's PostgreSQL, and your published apps' production databases | **+** → **Database**. When the agent switches the database on, the tab waits for you there. A publish that gives an app a production database adds the tab by itself. | No |
 | **[Auth](/workspace/app-sign-in)** | Your app's sign-in settings and its users | By itself when the agent adds sign-in, or **+** → **Sign-in** | No |
 | **[Routines](/routines)** | Work that runs on a timetable | By itself once a routine is saved in the session | No |
-| **[Publish](/publish/publish-your-app)** | The session's published apps and their versions | **+** → **Publish**, or by itself when a publish starts | No |
-| **[Production Logs](/publish/monitor)**, **Production Metrics** | A live app's log and its traffic | **+** → **Production Logs** or **Production Metrics**, once an app from this session is live. They never open by themselves, even when the agent reads them. | No |
-| **[Secrets](/secrets)** | This session's tools key and secrets | **+** → **Secrets**, or by itself when the agent saves a secret for the session | No |
+| **[Publish](/publish/publish-your-app)** | The session's published apps and their versions, with **Logs** and **Metrics** pages for a live app | **+** → **Publish**, or by itself when a publish starts | No |
+| **[Security](/publish/publish-your-app)** | The security scan of each publish, and the deep review | **+** → **Security**, or **Open full report** or **View report** on a publish's scan in the **Publish** tab | No |
+| **[Resources](/sessions/machines#see-what-the-machine-is-using)** | This session's CPU, memory and disk | **+** → **Resources** | No |
+| **[Secrets](/secrets)** | This session's secrets, its secret set and the variables Alpha sets | **+** → **Secrets**, or by itself when the agent saves a secret for the session | No |
 | **[GitHub](/github/branches-and-prs)** | Branches, changes, commits and pull requests | The **GitHub** button at the right of the strip, or **+** → **GitHub** | No |
+| **[Side chat](/chat/side-chats)** tabs | A question you ask on the side while the agent works. Each side chat gets a tab of its own, such as **Side chat 1**. | **+** → **Side chat**, or `/btw` in the composer | No |
 | [File tabs](/workspace/file-viewers) | One file each, in the viewer that fits it | Click a file in the files panel or a file link in the chat. Some files you asked for open themselves. | Yes, read-only |
 
 Every file in the workspace is the agent's, so every file tab is read-only. To change a file, ask the agent, or [point at the part you mean](/workspace/point-and-draw).
@@ -38,23 +40,28 @@ Every file in the workspace is the agent's, so every file tab is read-only. To c
 
 ## Use the buttons beside the tabs
 
-At the right end of the tab strip sit the session's own buttons. People you share the session with see only the files button and, where it's on, **Report a bug**.
+The tab row holds only the tabs, the **+** menu and, at its right end, the session's own buttons. People you share the session with see only the files button and, where it's on, **Report a bug**.
 
 | Button | What it does |
 | --- | --- |
-| **GitHub** | Opens the [GitHub](/github/branches-and-prs) tab. |
+| **GitHub** | Opens the [GitHub](/github/branches-and-prs) tab. It hides while that tab is open. |
 | **Share** | Shares the session. See [Share a session](/sharing). |
-| **Publish** | Publishes your app, or shows the published one. See [Publish your app](/publish/publish-your-app). |
-| **Publish as artifact** | Takes the place of **Publish** while a file tab is in front. It asks the agent to keep the file as an [artifact](/artifacts), with a link of its own. Once the file is an artifact, the pill reads **Artifact** and opens its menu. |
 | **Report a bug** (bug icon) | Opens a panel to describe a problem and attach screenshots or files, and send them to the Alpha team. **Send feedback** in the account menu opens the same panel. |
 | Files (folder icon) | Shows or hides the [files panel](/workspace/files). |
+
+The publish buttons sit in the bar under the tabs, beside the tools for what's in front:
+
+| Button | Where | What it does |
+| --- | --- | --- |
+| **Publish** | The [Preview](/workspace/preview#use-the-toolbar)'s bar | Publishes your app, or shows the published one. See [Publish your app](/publish/publish-your-app). |
+| **Publish as artifact** | A file tab's header | Asks the agent to keep the file as an [artifact](/artifacts), with a link of its own. Once the file is an artifact, the pill reads **Artifact** and opens its menu. See [Keep a file as an artifact](/workspace/file-viewers#keep-a-file-as-an-artifact). |
 
 ## Why is there no workspace yet?
 
 Alpha switches nothing on until the work needs it, so a new session has no workspace panel and the chat takes its place. The **+** button, **GitHub**, **Share**, **Report a bug** and the files button sit in the chat header instead. A pulsing dot on **+** means a service is starting.
 
 <Frame caption="A new session: just the chat, until the agent opens something in the workspace.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/workspace/workspace-fresh-session.webp" alt="A new session a few seconds after its first message, with the sidebar collapsed. The header shows the title Harbor Sailing Classes and a pill with the Codex mark reading codex, and at its right the +, GitHub, Share and files buttons. The message reads Make a simple one-page website for Harbor Sailing School that lists this week's classes with times and seats left, and show it in the Preview. Under it, the agent replies that it will build a clean sailing-school page with a weekly class schedule, seat availability and a layout that works on phones, using sample class details, and open the finished site in Preview, then a folded row reads 2 commands, and the working line reads Reading the workspace… with a 3s counter. The composer at the bottom shows Add a follow-up, the model, effort and Build chips, and a round stop button." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/workspace-fresh-session.webp" alt="A new session a few seconds after its first message, with the sidebar collapsed. The header shows the title Harbor Sailing Classes and a pill with the Codex mark reading codex, and at its right the +, GitHub, Share and files buttons. The message reads Make a simple one-page website for Harbor Sailing School that lists this week's classes with times and seats left, and show it in the Preview. Under it, the agent replies that it will build a clean sailing-school page with a weekly class schedule, seat availability and a layout that works on phones, using sample class details, and open the finished site in Preview, then a folded row reads 2 commands, and the working line reads Reading the workspace… with a 3s counter. The composer at the bottom shows Add a follow-up, the model chip with its effort, the Auto chip, and a round stop button." />
 </Frame>
 
 The panel slides in the first time there's something to show: usually the Preview, once the agent starts your app.
@@ -63,23 +70,23 @@ The panel slides in the first time there's something to show: usually the Previe
 
 The agent switches services on when the work calls for them, such as the database when your app needs one. Each new tab folds into the strip and comes to the front. The **Shell** is the exception: only you can open it.
 
-To switch one on yourself, click **+** at the end of the tab strip (tooltip "Open a tab, or turn on a service"). The menu has two parts: **Closed tabs** lists the tabs you hid with their **×**, and **Add a tab** lists the services that aren't on yet, plus **GitHub** when its tab isn't open. A part with nothing in it doesn't show.
+To switch one on yourself, click **+** at the end of the tab strip (tooltip "Open a tab, or turn on a service"). The menu has two parts: **Closed tabs** lists the tabs you hid with their **×**, and **Add a tab** lists the tabs that aren't open yet, plus **GitHub** when its tab isn't open and **Side chat**. A part with nothing in it doesn't show.
 
 <Frame caption="The + menu adds a tab or turns on a service.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/workspace/workspace-plus-menu.webp" alt="The workspace's + menu, headed ADD A TAB, listing Shell, Database, Sign-in, Secrets and GitHub, each with its icon." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/workspace-plus-menu.webp" alt="The workspace + menu open under its button, which now shows an x. Under the heading ADD A TAB it lists Shell, Database, Sign-in, Publish, Security, Resources, Secrets, GitHub and Side chat, each with its icon." />
 </Frame>
 
 | Menu item | What happens |
 | --- | --- |
-| **Shell**, **Publish**, **Secrets**, **GitHub** | The tab opens at once. |
-| **Database** | PostgreSQL starts inside the machine. Until it's ready, the tab shows dimmed, and hovering it shows "Starting PostgreSQL in this session's machine…". |
+| **Shell**, **Publish**, **Security**, **Resources**, **Secrets**, **GitHub** | The tab opens at once. **Resources** shows the machine's CPU, memory and disk; see [See what the machine is using](/sessions/machines#see-what-the-machine-is-using). |
+| **Database** | If the agent already switched the database on, the tab opens at once. Otherwise PostgreSQL starts inside the machine: until it's ready, the tab shows dimmed, and hovering it shows "Starting PostgreSQL in this session's machine…". Either way, the tab stays from then on. See [Turn the database on](/workspace/database#turn-the-database-on). |
 | **Sign-in** | Alpha registers your app for sign-in. Until it's done, an **Auth** tab shows dimmed, and hovering it shows "Registering the app for sign-in…". |
-| **Production Logs**, **Production Metrics** | The tab opens on your live app. Offered only once an app from this session is live. |
+| **Side chat** | A new side chat opens in a tab of its own. The item goes once the session has {sideChatsMax}. See [Side chats](/chat/side-chats). |
 
 If a service can't start, Alpha shows the error and the starting tab goes away. The Preview is in the menu only after you close it: to get one, ask the agent to run your app.
 
 <Note>
-If you don't see **Publish** in the **+** menu or the workspace header, publishing isn't turned on for your Alpha. If you don't see **Report a bug**, it isn't turned on for your Alpha.
+If you don't see **Publish** or **Security** in the **+** menu, or **Publish** in the Preview's bar, publishing isn't turned on for your Alpha. If you don't see **Report a bug**, it isn't turned on for your Alpha.
 </Note>
 
 ## Close a tab or switch a service off
@@ -96,7 +103,8 @@ The **×** on most tabs only hides the tab, and the service keeps running. Only 
 | **Shell** | Switches the Shell off | The terminal, its scrollback and anything running in it end. Typing `exit` does the same. The next **Shell** starts fresh. |
 | **Publish** | Removes the tab | Your apps stay live, and the tab comes back with the next publish. While a publish runs, the tab stays: "publishing is in progress — the tab stays until it is done". |
 | **Secrets** | Removes the tab | Your secrets are kept and still reach the session. |
-| **Production Logs**, **Production Metrics** | Removes the tab | Your live app is unaffected. Open it again from **+** → **Add a tab**. |
+| **Security**, **Resources** | Removes the tab | Nothing changes. Open it again from **+** → **Add a tab**. |
+| A side chat's tab | Deletes the side chat ("Close Side chat 1 (it is deleted)") | The side chat is gone, with no undo. |
 | **Routines** | Has no **×** | |
 
 To bring back a hidden tab, pick it under **Closed tabs** in the **+** menu. A tab whose **×** removed it, such as **Shell**, **Publish** or **Secrets**, is under **Add a tab** instead. A new plan brings **Plan** back by itself, and the agent publishing its AI agent or evals again brings back **Agent** or **Evals**.
@@ -115,13 +123,34 @@ Close a file tab with its **×** or by middle-clicking it. If you close every ta
 
 Use Ctrl instead of ⌘ on Windows and Linux. Every shortcut is listed in [Keyboard shortcuts](/reference/keyboard-shortcuts).
 
-Alpha saves each session's tabs with the session, so they're the same in every browser and on every device: the open files, the **GitHub** tab, the tab in front and the tabs you closed. Switch sessions, reload or open the session somewhere else, and they return as you left them, except a closed Preview, which comes back on reload, behind the tab in front. Files a turn opened while you were away are open when you come back. What a tab shows inside, such as the Preview's port or the Database table, isn't kept.
+When the chat or the workspace has the window to itself, it fills the window without a frame around it.
+
+### Put the tabs in your order
+
+**Plan** and **Preview** always come first, set apart from the rest by a thin line. Every other tab, whether it's a service, **GitHub**, a side chat, an eval or a file, opens at the end of the strip, and so does a tab you bring back from the **+** menu. Move any of them where you want it:
+
+| To | Do this |
+| --- | --- |
+| Move a tab with the mouse | Drag it along the strip. The tabs it passes slide aside, and it settles where you let go. |
+| Move a tab with the keyboard | Focus the tab, then press <kbd>⌥</kbd><kbd>←</kbd> or <kbd>⌥</kbd><kbd>→</kbd> to move it one place (<kbd>Alt</kbd><kbd>←</kbd> or <kbd>Alt</kbd><kbd>→</kbd> on Windows and Linux). The tab keeps the focus, so press again to move it further. |
+
+A touch screen doesn't drag tabs: a finger scrolls the strip. A tab you close and bring back later returns to the end.
+
+Alpha saves each session's tabs with the session, so they're the same in every browser and on every device: the open files, the **GitHub** tab, the order of the tabs, the tab in front and the tabs you closed. Switch sessions, reload or open the session somewhere else, and they return as you left them, except a closed Preview, which comes back on reload, behind the tab in front. Files a turn opened while you were away are open when you come back. What a tab shows inside, such as the Preview's port or the Database table, isn't kept.
 
 If you have the same session open in two places, the last change in either wins. People you share the session with start on its Preview, or on its first tab when it has no Preview, each time they open it.
 
 ## Use the workspace on a phone or tablet
 
-On a phone, the chat and the workspace take turns on the screen. Tap **Show workspace** in the chat header to see the workspace, and **Show chat** at the top left of the workspace to go back. Opening a file or a tab yourself brings the workspace up, but what the agent opens waits for you, so a reply never pulls you out of the composer. A new plan is the exception: **Plan** comes up, since **Implement this plan** is there. On a tablet, the chat and the workspace stay side by side. Below desktop width, **Publish as artifact** reads **Publish**. See [Phones and tablets](/account/phones-and-tablets).
+On a phone, the chat and the workspace take turns on the screen. Tap **Show workspace** in the chat header to see the workspace, and **Show chat** at the top left of the workspace to go back. Opening a file or a tab yourself brings the workspace up, but what the agent opens waits for you, so a reply never pulls you out of the composer. A new plan is the exception: **Plan** comes up. You accept the plan from its card in the chat, so tap **Show chat** to get back to it. On a tablet, the chat and the workspace stay side by side. On a narrow workspace, **Publish as artifact** reads **Publish**, and on a very narrow one the publish buttons show their icon alone. See [Phones and tablets](/account/phones-and-tablets).
+
+## What if a tab stops working?
+
+If the Preview, a file tab, the **Database** tab, the **Agent** tab or the **Evals** tab runs into an error it can't get past, that tab alone shows "This panel failed." with a **Retry** button. The chat and the other tabs keep working. Click **Retry** to load the tab again. Opening another session, or another file in a file tab, also gives it a fresh start. If it keeps failing, use **Report a bug** to tell the Alpha team.
+
+<Frame caption="Only the failed tab stops; the chat and the other tabs keep working.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/panel-failed.webp" alt="The Harbor bookings session with the Database tab in front, between Shell and Auth. Instead of the data, the middle of the tab reads This panel failed. above a Retry button. The chat on the left is unchanged and ready for a message, with gpt-6.2-sol and Auto under the composer." />
+</Frame>
 
 ## What do the tabs show while the machine wakes?
 

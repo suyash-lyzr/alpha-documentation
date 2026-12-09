@@ -13,8 +13,6 @@ This guide takes one of your GitHub repositories from the home screen to an open
 
 By the end of this guide you will have a pull request on `harbor-api`, Harbor Sailing School's booking API, that adds a waitlist to full classes. You will also have a setup that boots new `harbor-api` sessions with the repository cloned and its dependencies installed.
 
-{/* screenshot to capture: /images/guides/repo-00-result.png — The finished state: the branch is pushed and its pull request is pinned at the top of the GitHub tab. */}
-
 ## Before you start
 
 - An Alpha account. Sign in at <a href={appUrl}>{appUrl}</a>.
@@ -29,25 +27,23 @@ If the GitHub card says "GitHub isn't set up on this server yet — ask whoever 
 
 <Steps>
   <Step title="Connect GitHub">
-    On the home screen, click **+** at the bottom left of the composer and choose **GitHub repos**. The **Repositories** popover opens over the composer. While GitHub isn't connected, it shows a **Connect GitHub** button: click it. GitHub opens in a new browser tab and signs you in first. Then pick your account or an organization, choose which repositories Alpha may work in, and authorize. When you come back, Alpha's tab has already picked up the connection.
+    On the home screen, click **Start from GitHub** under the composer. The **Repositories** popover opens over the composer. While GitHub isn't connected, it shows a **Connect GitHub** button: click it. GitHub opens in a new browser tab and signs you in first. Then pick your account or an organization, choose which repositories Alpha may work in, and authorize. When you come back, Alpha's tab has already picked up the connection.
 
-    You do this once per account: every session you own can use `git` and `gh` with your GitHub account, and your token never shows in the transcript. To add an organization later, click **add organization** at the top of the same popover, or open the **GitHub** tab in a session and choose **Manage** → **Add organization**. [Connect GitHub and add repositories](/github/connect) covers organizations and access requests.
+    You do this once per account: every session you own can use `git` and `gh` with your GitHub account, and your token never shows in the transcript. To add an organization later, click **add organization** at the top of the same popover, or open the **GitHub** tab in a session and choose **⋯** → **Add organization**. [Connect GitHub and add repositories](/github/connect) covers organizations and access requests.
 
-    <Frame caption="The GitHub tab's connect card lists what connecting unlocks. In the home screen's Repositories popover the same button appears without the list.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@0b61fd2f913704672c92bd329ca2bad683e14924/images/github/github-connect-card.webp" alt="A GitHub icon above the heading Connect GitHub and the line Sign in with GitHub, and choose the repositories Alpha may work in. Three rows follow: Clone your repositories into a session; Commit, push and open pull requests; Search your repositories, private ones too. Below them a dark Connect GitHub button." />
+    <Frame caption="The GitHub tab's connect card says what connecting means. In the home screen's Repositories popover the same button appears without the list.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/github/github-connect-card.webp" alt="The Alpha mark linked to a GitHub icon, above the heading Connect GitHub to Alpha and the line Work on the code in your existing GitHub repos instead of starting from scratch, then push your changes back when you're ready. Three ticked rows follow: You choose which repos Alpha can see; Changes are pushed under your GitHub account; Nothing is pushed until you say so. Below them a dark Connect GitHub button with an external-link icon, and the link or add a public repo without connecting →." />
 </Frame>
   </Step>
 
   <Step title="Stage the repository and its branch">
-    Open **+** → **GitHub repos** again and type `harbor` in **Search your repos or owner/repo**. Click `harbor-sailing/harbor-api`. It is added to the staged list at the top of the popover, with a check beside it in the results and a branch field that reads **default branch**. Leave it empty to start from the repository's default branch, `main` here, or type an existing branch such as `staging`. The branch must already exist on GitHub, or the clone fails. New work goes on a new branch, which the agent creates in the next step. You can stage up to {reposMax}, and a setup's repositories count toward it; see [Limits](/reference/limits).
+    Click **Start from GitHub** again and type `harbor` in **Search your repos or owner/repo**. Click `harbor-sailing/harbor-api`. It is added to the staged list at the top of the popover, with a check beside it in the results and a branch field that reads **default branch**. Leave it empty to start from the repository's default branch, `main` here, or type an existing branch such as `staging`. The branch must already exist on GitHub, or the clone fails. New work goes on a new branch, which the agent creates in the next step. You can stage up to {reposMax}, and a setup's repositories count toward it; see [Limits](/reference/limits).
 
     Close the popover. The repository now sits in a tray under the composer as a chip with an ×: click the chip to reopen the popover, or the × to take the repository off. It is cloned into `/workspace/harbor-api` before the agent's first turn.
-
-    {/* screenshot to capture: /images/guides/repo-02-staged.png — Staged repositories ride along with your first prompt and are cloned before the agent starts. */}
   </Step>
 
   <Step title="Ask for a plan">
-    Type the task after `/plan` and send it. On the home screen, `/plan <task>` creates the session in [plan mode](/chat/plan-mode) and sends the task as its first message. In plan mode the agent reads the code and changes no files. You can also switch plan mode on and off with the **Build**/**Plan** chip at the right of the composer, or with <kbd>⇧</kbd><kbd>Tab</kbd>.
+    Type the task after `/plan` and send it. On the home screen, `/plan <task>` creates the session in [plan mode](/chat/plan-mode) and sends the task as its first message. In plan mode the agent reads the code and changes no files. You can also switch plan mode on and off with the **Auto**/**Plan** chip at the right of the composer, or with <kbd>⇧</kbd><kbd>Tab</kbd>.
 
     When the agent needs a decision, its questions open one at a time in a dock above the composer, and a card titled **The agent has questions** waits in the transcript. Click an option, or type your own in the **Something else** row and press **→**. On the last question, **→** sends your answers. **Skip** leaves one question to the agent, and **×** ("Skip all — let the agent decide") leaves them all.
 
@@ -64,18 +60,16 @@ If the GitHub card says "GitHub isn't set up on this server yet — ask whoever 
     1. Create the session and clone `harbor-api` into its machine.
     2. Read the routes, models and tests without changing a file.
     3. Ask you about anything the code doesn't settle, such as whether a waitlist has a maximum length.
-    4. Write a proposed plan into the **Plan** tab, which opens by itself.
-
-    {/* screenshot to capture: /images/guides/repo-03-plan.png — Reply in the chat to change the plan; press Implement this plan when it is right. */}
+    4. Post the proposed plan as a card in the chat, and open it in the **Plan** tab.
   </Step>
 
-  <Step title="Implement the plan and run the tests">
-    Press **Implement this plan** in the Plan tab. It switches plan mode off and sends "Implement the plan." for you, and the button reads "Starting the build…" until the turn starts. As the task asked, the agent creates `feature/waitlist`, writes the code, runs your test suite and commits on the branch. The turn runs on Alpha's servers, so you can close the tab and come back to a complete transcript.
+  <Step title="Accept the plan and run the tests">
+    To change the plan, click **Revise** on its card, or just reply. When it's right, click **Accept and use auto mode** on the card. Alpha switches plan mode off, so the mode chip reads **Auto**, and sends "Implement the plan." for you. The card's buttons give way to "Starting the build…" until the turn starts. See [Build the plan](/chat/plan-mode#build-the-plan). As the task asked, the agent creates `feature/waitlist`, writes the code, runs your test suite and commits on the branch. The turn runs on Alpha's servers, so you can close the tab and come back to a complete transcript.
 
     To check the work yourself, open the workspace's **+** menu ("Open a tab, or turn on a service") and choose **Shell** under **Add a tab**. The [Shell](/workspace/shell) is a terminal on the same machine, in the same folder the agent works in. Run `cd harbor-api && npm test`. Files you change there are files the agent sees on its next turn.
 
     <Frame caption="The Shell is a real terminal in the session’s machine.">
-      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/workspace/shell-tab.webp" alt="The Harbor bookings session with the Shell tab in front. The tab strip reads Preview, Shell, Database, Auth and Secrets, and a bash status pill with a green dot, a clear button and a restart button sit at the right. The dark terminal shows a PostgreSQL prompt, harbor=#, the query SELECT title, capacity FROM classes ORDER BY title; and its result: Beginner dinghy 6, Intermediate keelboat 4 and Sunset cruise 8, (3 rows), then a fresh prompt. The chat on the left ends with the agent describing what a first-time sailor sees on the booking page: this week's Beginner dinghy, Intermediate keelboat and Sunset cruise classes, each with a Book a place button." />
+      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/shell-tab.webp" alt="The Harbor bookings session with the Shell tab in front. The tab strip reads Preview, Shell, Auth and Secrets, and the Clear and Restart shell buttons sit at the right beside GitHub, Share and the files button. The dark terminal shows the prompt alpha:/workspace$ and npm test, then the test run: the auth, bookings and classes suites with ten passing tests such as books a place when seats are left and fits at 390px with no sideways scroll, the totals tests 10, suites 3, pass 10 and fail 0, and a fresh prompt. The chat on the left ends with the agent describing the booking page." />
     </Frame>
   </Step>
 
@@ -86,12 +80,12 @@ If the GitHub card says "GitHub isn't set up on this server yet — ask whoever 
   </Step>
 
   <Step title="Push and open the pull request">
-    Click **GitHub** in the workspace header, beside **Share**. The branch row shows `feature/waitlist` marked **unpublished**. If the review fixes left uncommitted changes, type a message in the commit message box under **Changes** and press **Commit**, or **Commit & push** (<kbd>⌘</kbd><kbd>Enter</kbd>, Ctrl on Windows and Linux) to push at once. Then press **Push & create PR** at the top of the tab, on the repository's title row. It stays hidden while there are uncommitted changes. The **New pull request** view shows the branch, a base selector set to `main`, how many commits will be pushed first, a **Title** taken from the last commit and an optional description. Tick **Create as draft** if you want, then press **Push & create pull request**. See [Branches, commits and pull requests](/github/branches-and-prs) for why a button can be disabled.
+    Click **GitHub** in the workspace header, beside **Share**. If the review fixes left uncommitted changes, type a message in **Commit message** on the **Changes** tab and click **Commit & push** (<kbd>⌘</kbd><kbd>Enter</kbd>, Ctrl on Windows and Linux). Once nothing is left to commit or push, a **Ready for review** card shows "feature/waitlist → main" and the number of commits. On **Pull requests**, the same card shows as soon as the branch has commits, pushed or not.
 
-    {/* screenshot to capture: /images/guides/repo-06-pr.png — Alpha pushes the branch first, then opens the pull request on GitHub. */}
+    Click **Push & create PR** on the card, or **Create pull request** when the branch is already on GitHub. The **New pull request** view shows the branch, a base selector set to `main`, how many commits will be pushed first, a **Title** taken from the last commit and an optional description. Tick **Create as draft** if you want, then click **Push & create pull request**, which pushes the branch first, or **Create pull request**. See [Branches, commits and pull requests](/github/branches-and-prs#open-a-pull-request) for why a button can be disabled.
 
     <Check>
-    The top of the tab now shows **View PR #12**, and the pull request is pinned at the top of **Pull requests**. Commits carry your GitHub account as their author.
+    The tab goes back to the repository, and on **Pull requests** the new pull request heads **From this session**. Click it to open it on GitHub. Commits carry your GitHub account as their author.
     </Check>
   </Step>
 

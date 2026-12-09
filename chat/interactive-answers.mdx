@@ -1,14 +1,12 @@
 ---
 title: "Answers you can interact with"
 sidebarTitle: "Interactive answers"
-description: "When an answer is better seen than read, the agent draws tables, charts, sliders, maps, quizzes, diagrams and math right in the chat."
+description: "When an answer is better seen than read, the agent draws tables, charts, sliders, maps, quizzes, diagrams, math and pages of its own right in the chat."
 ---
 
 import { PromptCard } from '/snippets/prompt-card.jsx';
 
-An interactive answer is a part of the agent's reply drawn as live UI: a table, a chart, sliders you drag, a map, a quiz. The rest of the reply stays ordinary text, and the UI builds as the agent writes. To put a chart or a form in your own app instead, ask the agent to build it and open it in the [Preview](/workspace/preview). For a slide deck, see [Slides, drawings and diagrams](/workspace/decks-and-drawings).
-
-{/* screenshot to capture: /images/chat/genui-what-if-sliders.png — Drag a slider and every figure follows it, without a new message to the agent. */}
+An interactive answer is a part of the agent's reply drawn as live UI: a table, a chart, sliders you drag, a map, a quiz, or a [canvas](#see-a-canvas-in-a-reply), a small page the agent writes when nothing else fits. The rest of the reply stays ordinary text, and the UI builds as the agent writes. To put a chart or a form in your own app instead, ask the agent to build it and open it in the [Preview](/workspace/preview). For a slide deck, see [Slides, drawings and diagrams](/workspace/decks-and-drawings).
 
 <PromptCard label="Try this">
 
@@ -37,8 +35,6 @@ A question about information is answered in the chat, even when the whole answer
 
 "How does HTTPS work?" has nothing to chart, so it stays text. The figures in a block are always real: computed, read from your files or [database](/workspace/database-data), or given by you. The agent never draws placeholder numbers.
 
-{/* screenshot to capture: /images/chat/genui-comparison-table.png — Only the comparison is drawn. The verdict and the caveats stay as text around it. */}
-
 <Tip>
 A request that reads either way can land on the wrong side. Say "in the chat" or "build it into the app" to settle it.
 </Tip>
@@ -60,10 +56,32 @@ You don't name the block. Ask the question and the agent picks one.
 | Quizzes | Testing what you've learned | "Quiz me on the solar system" |
 | Flashcards | Studying a set of facts | "Make me flashcards on the parts of a sailboat" |
 | Photos | A place, dish, animal or object worth seeing | "Show me the five most iconic dishes of Rome, with photos" |
+| A [canvas](#see-a-canvas-in-a-reply) | What none of the blocks above covers, such as an orbit you scrub with a slider or a small game | "Help me understand how a planet's speed changes along its orbit" |
 
 Blocks can also sit in tabs, accordions and carousels. Photos come from Wikimedia Commons, credited to their author and licence. A trip plan stays a list: the agent draws a map only when where things are is the point.
 
-{/* screenshot to capture: /images/chat/genui-map.png — Tap a pin to read its note. Pins are numbered in the order the agent listed them. */}
+## See a canvas in a reply
+
+When no other block can show the idea, such as a simulation you drive with a slider, a small game or a widget made for one question, the agent writes a page of its own and shows it inside the reply. This is a canvas. The agent uses the other blocks whenever one fits, so you see a canvas only for something they can't draw.
+
+| You see | What it means |
+| --- | --- |
+| A grey box that pulses | The agent is still writing the canvas. The page starts once the agent has finished it. |
+| The page, straight in the reply | A canvas sits in the text with no card around it. Inside tabs or an accordion, it keeps a card like the other blocks. |
+| A page that scrolls inside itself | A canvas grows with its content up to 640px tall. Anything taller scrolls inside it. |
+| Light or dark colours | A canvas follows the chat's light or dark theme. Switching the theme starts the page over. |
+
+Before the agent sends a canvas, it checks the page, so what reaches you should open without errors and fit the chat in either theme.
+
+A canvas runs in a closed frame, apart from Alpha and the internet:
+
+| A canvas can't | So |
+| --- | --- |
+| Reach the internet | Everything is inside the page. It can't load outside libraries, fonts or images, so the agent draws pictures itself. |
+| Talk to the agent | Moving its sliders or clicking its buttons changes only the page. To ask about what you see, type in the composer. |
+| Open links or files, or remember anything | Links inside it don't open, it can't read your workspace files, and nothing you do in it is kept. |
+
+For a drawing you can keep and edit, ask for a drawing instead: the agent makes an Excalidraw file in the workspace ([Slides, drawings and diagrams](/workspace/decks-and-drawings)). For a working app, ask the agent to build it and open it in the [Preview](/workspace/preview).
 
 ## Talk back through an answer
 
@@ -83,8 +101,6 @@ Some controls work only in your browser. Others send a message, which appears in
 
 A block's buttons stay disabled until the agent's text moves past that block, not until the whole reply ends. A click sent while the agent is working goes the way a typed message would: it's queued, or steered into the running turn when your [default](/chat/queue-and-steer#choose-what-enter-does) is Steer. If the turn can't take a steer, the message waits in the queue instead.
 
-{/* screenshot to capture: /images/chat/genui-quiz.png — Each answer is graded the moment you pick it. Only Go over what I missed, at the end, talks to the agent. */}
-
 ## See fonts and colours in the agent's questions
 
 When the agent asks you to choose a look, its questions open one at a time [above the composer](/chat/plan-mode#answer-the-agent’s-questions), and design options show what they describe instead of naming it. **Design system**, a [skill that ships with Alpha](/skills/built-in-skills#get-a-distinctive-design), asks these for an open-ended landing page or site.
@@ -92,17 +108,17 @@ When the agent asks you to choose a look, its questions open one at a time [abov
 | The question asks about | Each option shows |
 | --- | --- |
 | Typography | Its pair of fonts, each line set in its own font: "Title - Cormorant Garamond" in Cormorant Garamond, then "Body - Karla" in Karla, followed by the option's note. "(Recommended)" stays in Alpha's own font. |
-| A palette | Its colours as small round swatches, where the option lists colour codes. |
+| A palette, or any other colour | Its colours as small round swatches, where the option's note lists colour codes such as `#1A54F0`: a row of swatches when the codes come first, or a dot in place of each code inside the text. In every other question, a code such as `#522` stays as text. |
 
 A font that can't be loaded shows in Alpha's own font, with its name still there. Once you answer, the card in the transcript lists the pair you picked as plain text.
 
 <Frame caption="Each font pair is set in its own fonts; (Recommended) stays in Alpha's font.">
-  <img width="552" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/chat/question-dock-typography.webp" alt="The question dock asking Which pair of fonts should the page use?, 2 of 3, with four options each set in its own typefaces: Title - Cormorant Garamond (Recommended) over Body - Karla · elegant and coastal; Title - DM Serif Display over Body - Fira Sans; Title - Lora over Body - Nunito Sans; Title - Space Grotesk over Body - DM Sans; then Something else, 1 of 3 answered and Skip." />
+  <img width="552" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/question-dock-typography.webp" alt="The question dock asking Which pair of fonts should the page use?, 2 of 3, with four options each set in its own typefaces: Title - Cormorant Garamond (Recommended) over Body - Karla · elegant and coastal; Title - DM Serif Display over Body - Fira Sans; Title - Lora over Body - Nunito Sans; Title - Space Grotesk over Body - DM Sans; then Something else, 1 of 3 answered and Skip." />
 </Frame>
 
 ## Read formulas in a reply
 
-TeX in a reply or in the agent's reasoning draws as typeset math, inline or centred on its own line. Codex's `\(…\)` and `\[…\]` and Claude Code's `$…$` and `$$…$$` draw the same.
+The agent writes formulas, equations and derivations as typeset math, without being asked: inline in a sentence, or centred on a line of their own. TeX in a reply or in the agent's reasoning draws this way. Codex's `\(…\)` and `\[…\]` and Claude Code's `$…$` and `$$…$$` draw the same.
 
 ```text
 Explain gradient descent for linear regression, with the math.
@@ -110,16 +126,14 @@ Explain gradient descent for linear regression, with the math.
 
 Prices survive next to formulas: `$5 and $10`, `$HOME/$USER` and `($$)` stay as written. A formula shows as source until it is closed, and one wider than the chat scrolls sideways.
 
-{/* screenshot to capture: /images/chat/chat-math.png — Inline formulas sit in the sentence. Display formulas get a centred line of their own. */}
-
-Diagrams draw the same way. A ` ```mermaid ` block in a reply draws as a diagram once the block is complete, under a header whose **Copy** gives the Mermaid text. Ask for one by name, such as "explain the booking flow with a Mermaid diagram". [Read diagrams in a reply](/chat/transcript#read-diagrams-in-a-reply) covers zooming in.
+Diagrams draw the same way. When a reply explains a flow, the messages passed between parts of a system or the states something moves through, the agent adds a Mermaid diagram on its own. It draws once the block is complete, under a header whose **Copy** gives the Mermaid text. To get one for anything else, ask for it by name, such as "explain the booking flow with a Mermaid diagram". [Read diagrams in a reply](/chat/transcript#read-diagrams-in-a-reply) covers zooming in.
 
 ## What are the limits?
 
 | Limit | What it means for you |
 | --- | --- |
-| State isn't kept across a reload | Slider settings, form values, ticks, timers and quiz progress reset. What a click already sent stays in your message. |
-| No live data | A block shows the figures the agent had when it wrote. Ask again for fresh ones. |
+| State isn't kept across a reload | Slider settings, form values, ticks, timers, quiz progress and anything you did in a canvas reset. What a click already sent stays in your message. |
+| No live data | A block shows the figures the agent had when it wrote. Ask again for fresh ones. A canvas can't reach the internet at all. |
 | Map lines are straight | Lines join the stops directly, not along roads. Pins are only as exact as the coordinates the agent found. |
 | Photos need the internet | With no network on the session's machine, or no good match, the agent draws without them. |
 | A block that fails shows its code | You see its source as a code block, so the answer is never blank. A formula that can't be parsed shows in red. |

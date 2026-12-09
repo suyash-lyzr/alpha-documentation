@@ -4,12 +4,12 @@ sidebarTitle: "Home screen"
 description: "Where every session begins: one composer, the settings for the next session, and suggestions to start from."
 ---
 
-import { reposMax } from '/snippets/limits.mdx';
+import { reposMax, sizeSmall, sizeMedium, sizeLarge } from '/snippets/limits.mdx';
 
 The home screen is where you set up a session before it exists. Nothing runs behind it yet, and no machine has started. Your first prompt creates the session and starts its machine, and [What happens when you start a session](/sessions/start-a-session) follows it from there. To go back to work you already started, find it in the [sidebar](/sessions/organize).
 
-<Frame caption="The home screen: a greeting, one composer, and seven ways to start.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/home-screen.webp" alt="The Alpha home screen in the light theme, with the sidebar collapsed to a menu button at the top left and a moon button for dark mode at the top right. In the centre, the orange sail mark sits before the greeting Weekend build? The best ones usually are., above the empty composer with the placeholder Describe what to build — / for commands, @ for files…. Its bottom row shows the + button, the model chip reading GPT-6.1-Sol, the effort chip reading xhigh, the Build chip and the round send button. Below the composer are seven chips: Apps, Agents, Decks & docs, Images & video, Data, Automations and Research, over a sky that warms to orange at the bottom edge." />
+<Frame caption="The home screen: a greeting, one composer, and two ways to start under it.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sessions/home-screen.webp" alt="The Alpha home screen in the light theme, with the sidebar collapsed to a menu button at the top left and a moon button for dark mode at the top right. In the centre, the orange sail mark sits before the greeting Weekend build? The best ones usually are., above the empty composer with the placeholder Describe what to build — / for commands, @ for files…. Its bottom row shows the + button, the model chip reading GPT-6.2-Sol · Extra high, the Auto chip and the round send button. Below the composer, at its left, are two quiet buttons, Start from GitHub with the GitHub mark and Suggestions with a lightbulb and a chevron, over a sky that warms to orange at the bottom edge." />
 </Frame>
 
 ## Open the home screen
@@ -21,41 +21,47 @@ Alpha opens on the home screen. To come back to it from a session, do one of the
 | **New session** | The first row of the sidebar |
 | The Alpha logo | The top of the sidebar (tooltip "Home") |
 | <kbd>⌘</kbd><kbd>⇧</kbd><kbd>O</kbd> | Anywhere in Alpha. Use Ctrl instead of ⌘ on Windows and Linux. |
+| **Start a session: "…"** in [search](/sessions/organize#search-every-session) | Type some words in the search palette and pick this row. The home screen opens with your words in the composer, ready to edit and send. |
 
 Opening the home screen creates nothing, so you can leave it again without a stray empty session in your list. The composer has focus from the start.
 
 ## Set up the next session
 
-The composer's bottom row sets up the session your next prompt will start. On the left are the **+** menu, the model chip and the effort chip. On the right, before Send, are the **Build** or **Plan** chip and the microphone.
+The composer's bottom row sets up the session your next prompt will start. On the left are the **+** menu and the model chip, which also shows the effort. On the right, before Send, are the **Auto** or **Plan** chip and the microphone.
 
-<Frame caption="The model and effort on the left; the mode on the right, beside Send.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/home-composer-chips.webp" alt="A close crop of the home composer's bottom row. On the left: the + button, the model chip with the OpenAI mark reading GPT-6.1-Sol, and the effort chip with a gauge icon reading xhigh. On the right: the Build chip with a chevron and a dimmed round send button with an up arrow." />
+<Frame caption="The model and its effort on the left; the mode on the right, beside Send.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sessions/home-composer-chips.webp" alt="A close crop of the home composer's bottom row. On the left: the + button and the model chip with the OpenAI mark reading GPT-6.2-Sol · Extra high and a chevron. On the right: the Auto chip with a chevron and a dimmed round send button with an up arrow." />
 </Frame>
 
 <Frame caption="The + menu holds what the next session starts with.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/home-plus-menu.webp" alt="A crop of the home composer with its + menu open below the + button, which now shows an ×. The menu lists Add files; Machine, with blank at the right; GitHub repos; Skills; and Secret set, with none and a chevron at the right." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sessions/home-plus-menu.webp" alt="A crop of the home composer with its + menu open below the + button, which now shows an ×. The menu lists Add files; Machine, with blank at the right; Sandbox size, with Medium and a chevron at the right; Skills; and Secret set, with none and a chevron at the right." />
 </Frame>
 
 | Control | Sets | Remembered for later sessions? |
 | --- | --- | --- |
-| **+** | Files, the machine, repositories, a skill or a secret set for the session. See the next table. | See the next table |
-| Model chip | The model, named on the chip after the agent's mark, such as **Opus 5.5**. Its popover lists each model with a short tag, such as "fastest", and a check on the one in use. When your Alpha offers both agents, a **Codex** / **Claude Code** switch sits at the top of the popover. The session keeps its agent for life, and switching resets the model and effort to the new agent's defaults. | Yes, in this browser |
-| Effort chip | The reasoning effort, such as **xhigh**. Its **Reasoning effort** popover lists every effort the agent offers. Efforts the chosen model doesn't offer are dimmed. The chip hides when the model has no effort levels. | Yes, in this browser |
-| **Build** / **Plan** | **Build** ("Makes changes directly") or **Plan** ("Asks, then proposes a plan", see [Plan mode](/chat/plan-mode)). The chip shows the one in force. <kbd>⇧</kbd><kbd>Tab</kbd> switches it from the composer. | Yes, in this browser |
+| **+** | Files, the machine and its size, a skill or a secret set for the session. See the next table. | See the next table |
+| Model chip | The model and its reasoning effort, named on the chip after the agent's mark, such as "Opus 5.5 · Medium". Its popover lists each model with a short tag, such as "everyday", and a check on the one in use. Its **Effort** row, at the bottom, opens the list of efforts, with the model's own marked "Recommended" and efforts the model doesn't offer dimmed. A model with no effort levels has no **Effort** row. When your Alpha offers both agents, a **Codex** / **Claude Code** switch sits at the top of the popover. The session keeps its agent for life, and switching resets the model and effort to the new agent's defaults. | Yes, in this browser |
+| **Auto** / **Plan** | **Auto** ("Alpha decides and builds right away") or **Plan** ("Creates a plan before making changes", see [Plan mode](/chat/plan-mode)). The chip shows the one in force. <kbd>⇧</kbd><kbd>Tab</kbd> switches it from the composer. | Yes, in this browser |
 
-The **+** menu ("Add files, a machine, repos, a skill or a secret set") holds everything else the session starts with.
+The **+** menu ("Add files, a machine, a skill or a secret set") holds everything else the session starts with.
 
 | Item | What it does | Remembered for later sessions? |
 | --- | --- | --- |
-| **Add files** | Opens your file picker. You can also drop files onto the composer. Files wait in the browser until the session exists, then upload to `uploads/` in its workspace. | No |
-| **Machine** | Shows **blank** or the setup you picked. Opens the **Setup** popover: **Blank machine** (marked **default**), then your [setups](/sessions/setups) and the ones shared with you. A setup marked **building** or **not built** can't be picked yet. **Manage setups →** opens the **Setups** page. | No. Every new session starts on the blank machine until you pick a setup. |
-| **GitHub repos** | Shows how many you've staged. Opens the **Repositories** popover: GitHub repositories to clone before the agent starts, each with an optional branch. The limit is [{reposMax}](/reference/limits), and a setup's repositories count toward it. | No |
+| **Add files** | Opens your file picker. You can also drop files onto the composer. Files wait in the browser until the session exists, then upload to `uploads/` in its workspace. While they upload, the start shows "Uploading 1 file…" (or "Uploading 2 files…") with how much has gone up, such as "35%". | No |
+| **Machine** | Shows **blank** or the setup you picked. Opens the **Setup** popover: **Blank machine** (marked **default**), then your [setups](/sessions/setups) and the ones shared with you. A built setup shows the size it was built on, such as "Medium". A setup marked **building** or **not built** can't be picked yet. **Manage setups →** opens the **Setups** page. | No. Every new session starts on the blank machine until you pick a setup. |
+| **Sandbox size** | Shows the size the session will get, such as **Medium**. Its submenu lists **Default**, with your default size beside it, then each size your Alpha offers with its processors and memory, such as "2 vCPU / 8 GB". Hidden while a setup is picked, because a session from a setup runs at the setup's size. See [Choose a size](/sessions/machines#choose-a-size). | No. Every new session starts at your default size until you pick another. |
 | **Skills** | Opens the composer's skill list, as typing `$` does in a Codex draft or `/` in a Claude Code draft. | Not a setting |
 | **Secret set** | Shows **none** or the set you picked. Its submenu lists **None** and your own [secret sets](/secrets#secret-sets), with "N required" beside a set that's missing values, then **Create a secret set**. | No |
 
-A machine, repositories or a secret set you pick sit in a tray tucked under the composer, one chip each. Rest the pointer on a chip to read what it does, such as "The machine this session starts on" or "Cloned into the session's workspace before the agent starts". Click a chip to open its picker again, or its **×** to take it off.
+Under the composer, two quiet buttons sit on the left: **Start from GitHub**, which opens the **Repositories** popover, and **Suggestions**, which shows the [suggestion chips](#start-from-a-suggestion). In the **Repositories** popover you stage GitHub repositories to clone before the agent starts, each with an optional branch. The limit is [{reposMax}](/reference/limits), and a setup's repositories count toward it.
 
-The machine, repositories and secret set are deliberately not remembered, so something you picked for one task can't end up in an unrelated session later. If you connect GitHub from the **Repositories** popover, Alpha takes you to github.com and back, and your typed prompt, staged repos and name are all still there. [Connect GitHub and add repositories](/github/connect) covers the popover in full. [Choose the agent and model](/chat/agents-and-models) explains the models and efforts.
+A setup, repositories or a secret set you pick sit in a tray tucked under the composer, one chip each, in place of the two buttons. The setup's chip names the setup and its size, such as "Harbor app · Medium". Rest the pointer on a chip to read what it does, such as "The machine this session starts on" or "Cloned into the session's workspace before the agent starts". Click a chip to open its picker again, or its **×** to take it off. Until you stage a repository, the tray ends with **Add a GitHub repo**.
+
+<Frame caption="A picked setup sits in the tray under the composer, with its size.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sessions/home-setup-tray.webp" alt="The empty home composer with the model chip GPT-6.2-Sol · Extra high and Auto. Tucked under it, a tray holds the chip harbor dev · Medium with a machine icon and an x, then Add a GitHub repo with the GitHub mark." />
+</Frame>
+
+The machine, its size, repositories and secret set are deliberately not remembered, so something you picked for one task can't end up in an unrelated session later. If you connect GitHub from the **Repositories** popover, Alpha takes you to github.com and back, and your typed prompt, staged repos and name are all still there. [Connect GitHub and add repositories](/github/connect) covers the popover in full. [Choose the agent and model](/chat/agents-and-models) explains the models and efforts.
 
 There's no permissions chip. Every new session runs with full access inside its own machine. The agent installs packages and runs commands without asking, and nothing it does reaches your other sessions. If you type `/permissions`, Alpha answers in a banner: "/permissions isn't offered — every session runs with full access."
 
@@ -63,16 +69,32 @@ There's no permissions chip. Every new session runs with full access inside its 
 If the model popover has no **Codex** / **Claude Code** switch, or you don't see the microphone, your Alpha isn't set up to offer both agents or voice input. Without the switch, sessions run the one agent your Alpha provides.
 </Note>
 
+### Choose the machine's size
+
+Each new session runs on a machine of one size, picked before it starts. Open **+** → **Sandbox size** and pick one. **Default** gives the session your account's default size. Your Alpha lists only the sizes it offers.
+
+| Size | What the machine gets |
+| --- | --- |
+| Small | {sizeSmall} |
+| Medium | {sizeMedium} |
+| Large | {sizeLarge} |
+
+<Frame caption="Sandbox size lists Default, then each size with its processors and memory.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sessions/home-size-menu.webp" alt="The home composer with its + menu open under the + button, which now shows an x. The menu lists Add files; Machine, with blank and a chevron; Sandbox size, highlighted, with Medium and a chevron; Skills; and Secret set, with none. Beside it the Sandbox size submenu lists Default with Medium and a check mark, then Small 1 vCPU / 4 GB, Medium 2 vCPU / 8 GB and Large 4 vCPU / 16 GB. The composer above shows the placeholder Describe what to build — / for commands, @ for files…, the model chip GPT-6.2-Sol · Extra high and Auto." />
+</Frame>
+
+A session keeps its size for life. A session from a [setup](/sessions/setups) runs at the setup's size, so the **Sandbox size** row hides once you pick one. [Choose a size](/sessions/machines#choose-a-size) covers the sizes, your default and what each one suits.
+
 ## Switch between light and dark
 
 The button at the top right of the home screen switches Alpha between its light and dark themes. Its tooltip names the theme it switches to: "Light mode" or "Dark mode". The **Theme** setting under **Account menu → Settings → General** also offers **System**, which follows your computer's light or dark mode and is the default. The choice is kept on this device only. See [Your account and settings](/account/your-account#change-your-settings).
 
 ## Start from a suggestion
 
-The seven chips under the composer are starting points: **Apps**, **Agents**, **Decks & docs**, **Images & video**, **Data**, **Automations** and **Research**. Click one and its list opens over the row, so the page doesn't move. Each row is a short line such as "Take bookings for my small business" or "Get a morning digest of AI news".
+Click **Suggestions** under the composer to show seven chips of starting points: **Apps**, **Agents**, **Decks & docs**, **Images & video**, **Data**, **Automations** and **Research**. Click **Suggestions** again to hide them. Click a chip and its list opens over the row, so the page doesn't move. The buttons and chips step aside once you pick a setup, a repository or a secret set. Each row is a short line such as "Take bookings for my small business" or "Get a morning digest of AI news".
 
 <Frame caption="The Apps list opens where the chip row was.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/home-suggestions-open.webp" alt="The home screen with the empty composer and, below it in place of the suggestion chips, the Apps panel open, with the Apps icon and title in its header and a close X on the right. Its rows read: Build a portfolio site and publish it live, highlighted with a chevron; Track habits with streaks and reminders; Take bookings for my small business; Manage my team's time-off requests; Run an online store with Stripe checkout; Make a neon snake game for the browser." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sessions/home-suggestions-open.webp" alt="The home screen with the empty composer and, below it in place of the suggestion chips, the Apps panel open, with the Apps icon and title in its header and a close X on the right. Its rows read: Build a portfolio site and publish it live, highlighted with a chevron; Track habits with streaks and reminders; Take bookings for my small business; Manage my team's time-off requests; Run an online store with checkout; Make a neon snake game for the browser." />
 </Frame>
 
 | You do | What happens |
@@ -84,22 +106,22 @@ The seven chips under the composer are starting points: **Apps**, **Agents**, **
 
 A suggestion is a first draft. Edit it to match your project before you send it, for example by naming your sailing school and its class types.
 
-On a phone or tablet, the seven chips become one **Need ideas?** button. It opens an **Ideas** sheet with the same categories, and tapping a suggestion closes the sheet with its full prompt in the composer. See [Phones and tablets](/account/phones-and-tablets).
+On a phone or tablet, **Suggestions** opens an **Ideas** sheet with the same categories, and tapping a suggestion closes the sheet with its full prompt in the composer. See [Phones and tablets](/account/phones-and-tablets).
 
 ## Use commands before the session exists
 
 Type `/` in the home composer to open the same command palette you get inside a session. Here it acts on the session about to start. Most commands change a chip or open its popover. A few start the session at once, with the command as its first message.
 
 <Frame caption="The palette on the home screen acts on the next session.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/home-slash-palette.webp" alt="The home composer with a single slash typed and the command palette open above it. Each row shows an icon, the command and a description: /model, choose what model and reasoning effort to use; /skills, list skills the agent can use ($name mentions them); /review, review my current changes and find issues; /rename, rename this session; /new, start a new session; /delete, permanently delete this session; /fork, fork this session, with a description saying it copies the machine, files and conversation; /init, create an AGENTS.md file with instructions for the agent; /compact, summarize conversation to prevent hitting the context limit. The /model row is highlighted. The footer reads ↑↓ navigate, ↵ select, esc dismiss and, at the right, commands. The send button below is lit." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sessions/home-slash-palette.webp" alt="The home composer with a single slash typed and the command palette open above it. Each row shows an icon, the command and a description: /model, choose what model and reasoning effort to use; /skills, list skills the agent can use ($name mentions them); /review, review my current changes and find issues; /rename, rename this session; /new, start a new session; /delete, permanently delete this session; /fork, fork this session, with a description saying it copies the machine, files and conversation; /init, create an AGENTS.md file with instructions for the agent; /compact, summarize conversation to prevent hitting the context limit. The /model row is highlighted. The footer reads ↑↓ navigate, ↵ select, esc dismiss and, at the right, commands. The send button below is lit." />
 </Frame>
 
 | Command | On the home screen | Starts the session? |
 | --- | --- | --- |
 | `/harness`, `/harness codex`, `/harness claude` | Bare, opens the model chip's popover, with the **Codex** / **Claude Code** switch at its top. With a name, switches the agent. Listed only when your Alpha offers both agents. | No |
 | `/model` | Opens the model chip's popover. In a Claude Code draft, `/model <name>` sets the model directly. | No |
-| `/effort <level>` | Claude Code drafts only. Sets the effort: `low`, `medium`, `high`, `xhigh`, `max` or `ultracode`. `/effort auto` goes back to the model's own. Bare `/effort` opens the model chip's popover; to pick an effort from a list, use the effort chip. | No |
-| `/plan`, `/plan on`, `/plan off` | Switches plan mode: bare `/plan` turns it on if it's off and off if it's on. The chip shows **Plan** or **Build**. | No |
+| `/effort <level>` | Claude Code drafts only. Sets the effort: `low`, `medium`, `high`, `xhigh`, `max` or `ultracode`. `/effort auto` goes back to the model's own. Bare `/effort` opens the model chip's popover, whose **Effort** row lists the efforts. | No |
+| `/plan`, `/plan on`, `/plan off` | Switches plan mode: bare `/plan` turns it on if it's off and off if it's on. The chip shows **Plan** or **Auto**. | No |
 | `/plan <task>` | Opens the session in plan mode, with the task as its first message | Yes |
 | `/rename <name>` | Names the session up front, up to 80 characters, and adds a name chip. Bare `/rename` opens **Name the session**. | No |
 | `/init` | The agent writes `AGENTS.md` (Codex) or `CLAUDE.md` (Claude Code), the instructions file for your project | Yes |
@@ -107,7 +129,7 @@ Type `/` in the home composer to open the same command palette you get inside a 
 | `/status` | Shows the **Next session** card | No |
 | `/skills`, `/mcp` | Cards listing the skills and MCP servers every new session gets | No |
 | `/usage`, `/integrations` | Open the Usage page or Integrations | No |
-| `/new` | Clears the composer, including attached files, and takes off the machine, repositories, secret set and name you picked. The remembered agent, model, effort and mode stay. | No |
+| `/new` | Clears the composer, including attached files, and takes off the machine, size, repositories, secret set and name you picked. The remembered agent, model, effort and mode stay. | No |
 
 With a repository staged, `/review against main` or `/init` is a complete first message. You don't need a prompt as well. In a Claude Code draft, Claude Code's own commands and your skills also start the session at once.
 
@@ -116,6 +138,7 @@ Commands that need a running session say so instead of doing anything:
 | Command | Alpha says |
 | --- | --- |
 | `/fork` | "Nothing to fork yet — this session begins with your first prompt." |
+| `/btw` | "/btw isn't available in Alpha yet." [Side chats](/chat/side-chats) open beside a running session. |
 | `/compact` | "Nothing to compact yet — the conversation begins with your first prompt." |
 | `/diff` | "No workspace yet — the machine starts with your first prompt." |
 | `/agents` (Claude Code drafts) | "The sub-agents are listed once the session's agent has started — run /agents there." |
@@ -126,8 +149,6 @@ Not sure what the next session will start with? Type `/status` before you send.
 </Tip>
 
 The **Next session** card lists **Name**, **Agent**, **Model**, **Permissions**, **Mode**, **Setup**, **Repos**, **Files**, **GitHub**, **Integrations** and **Secrets**. The **Agent** row appears only when your Alpha offers both agents. Its footer reads "The session your next prompt starts. Nothing is running yet; token usage appears once it is." Each card closes with the **×** in its corner. Every command is listed in [Slash commands](/reference/slash-commands).
-
-{/* screenshot to capture: /images/sessions/home-status-card.png — /status shows what your next prompt will start, before anything runs. */}
 
 ## Mention files and skills before the session exists
 
@@ -166,7 +187,7 @@ Anything you send from the composer lands in the session's transcript, keys incl
     The status lines while it starts, how the session gets its name, and what to do if the first send fails.
   </Card>
   <Card title="Setups: ready-made machines" icon="server" href="/sessions/setups">
-    Save a machine with your repositories cloned and installed, then pick it from **+ → Machine**.
+    Save a machine with your repositories cloned and installed, at the size you choose, then pick it from **+ → Machine**.
   </Card>
   <Card title="Choose the agent and model" icon="robot" href="/chat/agents-and-models">
     How Codex and Claude Code differ, what each effort costs, and when ultracode is worth it.

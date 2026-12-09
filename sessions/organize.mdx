@@ -1,32 +1,35 @@
 ---
 title: "Find and organize sessions"
 sidebarTitle: "Sidebar and search"
-description: "Pin, group, filter and search your sessions, and read their status at a glance."
+description: "Pin, group and drag your sessions, search your sessions, artifacts, routines and published apps, and read each session's status at a glance."
 ---
 
 The sidebar lists every session you own and every session shared with you. Each row also shows whether the agent is working or waiting for you. To start a new session, go to the [home screen](/sessions/home-screen). To copy a session or remove it for good, see [Fork or delete a session](/sessions/fork-and-delete).
 
 <Frame caption="The sidebar: Alpha’s pages at the top, then your sessions.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/sessions/sidebar-overview.webp" alt="The open sidebar. Under the Alpha logo and the hide-sidebar button: New session with ⌃ ⇧ O, Search with ⌃ K, Published, Artifacts, Skills with 7, Routines and Integrations, highlighted. Below, SESSIONS 5 with the Filter, group and sort button, then TODAY with Harbor bookings, Harbor triage agent, Harbor Sailing Classes marked with an orange Needs your answer icon, Harbor waitlist plan and Harbor documents. Your account sits at the bottom." />
+  <img width="261" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sessions/sidebar-overview.webp" alt="The open sidebar. At the top, the sidebar button and the Alpha logo. Then the rows New session, Search, Artifacts, Skills with the count 8, Routines and Integrations. Below a line, the SESSIONS heading with its filter button, and under OLDER the sessions Harbor Sailing Classes, Harbor booking agent, Harbor bookings, Harbor Sailing Classes, Harbor triage agent, Harbor waitlist plan and Harbor documents." />
 </Frame>
 
 ## Find your way around the sidebar
 
-The rows at the top open Alpha's pages. A count appears beside a row only when it is above zero.
+The **Alpha** logo at the top opens the [home screen](/sessions/home-screen). Under it, the rows open Alpha's pages. A count appears beside a row only when it is above zero.
 
 | Row | What it opens | The count shows |
 | --- | --- | --- |
 | **New session** | The [home screen](/sessions/home-screen), where your next prompt starts a session | |
-| **Search** | [Session search](#search-every-session) | |
-| **Published** | Every app published from your sessions ([Monitor and troubleshoot production](/publish/monitor)) | Published apps across your sessions |
+| **Search** | [Search](#search-every-session) across your sessions, artifacts, routines and published apps | |
 | **Artifacts** | The [Artifacts](/artifacts) page: files you kept from your sessions, and the ones shared with you | |
 | **Skills** | The [Skills](/skills/overview) page | Skills that are on |
 | **Routines** | Every [routine](/routines) on your account | |
 | **Integrations** | The [Integrations](/integrations/overview) page | Connected services and MCP servers |
 
-Below them, the list runs in this order: **Pinned**, then **Sessions** (your groups, **Ungrouped**, then the day groups), then **Shared with you**. The day groups are **Today**, **Yesterday**, a date for each earlier day of the past week, and **Older**. Your account menu sits at the bottom; [Your account and settings](/account/your-account) covers it.
+**Published**, **Domains**, **Secrets** and **Setups** sit in the account menu at the bottom of the sidebar. [Your account and settings](/account/your-account#find-everything-in-the-account-menu) covers it.
 
-Press <kbd>⌘</kbd><kbd>B</kbd> (Ctrl on Windows and Linux) to keep the sidebar open or hide it. The button at its top right does the same. While it's hidden, rest the pointer on the window's left edge and the sidebar slides in over the page. It closes when the pointer leaves it, or when you press <kbd>Esc</kbd> while using it from the keyboard. Peeking needs a pointer, so it doesn't work on touch screens.
+Below a line, the list runs in this order: **Shared with you**, then **Pinned**, then **Sessions**, with your groups first and the rest by day. The day groups are **Today**, **Yesterday**, a date for each earlier day of the past week, and **Older**.
+
+Press <kbd>⌘</kbd><kbd>B</kbd> (Ctrl on Windows and Linux) to keep the sidebar open or hide it. The button at the top left of the window does the same: its tooltip reads "Collapse sidebar · ⌘B" while the sidebar is open and "Show sidebar · ⌘B" while it's hidden. The button stays in the same place either way. While the sidebar is hidden, rest the pointer on that button or on the window's left edge, and the sidebar slides in over the page. It closes when the pointer leaves it, or when you press <kbd>Esc</kbd> while using it from the keyboard. Peeking needs a pointer, so it doesn't work on touch screens.
+
+To make the sidebar wider or narrower, drag its right edge while it's kept open ("Drag to resize · double-click to reset"). It runs from 240 to 400 pixels wide, and a double-click puts it back to the narrowest. Each browser keeps its own width. On a narrow screen the sidebar opens over the page, and it can't be resized there.
 
 Click a row to open the session. To open it in a new browser tab, <kbd>⌘</kbd>-click (Ctrl-click), <kbd>Shift</kbd>-click or middle-click it. **New session** and the page rows at the top open in a new tab the same way.
 
@@ -42,8 +45,6 @@ A row shows the session's title and, when something is happening, a mark beside 
 | Pulsing green clock ("Routine running now") | The routine is running now. | Open the session to watch it. |
 | Pale green clock ("Routine paused" or "Routine chat — nothing scheduled yet") | A routine session with nothing scheduled. | Resume or schedule it from [Routines](/routines). |
 
-{/* screenshot to capture: /images/sessions/sidebar-row-states.png — Three rows: the agent working, the agent waiting on you, and a scheduled routine. */}
-
 ### Rest on a row to see more
 
 Rest the pointer on a row for a little over half a second and a card opens beside it. It shows the prompt the session started with, up to 14 lines of it, because the title is only a short name for it. Under the prompt, the card shows the state of the session's machine. [Sleep, wake and reset](/sessions/machines) explains each state.
@@ -55,28 +56,37 @@ Rest the pointer on a row for a little over half a second and a card opens besid
 | "Machine asleep · wakes when you open it" | Nothing is lost. Opening the session wakes it. |
 | "No machine yet" | The session has no machine right now. One starts with your next message. |
 
-{/* screenshot to capture: /images/sessions/sidebar-hover-card.png — The hover card shows the first prompt in full, and whether the machine is awake. */}
-
 ## Pin, rename and group sessions
 
 Hover a row and click **⋯** ("Session actions") to open its menu. Only sessions you own have one.
 
 | Item | What it does |
 | --- | --- |
-| **Pin** / **Unpin** | Moves the session to **Pinned**, at the top. Pinned sessions follow the list's sort order. |
+| **Pin** / **Unpin** | Moves the session to **Pinned**, near the top. Pinned sessions follow the list's sort order. |
 | **Rename** | Opens **Rename session**. Type up to 80 characters and press **Save** or <kbd>Enter</kbd>. You can also type `/rename` in the session's composer. |
+| **Fork** | Copies the session into a new one of your own. See [Fork or delete a session](/sessions/fork-and-delete). |
 | **Move to group** | Lists your groups A to Z, with a check on the current one. **New group…** opens **New group**: name it (up to 40 characters) and press **Create group**. **Remove from group** appears when the session is in one. |
-| **Delete** | Deletes the session and its machine. See [Fork or delete a session](/sessions/fork-and-delete). |
-
-{/* screenshot to capture: /images/sessions/sidebar-session-menu.png — Move to group lists your groups, with New group… underneath. */}
+| **Delete** | Asks first, then deletes the session and its machine. See [Fork or delete a session](/sessions/fork-and-delete). |
 
 <Warning>
-**Delete** in this menu doesn't ask first. The session goes, and its machine and files go with it. There is no undo.
+**Delete** opens **Delete session?**, for example "“Harbor bookings” will be deleted. This cannot be undone. The session's sandbox and its files are deleted with it." Press **Delete** and the session, its machine and its files go. There is no undo. **Cancel** keeps it.
 </Warning>
 
-A group is a shared name on its sessions, so it exists only while it holds at least one. Moving the last session out removes the group. With **Group by** set to **Custom groups**, each group gets its own section above **Ungrouped**. Click its name to fold it; the open session stays visible. A pinned session shows under **Pinned** only, not in its group. A [fork](/sessions/fork-and-delete) starts ungrouped.
+A group is a shared name on its sessions, so it exists only while it holds at least one. Moving the last session out removes the group. With **Group by** set to **Custom groups**, each group gets its own section, above the sessions that aren't in one. Click its name to fold it; the open session stays visible. A pinned session shows under **Pinned** only, not in its group. A [fork](/sessions/fork-and-delete) starts ungrouped.
 
 Right-click a group's name for **Rename group** or **Delete group**. Deleting asks first, in **Delete group?**, for example "“Harbor” will be removed. The 3 sessions in it will no longer be grouped." The sessions stay. Only the grouping goes.
+
+### Drag sessions between Pinned and groups
+
+Drag a session's row and drop it where you want it. While you drag, every place that can take it gets a dashed outline, and the one under the pointer fills in.
+
+| Drop it on | What happens |
+| --- | --- |
+| **Pinned** | The session is pinned. With nothing pinned yet, a **Pinned** area appears while you drag, reading "Drop here to pin". |
+| A group | The session moves into that group, and is unpinned if it was pinned. Groups take drops only with **Group by** set to **Custom groups**. |
+| The sessions below the groups | The session is unpinned and, with **Custom groups**, leaves its group. With no ungrouped sessions, the spot reads "Drop here to ungroup". |
+
+You can drag from the sidebar while it peeks, too: it stays open until you drop. Sessions shared with you can't be dragged.
 
 ## Filter, group and sort the list
 
@@ -91,8 +101,6 @@ Click the filter icon beside the **Sessions** heading ("Filter, group and sort")
 
 If the filters hide everything, the list says "No sessions match this view."
 
-{/* screenshot to capture: /images/sessions/sidebar-view-menu.png — The view menu with Group by open. The dot on the icon shows the view is no longer the default. */}
-
 A session is unread when a turn started or ended since you last had it open in this browser. Opening it marks it read. Unread is tracked per browser, so reading a session on your laptop doesn't mark it read on another device. A browser you've never used starts with nothing unread.
 
 ## What follows you to another device?
@@ -103,36 +111,53 @@ Some of the sidebar's state is saved on your account, and some only in the brows
 | --- | --- |
 | Pins | Unread marks |
 | Groups and which sessions are in them | Folded groups and the folded **Pinned** section |
-| The view: **Type**, **Last activity**, **Group by**, **Sort by** | |
+| The view: **Type**, **Last activity**, **Group by**, **Sort by** | The sidebar's width |
 | Session names | |
 
 If sessions you pinned a while ago no longer show under **Pinned**, pin them again.
 
 ## Search every session
 
-Click **Search** in the sidebar, or press <kbd>⌘</kbd><kbd>K</kbd>, to open the search box. Press it again to close it. With the field empty, the box lists your sessions, newest first, then the ones shared with you. Type and the results come in two passes. Title matches show at once, with the matched letters underlined. Matches inside messages follow shortly after you stop typing. Each shows its session, when it was last active and a quote of the matching message.
+Click **Search** in the sidebar, or press <kbd>⌘</kbd><kbd>K</kbd> (Ctrl on Windows and Linux), to open the search box. Press it again, or <kbd>Esc</kbd>, to close it. Search covers your sessions, your artifacts, your routines and your published apps, with a tab for each.
 
-Move through the results with <kbd>↑</kbd> and <kbd>↓</kbd>, press <kbd>Enter</kbd> to open one, and <kbd>Esc</kbd> to close. Inside the [Shell](/workspace/shell) terminal the shortcut belongs to the shell, and in the code editor it belongs to the editor, so use the **Search** row there.
+| Tab | What it lists |
+| --- | --- |
+| **All** | Everything below. With the field empty, it shows your five most recent items under **Recent**, then **Actions**. |
+| **Sessions** | Your sessions and the ones shared with you, which show an eye and the owner's name |
+| **Artifacts** | Your [artifacts](/artifacts) and the ones shared with you, with their kind and when they changed |
+| **Routines** | Your [routines](/routines), with their timetable |
+| **Published** | Your published apps by their address, marked **Live**, **Publishing**, **Failed** or **Removing** |
 
-{/* screenshot to capture: /images/sessions/search-dialog-results.png — A title match comes first, then content matches with a quote from the message. */}
+Each tab shows how many items match. Type, and the results come in two passes. Title matches show at once, with the matched letters underlined. Matches inside your sessions' messages follow shortly after you stop typing, with a quote of the matching message under the title. While they load, an empty list reads "Searching…", then "Nothing matched." if nothing did.
+
+**Actions** under **All** offers **New session**, **New routine** and **Connect an integration**. Once you type, it starts with **Start a session: “…”**, which opens the home screen with your text in the composer, ready to send.
+
+Move through the results with <kbd>↑</kbd> and <kbd>↓</kbd>, and press <kbd>Enter</kbd> to open one. A session opens in place, an artifact opens on its page, a routine opens the **Routines** page and a published app opens the **Published** page. Inside the [Shell](/workspace/shell) terminal the shortcut belongs to the shell, and in the code editor it belongs to the editor, so use the **Search** row there.
+
+When you have no sessions, artifacts or routines yet, the box shows **Get started** with **Start a new session**, three prompts to try under **Or try a prompt**, and **Explore Alpha**: cards for **Skills**, **Routines**, **Integrations** and **Alpha docs**.
+
+What search covers:
 
 | Searched | Not searched |
 | --- | --- |
-| Titles of your sessions and of sessions shared with you | The messages of sessions shared with you |
-| Your messages and the agent's replies, in your own sessions | Commands, tool calls and their output |
-| Parts of paths, emails and URLs, which punctuation splits into words | Files, routines and published apps |
-| The start of longer words, once you've typed 3 letters | Other forms of a word: "vendors" doesn't find "vendor" |
-| | Common English words such as "the" (unless they are all you typed), accent-free spellings of accented words, and words inside Chinese, Japanese or Korean text |
+| Titles of your sessions and of sessions shared with you, and the titles of your artifacts, the names of your routines and the addresses of your published apps | The messages of sessions shared with you |
+| Your messages and the agent's replies, in your own sessions | Commands, tool calls and their output, and what's inside files |
+| Parts of paths, emails and URLs, which punctuation splits into words | Other forms of a word: "vendors" doesn't find "vendor" |
+| The start of longer words, once you've typed 3 letters | Common English words such as "the" (unless they are all you typed), accent-free spellings of accented words, and words inside Chinese, Japanese or Korean text |
 
-Content matches come from at most 15 sessions, and nothing says when more matched. A session needs to match only one of your words, and the best matches come first, so the most distinctive word you remember works better than a long phrase. Secrets are masked in quotes.
+Message matches come from at most 15 sessions, and nothing says when more matched. A session needs to match only one of your words, and the best matches come first, so the most distinctive word you remember works better than a long phrase. Secrets are masked in quotes.
 
 <Tip>
 To point the agent at an earlier session, type `@session:` and a word in the composer. The list holds your own sessions, then sessions shared with you whose title holds the word. Pick a match and a link to that session goes into your message. See [Point the agent at another session](/chat/composer#point-the-agent-at-another-session).
 </Tip>
 
+<Frame caption="Search finds sessions, artifacts, routines and published apps, and can start a session from what you typed.">
+  <img width="576" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/sessions/search-dialog-results.webp" alt="The search dialog with harbor typed in the box. Tabs read All 8, Sessions 7, Artifacts 1, Routines 0 and Published 0, with All selected. The results list Harbor sessions, each with the start of its text and Session · 23 d ago, and the deck Harbor Sailing School — Summer Season marked Artifact · Deck. Under Actions: Start a session: “harbor”. The footer shows Navigate and Open." />
+</Frame>
+
 ## Sessions shared with you
 
-Sessions other people share with your account appear under **Shared with you**, with the owner's name under each title. They are view only. They have no **⋯** menu, so you can't pin, rename, group or delete them. Their hover card says who shared them, for example "Shared by Maya Chen · view only". When the owner's machine is asleep, it adds "Machine asleep · wakes when its owner is back". To share your own sessions, see [Share a session](/sharing).
+Sessions other people share with your account appear under **Shared with you**, at the top of the list, with the owner's name under each title. They are view only. They have no **⋯** menu and can't be dragged, so you can't pin, rename, group, fork or delete them from the sidebar. Their hover card says who shared them, for example "Shared by Maya Chen · view only". When the owner's machine is asleep, it adds "Machine asleep · wakes when its owner is back". To share your own sessions, see [Share a session](/sharing).
 
 You can also hand one to the agent in a session of your own: type `@session:` and a word from its title, and pick the row marked "Shared by" and the owner's name. The agent reads its messages with the owner's keys kept hidden. Your own session never appears under **Shared with you**, even when your email is on its list of viewers.
 

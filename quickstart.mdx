@@ -13,11 +13,9 @@ This guide walks you through one full pass of Alpha: describe an app, watch the 
 
 By the end of this guide you will have a booking page for a sailing school, live at its own `https://` address.
 
-{/* screenshot to capture: /images/get-started/quickstart-00-result.png — The finished Harbor booking app, published and open at its own address. */}
-
 ## Before you start
 
-- An Alpha account. Open <a href={appUrl}>{appUrl}</a> and sign in, or see [Your account](/account/your-account).
+- A Lyzr Account. Open <a href={appUrl}>{appUrl}</a> and sign in with Google or with your email and password, or create an account on the same screen. See [Sign in to Alpha](/account/your-account#sign-in-to-alpha).
 - Nothing to install. Every session gets its own machine in the cloud, so a browser is all you need.
 - No GitHub. This app lives in the session; you can [connect GitHub](/github/connect) later.
 
@@ -31,10 +29,10 @@ Keep API keys out of your messages. Anything you type in the composer lands in t
   <Step title="Sign in and open the home screen">
     After you sign in, Alpha opens on the [home screen](/sessions/home-screen): a greeting, the composer and a row of suggestion chips. There is no session yet. Your first message creates one.
 
-    Leave the composer's controls as they are. Along its bottom edge, **+** adds files, a machine, GitHub repos, a skill or a secret set, none of which this app needs; the model chip and the effort chip pick the model and how hard it reasons; and the chip at the right reads **Build**, so the agent builds straight away instead of planning first.
+    Leave the composer's controls as they are. Along its bottom edge, **+** adds files, a machine, a **Sandbox size**, a skill or a secret set, none of which this app needs; the model chip picks the model and how hard it reasons; and the chip at the right reads **Auto**, so the agent builds straight away instead of planning first.
 
     <Frame caption="The home screen, with the Harbor prompt typed and ready to send.">
-      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/get-started/quickstart-01-home.webp" alt="The Alpha home screen in the light theme, with the sidebar collapsed and the theme switch at the top right. Under the greeting Weekend build? The best ones usually are., the composer holds the prompt Build a class-booking web app for Harbor Sailing School, with this week's classes, seats left and a Book button, and start it so I can see it in the Preview. Its bottom row shows the + button, the model chip reading GPT-6.1-Sol, the effort chip reading xhigh, the Build chip and the send button, now lit. The suggestion chips Apps, Agents, Decks & docs, Images & video, Data, Automations and Research sit below." />
+      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/get-started/quickstart-01-home.webp" alt="The Alpha home screen in the light theme, with the sidebar collapsed to a menu button at the top left and the moon button at the top right. Under the greeting Weekend. Build something just because., the composer holds the prompt Build a class-booking web app for Harbor Sailing School, with this week's classes, seats left and a Book button, and start it so I can see it in the Preview. Its bottom row shows the + button, the model chip reading GPT-6.2-Sol · Extra high, the Auto chip and the send button, now lit. Below the composer sit two quiet buttons, Start from GitHub and Suggestions." />
     </Frame>
   </Step>
   <Step title="Describe the app">
@@ -63,7 +61,7 @@ Keep API keys out of your messages. Anything you type in the composer lands in t
     Your message appears at once, with a status line under it: "Starting a fresh machine…", then "Handing your prompt to the agent…". A seconds counter appears after three seconds. Once the agent has your prompt, the line shows a working word that changes as it goes. [What happens when you start a session](/sessions/start-a-session) covers each phase.
 
     <Frame caption="A few seconds in: the agent has your prompt, and the working line shows it’s still going.">
-      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/get-started/quickstart-02-starting.webp" alt="A new session a few seconds after its first message, with the sidebar collapsed. The header shows the title Harbor Sailing Classes and a pill with the Codex mark reading codex, and at its right the +, GitHub, Share and files buttons. The message reads Make a simple one-page website for Harbor Sailing School that lists this week's classes with times and seats left, and show it in the Preview. Under it, the agent replies that it is using the design-system skill to build a clean sailing-school page with a weekly class schedule, seat availability and a layout that works on phones, using sample class details, and will open the finished site in Preview. A folded row reads 2 commands, and the working line reads Reading the workspace… with a 3s counter. The composer at the bottom shows Add a follow-up, the GPT-6.1-Sol, xhigh and Build chips and a dark stop button." />
+      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/get-started/quickstart-02-starting.webp" alt="A new session a few seconds after its first message, with the sidebar collapsed. The header shows the title Harbor Sailing Classes and a pill with the Codex mark reading codex, and at its right the cost $0.03 and the +, GitHub, Share and files buttons. The message is the Harbor prompt: a class-booking web app with this week's classes as cards, booking with a name and email, the data in memory, and a check in the Preview that booking lowers the seats-left count. Under it, the agent replies that it will build the booking app with the classes kept in memory, start it on a port, then book a class to check that its seats-left count drops. A folded row reads 2 commands, and the working line reads Shaping… with 7s. The composer at the bottom reads Add a follow-up, with gpt-6.2-sol, Auto and the stop button." />
     </Frame>
 
     The agent's commands, file edits and thoughts fold into one line with a tally. Click its chevron to see each one, as described in [Follow the agent's work](/chat/transcript). When the app serves a page, the **Preview** tab opens by itself.
@@ -72,32 +70,30 @@ Keep API keys out of your messages. Anything you type in the composer lands in t
     In the Preview toolbar, choose the phone icon, **Mobile · 390px**. The frame narrows in place. If the device switch is hidden, drag the divider to widen the workspace. [Preview your app](/workspace/preview) covers the rest of the toolbar.
 
     <Frame caption="Mobile narrows the frame, and the app’s phone layout takes over.">
-      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/workspace/preview-mobile.webp" alt="The Harbor bookings session with the Preview at phone width. The workspace tabs read Preview, Shell, Database, Auth and Secrets, and the Preview toolbar holds the Desktop, Tablet and Mobile buttons, Back, Forward, Reload, node · 3000 and the logs button, then Draw, Select and Edit, with the Mobile button highlighted. The Harbor Sailing School app sits in a narrow frame in the middle of the workspace, showing the Harbor logo, Sign in, This week's classes and My bookings, the headline Good days start on the water., the sailboat photo, then Make time for the tide. with 3 classes and This week Nov 9 – 15, 2026. On the left, the chat ends with the agent's answer on what a first-time sailor sees on the booking page." />
+      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/preview-mobile.webp" alt="The Harbor bookings session with the Preview at phone width. The workspace tabs read Preview, Shell, Database, Auth and Secrets, and the Preview toolbar holds the Desktop, Tablet and Mobile buttons, Back, Forward, Reload, node · 3000 and the logs button, then Draw, Select and Edit, with the Mobile button highlighted. The Harbor Sailing School app sits in a narrow frame in the middle of the workspace, showing the Harbor logo, Sign in, This week's classes and My bookings, the headline Good days start on the water., the sailboat photo, then Make time for the tide. with 3 classes and This week Nov 9 – 15, 2026. On the left, the chat ends with the agent's answer on what a first-time sailor sees on the booking page." />
     </Frame>
   </Step>
   <Step title="Point at something to change">
-    Click **Select** in the Preview toolbar, then click the headline **Good days start on the water.** The element becomes a chip in the composer, showing its tag and its first words, so the agent knows exactly which element you mean. Type `Make this headline smaller on phones` and press <kbd>Enter</kbd>. Press <kbd>Esc</kbd> to cancel a pick. [Point at and draw on your app](/workspace/point-and-draw) shows the other ways to point.
+    Click the select tool in the Preview toolbar (its tooltip reads "Point at an element to attach it to your next message"), then click the headline **Good days start on the water.** The element becomes a chip in the composer, showing its tag and its first words, so the agent knows exactly which element you mean. Type `Make this headline smaller on phones` and press <kbd>Enter</kbd>. Press <kbd>Esc</kbd> to cancel a pick. [Point at and draw on your app](/workspace/point-and-draw) shows the other ways to point.
 
     <Frame caption="The picked headline waits in the composer as a chip, above your request.">
-      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/get-started/quickstart-04-select.webp" alt="The Harbor bookings session with the Preview on the right showing the Harbor Sailing School app at tablet width, with the Tablet button highlighted in the toolbar: the headline Good days start on the water. beside the sailboat photo, then Make time for the tide. with cards for Beginner dinghy, Intermediate keelboat and Sunset cruise. In the composer on the left, a chip reading h1 &quot;Good days start on the wa… sits above the typed request Make this headline smaller on phones, with the send button lit." />
+      <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/get-started/quickstart-04-select.webp" alt="The Harbor bookings session with the Preview on the right showing the Harbor Sailing School app at tablet width, with the Tablet button highlighted in the toolbar: the headline Good days start on the water. beside the sailboat photo, then Make time for the tide. with cards for Beginner dinghy, Intermediate keelboat and Sunset cruise. In the composer on the left, a chip reading h1 &quot;Good days start on the wa… sits above the typed request Make this headline smaller on phones, with the send button lit." />
     </Frame>
   </Step>
   <Step title="Send a follow-up while it works">
     While the agent works, <kbd>Enter</kbd> **queues** your message: it runs as its own turn after the current one. <kbd>⌘ Enter</kbd> (Ctrl on Windows and Linux) **steers** instead: the message joins the running turn without stopping it. Try queueing `Show a "Full" label on classes with no seats left.` To swap which key does which, open **Account menu → Settings → New messages**. [Queue, steer or stop](/chat/queue-and-steer) has the details.
   </Step>
   <Step title="Publish the app">
-    Wait for the agent to finish, and bring the **Preview** tab to the front. Then click **Publish** at the right of the workspace tabs. While the agent is still working, the pill is greyed out ("The agent is busy — ask once it is done"). With a file's tab in front, the same spot reads **Publish as artifact**, which keeps that one file instead; see [Artifacts](/artifacts).
+    Wait for the agent to finish, and bring the **Preview** tab to the front. Then click **Publish** at the right of the Preview's toolbar. The popover reads "Not published" and suggests a name under **Website URL**. The name is the start of the app's address, so pick it with care: keep the suggestion, or type your own, such as `harbor-bookings`. Then click **Publish**, which sends "Deploy this as harbor-bookings." to the agent. Leave the name empty, and the agent asks you for one in the question dock above the composer.
 
-    The **Publish to production** popover shows what will go live: **Serves**, **Database**, **Sign-in** and **Access**. Click **Publish**, which sends "Deploy this." to the agent.
+    While the agent is still working, **Publish** in the popover stays greyed out, with "The agent is busy — ask once it is done". [Publish your app](/publish/publish-your-app) covers the rest of the popover.
 
     <Note>
-    If you don't see **Publish** beside **Share**, publishing isn't turned on for your Alpha.
+    If you don't see **Publish** in the Preview's toolbar, publishing isn't turned on for your Alpha.
     </Note>
   </Step>
-  <Step title="Name it and open the address">
-    The agent asks for a name in the question dock above the composer (see [Answer the agent's questions](/chat/plan-mode#answer-the-agent’s-questions)). Pick its suggestion, or type your own, such as `harbor-bookings`, in the **Something else** row, then press **→**. The name is the start of the app's address, so it can't be changed later. The **Publish** tab opens and follows the rollout through **Export**, **Plan**, **Build**, **Publish** and **Live**. This usually takes 2 to 6 minutes, and the agent replies with the address when it's done. When the status pill beside the app's name reads **live**, click **Open** beside the address.
-
-    {/* screenshot to capture: /images/get-started/quickstart-06-live.png — The rollout finished: the app is live at its own address. */}
+  <Step title="Watch it go live">
+    The **Publish** tab opens and follows the rollout through **Export**, **Plan**, **Build**, **Security**, **Publish** and **Live**. The **Security** step checks the app for problems such as a leaked key. If it finds one that has to be fixed, nothing goes live, and **Fix and republish** hands the list to the agent. This usually takes 2 to 6 minutes, and the agent replies with the address when it's done. When the badge beside the app's name reads **Live**, click **Open** beside it.
 
     <Check>
     Your app is live. Anyone with the address can open it, and it keeps running when your session sleeps.

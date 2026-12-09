@@ -1,58 +1,69 @@
 ---
 title: "Manage a published app"
 sidebarTitle: "Republish and roll back"
-description: "Republish changes, edit how the app runs, move between versions, and delete a service."
+description: "Find your way around the Publish tab, republish changes, edit how the app runs, move between versions, and delete a service."
 ---
 
 import { versionsKept, publishPerSession, publishPerAccount } from '/snippets/limits.mdx';
 
-A published app is a service with its own page in the session's **Publish** tab, where you republish it, change how it runs, switch between its versions and delete it. To put an app online the first time, see [Publish your app](/publish/publish-your-app). For its logs and metrics, see [Monitor and troubleshoot production](/publish/monitor).
-
-<Frame caption="A live service's page with Details open: the header and its actions, the address line, History, and the Details rail at the right.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-service-live.webp" alt="The Publish tab showing harbor-bookings, marked live, with Edit settings, Republish and ⋯. The address harbor-bookings.apps.example.com has a copy button and Open, with also harbor-bookings-4k2p.apps.example.com under it. Below are the Production database card and History, where Version 5 · live · 2 h ago · by the agent · 2m 38s is open with its Log, from Publishing harbor-bookings, version 5 through Build finished in 1m 52s, Starting version 5… and Health check: GET / → 200 to Live at https://harbor-bookings.apps.example.com, and Version 4 · ready with Roll back below it. The Details rail shows Stack Node · Express, Starts with npm start, Port 3000, Source, Toolchain node 22.11.0, Environment STRIPE_SECRET_KEY and STRIPE_PUBLISHABLE_KEY plus the paler database variable names, and Services: Database harbor_bookings, Sign-in off." />
-</Frame>
+A published app is a service with its own pages in the session's **Publish** tab, where you republish it, change how it runs, switch between its versions and delete it. To put an app online the first time, see [Publish your app](/publish/publish-your-app). For its logs and metrics, see [Monitor and troubleshoot production](/publish/monitor).
 
 Pick the action by what you want to change:
 
 | You want to | Use | Rebuilds the app? |
 | --- | --- | --- |
-| Ship the latest code | **Republish** | Yes, a new version |
-| Change the port, run command, environment variables, database or sign-in | **Edit settings** | Yes, a new version |
-| Rename the address, or serve the app at a domain you own | The pencil beside the address, or the **Your own domain** card. See [Custom domains](/publish/custom-domains). | No |
+| Ship the latest code | **Republish** on the service's **Overview** | Yes, a new version |
+| Change the port, run command, environment variables, database or sign-in | **Settings** in the rail, then **Republish** | Yes, a new version |
+| Rename the address, or serve the app at a domain you own | The pencil beside the address, or **Domains** in the rail. See [Custom domains](/publish/custom-domains). | No |
+| Give the production database the session's tables | **Settings** → **Copy tables…**. See [Production database and sign-in](/publish/production-data#fill-the-production-database). | No |
 | Call off a rollout that's still building | **Stop** | No. The version serving stays as it is. |
-| Undo a bad release, or serve a newer version again | **⋯** → **Roll back**, or **Roll back** / **Roll forward** on a version in **History** | No. It only switches which version is live. |
-| Take the app offline for good | **⋯** → **Delete service** | No, and it can't be undone. |
+| Undo a bad release, or serve a newer version again | **⋯** → **Roll back**, or **Roll back** / **Roll forward** on a version under **Versions** | No. It only switches which version is live. |
+| Take the app offline for good | **Settings** → **Delete deployment** | No, and it can't be undone. |
 
 <Note>
-If you don't see the **Publish** pill or the **Publish** tab, publishing isn't turned on for your Alpha. Ask your administrator.
+If you don't see **Publish** on the Preview's bar or the **Publish** tab in the **+** menu, publishing isn't turned on for your Alpha. Ask your administrator.
 </Note>
 
 ## Read a service's page
 
-Open **+** → **Publish** and pick the service. The page runs from the service's actions down to its history. The **Details** button at the right of the header (tooltip "Show details" or "Hide details") opens a **Details** rail: on a wide workspace it sits on the right, and on a narrow one it follows the history.
+Open **+** → **Publish**. Once the session has published something, the tab is a rail and a page. The rail sits on the left of a wide workspace and across the top of a narrow one. Drag its edge to make it wider or narrower, and double-click the edge to reset it.
+
+| In the rail | What it shows |
+| --- | --- |
+| The service switcher | The service the pages show: its name, and under it **Website**, or **Agent** for an [agent's API](/agents/build-an-agent), with its state when it isn't live and its place among the session's services, such as "1 of 2". See [Switch between a session's apps](#switch-between-a-session’s-apps). |
+| **Overview** | The service's state, its address and its versions. |
+| **Domains** | Every address the app answers at. See [Custom domains](/publish/custom-domains#pick-a-domain-from-the-publish-tab). |
+| **Logs** | What the live app writes and every request it answers. See [Read your app's logs](/publish/monitor#read-your-app’s-logs). |
+| **Metrics** | Its traffic, errors, speed and resource use. See [Check traffic, errors and resources](/publish/monitor#check-traffic-errors-and-resources). |
+| **Settings** | How the next version is built and run, the production database, and **Delete deployment**. See [Change how the app runs](#change-how-the-app-runs). |
+
+<Frame caption="A live app's Overview: its address, your own domain, its database and its versions.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/publish/publish-service-overview.webp" alt="The Publish tab with its rail (harbor-bookings · Website; Overview, Domains, Logs, Metrics, Settings). Header: harbor-bookings, Live, Version 6 · published 2 h ago by the agent, Open, Republish and ⋯. The address card shows www.harbor-sailing.com, Public · anyone with the link can open it, harbor-bookings.alpha.app with a pencil, and Copy; the row www.harbor-sailing.com · Live · Your own domain with Stop using and Manage domains; and Production database · Attached with Manage. Under VERSIONS: Version 6 Live with every step done and a Passed security check card, Version 5 with Roll back, Version 4 Failed and Version 3 with Roll back." />
+</Frame>
+
+The tab opens on **Overview** each time you come back to the session. Its parts run from the top:
 
 | Part | What it shows |
 | --- | --- |
-| Header | The name, which opens the switcher (see below); an **App** or **API** tag when the session has an agent's API; the state (**live**, **failed**, or the step a rollout is on, such as **building**). Then **Edit settings**, **Republish**, **Stop** while a rollout can still be stopped, **⋯** (**More actions**), which holds **Roll back** and **Delete service**, and **Details**. |
-| Address line | The address, which opens the app, a copy button (tooltip "Copy address") and **Open**. It's your own domain once that's **Live**, else the address on your Alpha's domain, with a pencil to [rename it](/publish/custom-domains#rename-the-app’s-address). "A new version is rolling out." shows under it during a rollout, and "also …" with the app's first address. Before a first version is live it reads "Your app's address appears here once it is live." |
-| **Your own domain** | On a live app, where domains of your own are turned on: the domain the app is served at and its state, or a menu to pick one. See [Custom domains](/publish/custom-domains#pick-a-domain-from-the-app’s-page). |
-| **Production database** | Only when the service has one: when it was made, whether a schema arrived, and the push from the session. See [Production database and sign-in](/publish/production-data). |
-| **History** | Every version, newest first, on a timeline: "Version N", its state, and when it ran, who started it ("by the agent" or "from the dialog") and how long it took. The open version unfolds with its steps while it rolls out or after it fails, any error or hint, and its **Log**. |
-| **Details** | Hidden until you click **Details**. How the open version runs: its stack, how it starts, its port and where its code came from. Then **Environment**, which lists variable names, never their values, and **Services**, which says what **Database** and **Sign-in** production gets. |
+| Header | The name and a state badge: **Live**, **Publishing**, **Deleting** or **Last publish failed**. Under it, the version it describes, such as "Version 5 · published 2 h ago by the agent". Then **Open**, which opens the app; **Stop** while a rollout can still be stopped; **Republish**; and **⋯** (**More actions**), which holds **Details** and **Roll back**. |
+| Address card | The address, which opens the app, and **Copy**. It's your own domain once that's **Live**, else the address on your Alpha's domain, with a pencil to [rename it](/publish/custom-domains#rename-the-app’s-address). Under it, "Public · anyone with the link can open it", then "also" and the app's first address. "A new version is rolling out." shows during a rollout. Before a first version is live it reads "Your app's address appears here once it is live." |
+| Your own domain | The row under the address, where domains of your own are turned on: the domain the app is served at and its state, or **Add domain**. See [Custom domains](/publish/custom-domains#pick-a-domain-from-the-publish-tab). |
+| **Production database** | The card's last row, only when the service has a database: its state, one line on it, and **Manage**, which opens **Settings**. See [Production database and sign-in](/publish/production-data). |
+| **Versions** | Every version, newest first, on a timeline: "Version N", a badge for its state, and when it ran, who started it ("by the agent" or "from the dialog") and how long it took, such as "built in 2m 38s". Click a version to open it. The open version unfolds with its steps while it rolls out, after it fails, or while it's the newest and live, then any error or hint, the [security check's](/publish/publish-your-app#the-security-check) card, and its log. |
 
-**Show log** at the end of the open version's row opens its **Log**, which starts folded. It shows the build's own output with **follow**, a copy button and **Hide log**; see [Watch the rollout](/publish/publish-your-app#watch-the-rollout). Secret values appear as `[redacted]`.
+**Log** at the end of any version's row opens that version with its log. It shows the build's own output with **Following ↓**, **Copy** and **Hide log**; see [Watch the rollout](/publish/publish-your-app#watch-the-rollout). Secret values appear as `[redacted]`.
 
-Under **Environment**, names you picked show first. Names Alpha sets for the app's database or sign-in follow, paler. A variable of the same name that you pick takes their place.
+**⋯** → **Details** opens a panel at the side: how the open version was built and run, with its stack, how it starts, its port and where its code came from. Then **Environment**, which lists variable names, never their values, and **Services**, which says what **Database** and **Sign-in** production gets. Under **Environment**, names you picked show first. Names Alpha sets for the app's database or sign-in follow, paler. A variable of the same name that you pick takes their place.
 
 ### Switch between a session's apps
 
-A session can publish up to [{publishPerSession}](/reference/limits), one per directory, such as a web app and its API. Click the name in the header to open the switcher: every service of the session with its address and state, then **Publish another app**, which sends the agent "Deploy this."
+A session can publish up to [{publishPerSession}](/reference/limits), one per directory, such as a web app and its API. Click the switcher at the top of the rail. Its menu, headed "Deployments · 2", lists every service of the session with its kind and state, such as "Website · Live" or "Agent · Last publish failed", checks the one shown, and ends with **New deployment**, which sends the agent "Deploy this."
 
-When one of them is an [AI agent's API](/agents/build-an-agent), each service carries a tag: **App** for "The app people open", **API** for "The agent's API: called from code, not opened in a browser". An API's address line has **Copy endpoint** in place of the copy button and **Open**, and a note under it: "The agent's API, for calling it from code. The app people open is harbor." Click the app's name to open its page.
-
-<Frame caption="Two services in one session, told apart by their App and API tags.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-service-switcher.webp" alt="The harbor-bookings name opened as a menu, with the tags App and live in the header. The menu lists harbor-bookings · App · live and harbor-assistant-api · API · live, each with its address, then + Publish another app." />
+<Frame caption="The switcher lists the session's services.">
+  <img width="217" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/publish/publish-service-switcher.webp" alt="The switcher harbor-bookings · Website · 1 of 2 open on Deployments · 2: harbor-bookings, Website · Live, with a check mark, and harbor-assistant-api, Agent · Live, then + New deployment." />
 </Frame>
+
+An [AI agent's API](/agents/build-an-agent) is marked **Agent**. Its address card has **Copy endpoint** in place of **Copy**, no **Open** button, and a note under the card: "The agent's API, for calling it from code. The app people open is harbor." Click the app's name to open its page. On the [**Published** page](/publish/monitor#see-everything-you’ve-published), the same services carry an **App** or **API** tag.
 
 ## Republish your changes
 
@@ -60,70 +71,68 @@ A republish sends "Republish harbor." to the agent, with the service's name, as 
 
 | Where | What happens |
 | --- | --- |
-| **Republish** in the service's header | Sends the message at once. Its tooltip reads "Sends “Republish harbor.” to the agent — it publishes the latest changes as a new version". |
-| **Publish changes** in the **Publish** dialog | Click **Publish** beside **Share** to open the dialog, then **Publish changes**. The dialog stands for the service the **Publish** tab shows, or else the first live one. If you picked a domain with **Add domain**, the app gets it first. |
+| **Republish** in the **Overview** header | Sends the message at once. |
+| **Publish changes** in the **Publish** dialog | Click **Publish** on the Preview's bar to open the dialog, then **Publish changes**. The dialog stands for the service the **Publish** tab shows, or else the first live one. If you picked a domain with **Add domain**, the app gets it first. |
 
 <Frame caption="The Publish dialog for a live app: its address, your own domain and who can see it.">
-  <img width="367" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-dialog-live.webp" alt="The Publish dialog with a green dot, Published and Live · published 2 h ago, and a ⋮ menu. Under Website URL: the address harbor-bookings.apps.exam… with pencil, copy and open icons; www.harbor-sailing.com marked Live, with copy and × (stop using) icons; and Visible to anyone with the link." />
+  <img width="367" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/publish/publish-dialog-live.webp" alt="The Publish dialog with a green dot, Published and Live · published 2 h ago, and a ⋮ menu. Under Website URL: the address harbor-bookings.apps.exam… with pencil, copy and open icons; www.harbor-sailing.com marked Live, with copy and × (stop using) icons; and Visible to anyone with the link." />
 </Frame>
 
-Once a service is live, the **Publish** pill shows a green dot (tooltip "Published: its address, its domain, a new version"). The dialog it opens reads "Published", with "Live · published 2 h ago" under it. Under **Website URL** come the address, which opens the app, with a pencil to [rename it](/publish/custom-domains#rename-the-app’s-address) where your Alpha has its own domain, a copy button (tooltip "Copy the app's link") and **Visit site**; your own domain, if the app has one, with its state; and "Visible to anyone with the link". **Add domain** beside **Website URL** connects a domain you own (see [Custom domains](/publish/custom-domains#connect-a-domain)). A line under them says where the app runs, its port, and whether it has its own database and sign-in.
+Once a service is live, the **Publish** button shows a green dot (tooltip "Published: its address, its domain, a new version"). The dialog it opens reads "Published", with "Live · published 2 h ago" under it. Under **Website URL** come the address, with a pencil to [rename it](/publish/custom-domains#rename-the-app’s-address) where your Alpha has its own domain, a copy button (tooltip "Copy the app's link") and **Visit site**; your own domain, if the app has one, with its state; and "Visible to anyone with the link". **Add domain** beside **Website URL** connects a domain you own (see [Custom domains](/publish/custom-domains#connect-a-domain)). A line under them says where the app runs, its port, and whether it has its own database and sign-in.
 
 The dialog's **⋯** menu holds the rest:
 
 | Item | What it does |
 | --- | --- |
-| **Open Publish tab** | Opens the service's page. |
-| **Edit settings** | Opens [**Settings for harbor**](#change-how-the-app-runs) in the **Publish** tab. Off during a rollout. |
+| **Open Publish tab** | Opens the service's **Overview**. |
+| **Edit settings** | Opens the service's [**Settings**](#change-how-the-app-runs) in the **Publish** tab. Off during a rollout. |
 | **Manage domains** | Opens the [**Domains** page](/publish/custom-domains#the-domains-page), where domains of your own are turned on. |
-| **Unpublish** | Asks "Unpublish harbor?": its addresses stop working and the app is deleted, with its production database if it has one. **Unpublish** confirms and **Keep** backs out. It's the same as [Delete service](#delete-a-service). Off during a rollout. |
+| **Unpublish** | Asks once more, inside the dialog, whether to unpublish harbor: its addresses stop working and the app is deleted, with its production database if it has one. **Unpublish** confirms and **Keep** backs out. It's the same as [Delete deployment](#delete-a-service). Off during a rollout. |
 
 Asking in your own words works too, such as "Republish harbor with the latest changes." Saying that the live app needs a fix isn't a request to republish: the agent makes the fix, says a republish would ship it, and waits for you to ask. See [When does the agent publish?](/publish/publish-your-app#when-does-the-agent-publish).
 
-A republish asks you nothing. It keeps the addresses, your own domain, the port, run command, environment variables and production services, and attaches the same production database. Every name in the session's [secret sets](/secrets#secret-sets) goes with it too. The old version keeps answering until the new one serves.
+A republish asks you nothing. It keeps the addresses, your own domain, the port, run command, environment variables and production services, and attaches the same production database. Every name in the session's [secret sets](/secrets#secret-sets) goes with it too. The new version passes the same [security check](/publish/publish-your-app#the-security-check) as a first publish, and the old version keeps answering until the new one serves.
 
-Both buttons are held while a turn runs ("The agent is busy — ask once it is done"), because a message then would [steer](/chat/queue-and-steer) the agent instead. In the dialog, the reason shows above the button, and the address can still be opened and copied. During any of the session's rollouts or rollbacks, the header button is held with "A rollout is in progress", and the pill reads **Publishing…**: its dialog shows the app's name and the step it's on.
+Both buttons are held while a turn runs ("The agent is busy — ask once it is done"), because a message then would [steer](/chat/queue-and-steer) the agent instead. In the dialog, the reason shows above the button, and the address can still be opened and copied. During any of the session's rollouts or rollbacks, the **Overview** button reads **Publishing…** and is held, and the **Publish** button on the Preview's bar reads **Publishing…**: its dialog shows the app's name and the step it's on.
 
 ## Change how the app runs
 
-**Edit settings** opens **Settings for harbor**, a form holding every setting of the next version. You change them by hand and republish from it, without the agent. The form reads your project, so opening it wakes the session's machine if it's asleep.
+**Settings** in the rail holds every setting of the next version, headed "Changes apply the next time you republish." You change them by hand and republish from it, without the agent. The page reads your project, so opening it wakes the session's machine if it's asleep. The **Production database** section works while the machine sleeps; see [Production database and sign-in](/publish/production-data).
 
 <Steps>
-  <Step title="Open the form">
-    On the service's page, click **Edit settings**. It's off while any of the session's rollouts runs.
+  <Step title="Open Settings">
+    Click **Settings** in the rail, or **Edit settings** in the **Publish** dialog's **⋯** menu. A summary at the top says what Alpha recognised in the project and how it starts.
   </Step>
   <Step title="Change what you need">
     The rows sit under **Build and run** and **Production services**. After you change **Run command**, press <kbd>Enter</kbd>, click away or click **Check** so Alpha checks it. **Republish** stays off until it has.
-
-    <Frame caption="The first address stays fixed. The address on the Alpha's domain under it can be renamed.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-edit-settings.webp" alt="Settings for harbor-bookings with a back arrow. A summary line reads Node · Express, node 22.11.0, 0.8 MB of source and $ npm start. Under Build and run, the Address row says Kept when you republish. beside a read-only field https://harbor-bookings-4k2p.apps.example.com, with also https://harbor-bookings.apps.example.com under it." />
-</Frame>
   </Step>
   <Step title="Pick the environment">
-    Click **change** beside the variable names. Current ones become **kept:** chips, and × drops one. Click a secret's chip to include it, or **Add a variable** to type a `NAME` and `value`. **keep all as they are** undoes your changes.
-
-    <Frame caption="Secrets are picked by name. Their values never appear in the form.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-env-picker.webp" alt="The Environment row, with the hint Only what you pick here reaches production, at build time and at runtime. It shows kept: chips STRIPE_SECRET_KEY × and STRIPE_PUBLISHABLE_KEY ×, a keep all as they are link, and secret chips SESSION_SECRET, STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY, RESEND_API_KEY (highlighted as picked) and MAPBOX_TOKEN, with + Add a variable below." />
-</Frame>
+    Click **Change** beside the variable names. Current ones become **kept:** chips, and × drops one. Click a secret's chip to include it, or **Add a variable** to type a `NAME` and `value`. **keep all as they are** undoes your changes.
   </Step>
   <Step title="Republish">
-    Click **Republish** in the bar at the bottom. The page then follows the new version, marked "from the dialog".
+    Click **Republish** in the bar at the bottom. The bar shows the app's address and "Builds and rolls out in a few minutes. Files on the live app don't last, so keep data in the database." The page then goes back to **Overview** and follows the new version, marked "from the dialog".
   </Step>
 </Steps>
+
+<Frame caption="Settings: how the next version is built and run.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/publish/publish-settings-page.webp" alt="The Settings page, Changes apply the next time you republish., with the summary Node · Express · node 22.11.0 · $ npm start. Under Build and run: Address harbor-bookings with harbor-bookings.alpha.app and a pencil; Custom domain www.harbor-sailing.com; Port with a 3000 page chip and Or type one 3000; Run command with the placeholder npm start; Environment with STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY and Change. The bottom bar shows https://harbor-bookings.alpha.app and Republish." />
+</Frame>
 
 ### What each setting does
 
 | Setting | What it does | Rules |
 | --- | --- | --- |
-| **Address** | The public address. | The first address is read-only: the name is the address. Under it, the address on your Alpha's domain has a pencil to [rename it](/publish/custom-domains#rename-the-app’s-address), which takes effect at once, without a republish. |
-| **Custom domain** | "A domain of yours in front of the address, from the Domains page. It is given to the app when you republish." | Shown for a live app where domains of your own are turned on. **None**, your domains that aren't serving another app, or **Add a new domain…**. See [Custom domains](/publish/custom-domains). |
-| **Port** | Where the app listens. Alpha sends requests there and sets `PORT`. | 1 to 65535. Chips offer ports seen listening, **page** on one serving a web page. |
+| **Address** | The public address. "Stays the same when you republish." | The first address is read-only: the name is the address. Under it, the address on your Alpha's domain has a pencil to [rename it](/publish/custom-domains#rename-the-app’s-address), which takes effect at once, without a republish. |
+| **Custom domain** | "A domain you own, set up on the Domains page. The app gets it when you republish." | Shown for a live app where domains of your own are turned on. **None**, your domains that aren't serving another app, or **Add a new domain…**. See [Custom domains](/publish/custom-domains). |
+| **Port** | "Where the app listens. Alpha sends visitors here and sets PORT." | 1 to 65535. Chips offer ports seen listening, **page** on one serving a web page, and **Or type one** takes any other. |
 | **Run command** | Starts the app in production. Empty uses the command Alpha detected. | One line of at most 500 characters, checked before you republish. Hidden for projects that set how they start themselves. |
-| **Environment** | "Only what you pick here reaches production, at build time and at runtime." | Letters, digits and `_`, not starting with a digit, at most 64 characters, each name once. Names Alpha sets for the app, such as `PORT`, and names reserved for the machine's shell, such as `PATH`, are refused. |
-| **Database** | Gives production a PostgreSQL database of its own. | Starts empty. Your own `DATABASE_URL` wins. See [Production database and sign-in](/publish/production-data). |
+| **Environment** | "Only what you pick here reaches the live app, when it builds and while it runs." | Letters, digits and `_`, not starting with a digit, at most 64 characters, each name once. Names Alpha sets for the app, such as `PORT`, and names reserved for the machine's shell, such as `PATH`, are refused. |
+| **Database** | Gives production a PostgreSQL database of its own, set as `DATABASE_URL`. | Starts empty. Your own `DATABASE_URL` wins, and no database is made. See [Production database and sign-in](/publish/production-data). |
 | **Sign-in** | Gives production the session's [app sign-in](/workspace/app-sign-in): the same accounts and **Auth** tab. | Sign-in works on the app's own address. |
 
-Nothing is inherited from the session's machine, so build-time variables such as `VITE_…` or `NEXT_PUBLIC_…` must be picked too. Secrets travel by name, so no value shows in the form or the transcript. When a [session secret and a global secret](/secrets) share a name, production gets the session's value.
+**Production services** notes "Same as the last version; a change applies from this one. The live app gets its own, never this session's copies."
+
+Nothing is inherited from the session's machine, so build-time variables such as `VITE_…` or `NEXT_PUBLIC_…` must be picked too. Secrets travel by name, so no value shows on the page or in the transcript. When a [session secret and a global secret](/secrets) share a name, production gets the session's value.
 
 One exception to "only what you pick": when a [secret set](/secrets#secret-sets) is attached to the session, or to the setup it started from, every name in it reaches production on every version, without being picked here. Each takes the session's own secret of that name if there is one, else your value in the set, else your global secret of that name. If none has a value, nothing is published, and the version fails with "the attached secret set needs STRIPE_SECRET_KEY — nothing was deployed" and the hint "add them on the Secrets page, then deploy again".
 
@@ -134,24 +143,26 @@ Rolling back puts a version that already exists back in front of visitors. Alpha
 | From | Click | Makes live |
 | --- | --- | --- |
 | The header's **⋯** menu | **Roll back**, which names the version, such as "to #3" | The version that served before the latest change. Shown only when there is one, and off while the service is busy. |
-| A version under **History** that's built but not serving | **Roll back** or **Roll forward** at the end of its row | That version. Back when it's older than the live one, forward when it's newer. Off during any of the session's rollouts. |
+| A version under **Versions** that's built but not serving | **Roll back** or **Roll forward** at the end of its row | That version. Back when it's older than the live one, forward when it's newer. Off during any of the session's rollouts. |
 | A message to the agent | "Roll back harbor." | The previous version, the same as the menu item. |
 
-**History** lists every version Alpha keeps. Click one to open it: it unfolds with its log, and **Details** shows how it was built. A version you can switch to also says it's built and kept but not serving, and which version is.
+**Versions** lists every version Alpha keeps. Click one to open it: it unfolds with its details, and **⋯** → **Details** shows how it was built. A version you can switch to also says it's built and kept but not serving, and which version is.
 
-| State | Meaning | What you can do |
+| Badge | Meaning | What you can do |
 | --- | --- | --- |
-| **live** | Serving every visitor. | Nothing to do. |
-| **rolling out** | Being built or switched to now. | Watch it and its **Log**, or [stop it](/publish/publish-your-app#stop-a-rollout) while it builds. |
-| **ready** | Built and kept, but not serving. | Roll back or forward to it. |
-| **failed** | Never served. Shows the error, and on the newest version a hint. A stopped rollout fails with "the deployment was stopped". | Fix the cause and republish. See [When a publish fails](/publish/monitor#when-a-publish-fails). |
-| **gone** (struck through) | No longer exists, because it was removed outside Alpha. | Nothing. It can't be served again. |
+| **Live** | Serving every visitor. | Nothing to do. |
+| **Publishing** | Being built or switched to now. | Watch it and its log, or [stop it](/publish/publish-your-app#stop-a-rollout) while it builds. |
+| No badge, with **Roll back** or **Roll forward** | Built and kept, but not serving. | Roll back or forward to it. |
+| **Failed** | Never served. Shows the error, and on the newest version a hint. A stopped rollout fails with "the deployment was stopped". A version the security check stopped shows its findings instead. | Fix the cause and republish. See [When a publish fails](/publish/monitor#when-a-publish-fails). |
+| **Gone** | No longer exists, because it was removed outside Alpha. | Nothing. It can't be served again. |
 
-<Frame caption="History, newest first. A ready version is one click from serving again, with Roll back or Roll forward at the end of its row.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-versions-fold.webp" alt="A History timeline: Version 5 · ready · 2 h ago · by the agent · 2m 38s with Roll forward; Version 4 · live · 14 h ago · from the dialog · 2m 43s with Show log; Version 3 · ready with Roll back; Version 2 · failed · 17 h ago · by the agent · 1m 14s; and Version 1 · ready with Roll back." />
+<Frame caption="After a rollback: Version 5 serves, and Version 6 can be rolled forward.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/publish/publish-versions.webp" alt="The VERSIONS timeline: Version 6, 2 h ago · by the agent · built in 2m 43s, with Log and Roll forward; Version 5 with a green Live badge, 21 h ago · from the dialog · built in 2m 38s; Version 4 Failed, failed after 1m 14s; Version 3, 1 d ago, with Log and Roll back." />
 </Frame>
 
 Each switch also posts a card in the transcript, such as "Rolled harbor back to version #3". Your next republish makes the new version live again, so a rollback never holds the app on an old version. Alpha keeps the last [{versionsKept}](/reference/limits), never removing the serving one.
+
+A rollback runs no [security check](/publish/publish-your-app#the-security-check): the version goes back as it was built. To be sure what serves has passed the current check, roll forward to a version that passed, or republish.
 
 An agent's API gets one more safeguard: a new version must pass a health check to go live, and if it fails on a republish, Alpha puts the previous version back by itself.
 
@@ -159,13 +170,14 @@ An agent's API gets one more safeguard: a new version must pass a health check t
 
 Deleting takes the app offline for good, along with its production database and every address it answers at, a renamed one included. The name becomes free for anyone. A [domain of your own](/publish/custom-domains) stops serving the app but stays on your **Domains** page, ready for another app.
 
-Open **⋯** (**More actions**) in the service's header and choose **Delete service**, or **Unpublish** in the **Publish** dialog's **⋯** menu. Its tooltip says whether the production database goes too. **⋯** then gives way to **Delete service** and **Keep** in the header, and there's no other confirmation. The menu item is off while the service is busy.
+Open **Settings** and scroll to **Delete deployment**. It says what goes and what stays: "Takes harbor offline and frees its address, and deletes its production database. Your session, its code and its database stay." Click **Delete deployment**, then **Delete** to confirm or **Keep** to back out. The button is off while the service rolls out. The tab goes back to **Overview** while the service is deleted.
 
-You can also delete from the service's card on the [**Published** page](/publish/monitor#see-everything-you’ve-published): its trash button asks "Delete harbor and its database?" (or "Delete harbor?" without one), with **Keep** and **Delete**.
+You can also delete from two other places:
 
-<Frame caption="One more click deletes the service. Keep backs out.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@807a4178e822abf7c27b0c53d91770eecf2cca48/images/publish/publish-delete-confirm.webp" alt="The harbor-bookings header, marked live, where the ⋯ button has given way to a red Delete service button and Keep, beside Edit settings and Republish." />
-</Frame>
+| Where | How |
+| --- | --- |
+| The **Publish** dialog | **⋯** → **Unpublish**, then **Unpublish** again. |
+| The [**Published** page](/publish/monitor#see-everything-you’ve-published) | The card's **More** menu → **Delete service** (or **Delete service and its database**). It asks "Delete harbor and its database?" (or "Delete harbor?"), with **Cancel** and **Delete**. |
 
 <Warning>
 Deleting a service can't be undone. The app stops answering at once, and its production database is dropped with every row in it. Copy out any production data you need first. Deleting a session deletes all its services and their production databases the same way.
@@ -182,12 +194,13 @@ The **Publish** tab belongs to the session's owner. People you [share the sessio
 | Republish | Yes | No | Yes, when you ask |
 | Stop a rollout | Yes | No | No |
 | Change settings | Yes | No | Yes, when you ask |
+| Copy the session's tables into production | Yes | No | Yes, when you ask |
 | Roll back or forward | Yes | No | Yes, when you ask |
 | Delete a service | Yes | No | No, never |
 | Rename the address | Yes | No | No |
 | Serve the app at your own domain, or stop | Yes | No | Yes, when you ask |
 
-Every app you've published is listed on the [**Published** page](/publish/monitor#see-everything-you’ve-published) in the sidebar, where you can open it, go to its session or delete it.
+Every app you've published is listed on the [**Published** page](/publish/monitor#see-everything-you’ve-published), under **Account menu → Published**, where you can open it, go to its session or delete it.
 
 ## Next steps
 
@@ -199,7 +212,7 @@ Every app you've published is listed on the [**Published** page](/publish/monito
     Read the live app's logs and metrics before you decide to roll back.
   </Card>
   <Card title="Secrets" icon="key" href="/secrets">
-    Add the keys production needs, then pick them in Edit settings.
+    Add the keys production needs, then pick them in Settings.
   </Card>
   <Card title="Troubleshooting and FAQ" icon="life-ring" href="/reference/troubleshooting">
     What each failed-version hint means and the fix to ask the agent for.

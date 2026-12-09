@@ -8,8 +8,8 @@ import { fileDownloadMax } from '/snippets/limits.mdx';
 
 A file viewer is the tab a file opens in when you click it in the files panel, built for its type: an editor for code, rendered pages for Markdown, HTML, PDFs and Office documents, a player for video and audio, a compiled PDF for LaTeX, and a drawn diagram for Mermaid. Every viewer is read-only, because the files belong to the agent; to change one, ask. Slide decks, Excalidraw drawings and BPMN diagrams are on [Slides, drawings and diagrams](/workspace/decks-and-drawings), and browsing, searching and downloading are on [Files and uploads](/workspace/files).
 
-<Frame caption="A file tab's header: the path, the Preview and Source switch, the size, the read-only chip and Refresh.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/viewer-markdown.webp" alt="The Harbor bookings session with styleguide.md open in the Markdown viewer. The tab strip, scrolled to the right, shows Shell, Database, Auth and Secrets, then styleguide.md in front with its ×, then the + button, and at the right the GitHub and Share buttons, the Publish as artifact pill and the files button. The file's header shows a Preview and Source switch with Preview selected, the size 2.9 KB, a read-only chip and a Refresh icon. Below, the rendered file reads Harbor Sailing School, Current UI direction, the line Last updated: 2026-11-14. Direction: Salt &amp; Sail. and a numbered list from Domain and user to Name, then a Components section of bullet points." />
+<Frame caption="A file tab's header: the path, the Preview and Source switch, Refresh and Publish as artifact.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/viewer-markdown.webp" alt="The Harbor bookings session with styleguide.md open in the Markdown viewer. The tab strip, scrolled to the right, shows Shell, Database, Auth and Secrets, then styleguide.md in front with its ×, then the + button, and at the right the GitHub and Share buttons, the Publish as artifact pill and the files button. The file's header shows a Preview and Source switch with Preview selected, the size 2.9 KB, a read-only chip and a Refresh icon. Below, the rendered file reads Harbor Sailing School, Current UI direction, the line Last updated: 2026-11-14. Direction: Salt &amp; Sail. and a numbered list from Domain and user to Name, then a Components section of bullet points." />
 </Frame>
 
 ## Which viewer opens a file?
@@ -22,14 +22,14 @@ Alpha picks the viewer from the file's extension. A file that reads as binary an
 | `.md`, `.markdown`, `.mdx`, `.mdown`, `.mkd`, `.mkdn` | Markdown | Select text | [Markdown](#read-markdown-and-html) |
 | `.html`, `.htm` | HTML | Pick, draw, edit | [HTML](#read-markdown-and-html) |
 | 23 image extensions, from `.png` and `.svg` to `.heic` and `.jxl` | Image | **Add to chat** | [Images](#look-at-images) |
-| `.mp4`, `.m4v`, `.mov`, `.webm`, `.ogv`, `.mp3`, `.m4a`, `.aac`, `.wav`, `.oga`, `.ogg`, `.opus`, `.flac` | Video and audio player | — | [Video and audio](#play-video-and-audio) |
+| `.mp4`, `.m4v`, `.mov`, `.webm`, `.ogv`, `.mp3`, `.m4a`, `.aac`, `.wav`, `.oga`, `.ogg`, `.opus`, `.flac` | Video and audio player | Draw on a video frame | [Video and audio](#play-video-and-audio) |
 | `.pdf` | PDF | Select text, pick, draw | [PDFs](#read-pdfs) |
 | `.docx`, `.xlsx`, `.pptx`, `.csv`, `.tsv` | Office | Select text or cells, pick, draw | [Office](#read-word-excel-and-powerpoint-files) |
 | `.tex`, `.latex`, `.ltx` | LaTeX | As for PDFs | [LaTeX](#build-a-latex-document) |
 | `.mmd`, `.mermaid` | Mermaid diagram | Pick, draw | [Mermaid](/workspace/decks-and-drawings#read-mermaid-diagrams) |
 | `.deck.html`, `.slides.html`, `.excalidraw`, `.bpmn` | Deck, Excalidraw, BPMN | See their page | [Decks and drawings](/workspace/decks-and-drawings) |
 
-The pen, the picker and **Edit** sit at the header's right end, in the viewers that have them. While the agent writes files, an open viewer keeps up with its file by itself; **Refresh** re-reads it at once. If a re-read fails, the header says "refresh failed" and the last good version stays. How picks and marks reach the agent is on [Point at and draw on your app](/workspace/point-and-draw).
+A file tab's header shows the file's path, a **Preview** and **Source** switch for files that have both, **Refresh**, then the viewer's own tools and, for the session's owner, **Publish as artifact**. The pen, the picker and **Edit** sit among those tools, in the viewers that have them. While the agent writes files, an open viewer keeps up with its file by itself; **Refresh** re-reads it at once. If a re-read fails, the header says "refresh failed" and the last good version stays. How picks and marks reach the agent is on [Point at and draw on your app](/workspace/point-and-draw).
 
 <Note>
 People you [share the session](/sharing) with open the same viewers, read-only, without the pen, the picker, **Edit**, **Add to prompt** or **Add to chat**, and they can't build a LaTeX document. The files they see have your secrets masked.
@@ -59,11 +59,9 @@ An HTML file's **Preview** runs the page in an isolated frame: scripts run and r
 | Picker | "Point at an element on the page to attach it to your next message" | The element you click, as a chip. <kbd>Esc</kbd> cancels. |
 | Edit (T) | "Retype text right on the page, then send the changes to the agent" | The text you retyped, sent with **Send** from the "N text changes · **Clear** · **Send**" bar, for the agent to put in the file. See [Retype text on the page](/workspace/point-and-draw#retype-text-on-the-page). |
 
-{/* screenshot to capture: /images/workspace/viewer-html-preview.png — An HTML file in Preview with the picker armed: the hovered element is outlined before you click it. */}
-
 ## Look at images
 
-Images open over a checkerboard, so transparency shows, fitted to the pane until you zoom. The header shows the size in pixels. A script inside an SVG never runs. Click the picture's area before using the keys.
+Images open over a checkerboard, so transparency shows, fitted to the pane until you zoom. A script inside an SVG never runs. Click the picture's area before using the keys.
 
 | Control | Key | What it does |
 | --- | --- | --- |
@@ -71,14 +69,13 @@ Images open over a checkerboard, so transparency shows, fitted to the pane until
 | **Fit** | <kbd>0</kbd> | Fits the picture to the pane. |
 | **1:1** (Actual size) | <kbd>1</kbd> | One image pixel per screen pixel. Drag to pan. |
 | **Add to chat** | | Attaches the picture to your next message, so the agent sees it. |
+| **Download the file** | | Saves the image to your computer. |
 
 **Add to chat** sends PNG, JPEG, GIF and WebP as they are. Any other format, or a very large file, is redrawn as a PNG or JPEG first, so the agent sees what you see. TIFF, HEIC, HEIF and JPEG XL show only where the browser decodes them, which means Safari. Elsewhere you get "This browser cannot show HEIC images (.heic) — Safari can. Download it to open it in another app."
 
-{/* screenshot to capture: /images/workspace/viewer-image.png — The image viewer: the size in the header, the zoom bar, and Add to chat. */}
-
 ## Play video and audio
 
-Video and audio files play in the file pane, in your browser's own player, with its own controls for playing, seeking and volume. The header shows the file's size and its length, plus the picture's size for a video, such as `0:42 · 1280 × 720`. **Download the file** sits at the header's right end.
+Video and audio files play in the file pane, in your browser's own player, with its own controls for playing, seeking and volume. **Download the file** sits at the header's right end, and for a video the pen sits beside it.
 
 A file of any size plays, and seeking jumps straight to the moment you pick without waiting for the rest of the file. The player keeps up with the file by itself:
 
@@ -96,12 +93,33 @@ Whether a file plays depends on your browser: a `.mov`, for example, plays only 
 | "The file is gone from the workspace." | It was moved or deleted after the tab opened. | Ask the agent where it went. |
 
 <Frame caption="When the browser can't play a file, retry or download it.">
-  <img width="492" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/viewer-media-error.webp" alt="The message This file didn't play: its format or codec may not work in this browser, or the connection dropped. Retry, or download it instead., with a Retry button and a Download button." />
+  <img width="492" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/viewer-media-error.webp" alt="The message This file didn't play: its format or codec may not work in this browser, or the connection dropped. Retry, or download it instead., with a Retry button and a Download button." />
 </Frame>
 
-<Frame caption="Videos play in the file pane; the header shows the length, picture size and file size.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/viewer-media-video.webp" alt="The Harbor bookings session with media/harbor-tour.mp4 open in the file pane. The header reads media/harbor-tour.mp4 with 0:42 · 1280 × 720, 5.3 MB, read-only, Refresh and Download. The browser's player shows dinghies at a wooden pontoon and a moored sailboat, paused at 0:17 of 0:42." />
+<Frame caption="Videos play in the file pane, with the pen and Download in the header.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/viewer-media-video.webp" alt="The Harbor bookings session with media/harbor-tour.mp4 open in the file pane. The header reads media/harbor-tour.mp4 with 0:42 · 1280 × 720, 5.3 MB, read-only, Refresh and Download. The browser's player shows dinghies at a wooden pontoon and a moored sailboat, paused at 0:17 of 0:42." />
 </Frame>
+
+### Draw on a video frame
+
+To show the agent something in a video, such as a glitch in a screen recording or the moment a chart goes wrong, mark up the frame you're looking at.
+
+<Steps>
+  <Step title="Find the moment">
+    Play or seek the video to the frame you mean.
+  </Step>
+  <Step title="Click the pen">
+    Click the pen beside **Download the file** ("Draw on this frame and send it, marked up, with your next message"). The video pauses, its controls hide, and the drawing dock opens along the bottom with **Draw**, **Arrow**, **Box**, **Numbered pin**, undo, **Clear all marks**, **Cancel · Esc** and **Add to chat**. The pen stays greyed out until the video has loaded.
+  </Step>
+  <Step title="Mark the frame">
+    Draw over the picture with the same tools as the [Preview's drawing dock](/workspace/point-and-draw#draw-on-the-preview). The video stays paused while you draw.
+  </Step>
+  <Step title="Click Add to chat">
+    The frame, with your marks, joins your next message as a picture. It comes with a note for the agent that names the video's file and the second on screen, such as "the frame of the video media/harbor-tour.mp4 at 17.00 s (1280 × 720) marked up by the user". **Add to chat** works without marks too, to send the frame as it is.
+  </Step>
+</Steps>
+
+<kbd>Esc</kbd> or clicking the pen again leaves drawing and drops the marks. Audio files have no pen, and neither do people you share the session with.
 
 ## Read PDFs
 
@@ -118,30 +136,24 @@ A PDF opens as pages in a scrolling column, with selectable text. The bar under 
 
 Click the picker, then hover: the paragraph, image, chart, table or link under the pointer is outlined. Hold <kbd>⇧</kbd> to narrow it to one line, or <kbd>⌥</kbd> to widen it to the region around, such as the table around a cell. Click to add a chip with the page, the position, the font, the text and what sits near it. <kbd>Esc</kbd> cancels.
 
-{/* screenshot to capture: /images/workspace/viewer-pdf-picker.png — The PDF picker outlines a whole table, ready to attach to your next message. */}
-
 ### Draw on the pages
 
 Click the pen and mark the pages with the Preview's [drawing tools](/workspace/point-and-draw). Marks stay pinned to the page through zoom and reload. **Add to chat** renders the marked pages into one picture for your next message, each page labelled "Page N of M" when the document has more than one.
 
-{/* screenshot to capture: /images/workspace/viewer-pdf-draw.png — Marks on a PDF page, with the dock's Add to chat ready to send them. */}
-
 ## Read Word, Excel and PowerPoint files
 
-The Office viewer renders Word, Excel and PowerPoint files, plus CSV and TSV, with their full styling: fonts, tables, images and charts, headers and footers, cell formats, merged cells and conditional formatting, slide themes and shapes. A workbook keeps its own sheet tabs; a CSV is one sheet. The bar has paging for Word and PowerPoint, **Zoom out**, **Zoom in**, **Fit** and **Download the file**, and the pen is in the header. There is no picker button: click an element to pick it. Links in documents are disabled.
+The Office viewer renders Word, Excel and PowerPoint files, plus CSV and TSV, with their full styling: fonts, tables, images and charts, headers and footers, cell formats, merged cells and conditional formatting, connector shapes and arrows on a sheet, slide themes and shapes. A workbook keeps its own sheet tabs; a CSV is one sheet. The bar has paging for Word and PowerPoint, **Zoom out**, **Zoom in**, **Fit** and **Download the file**, and the pen is in the header. There is no picker button: click an element to pick it. Links in documents are disabled.
 
 ### Point at Word and PowerPoint content
 
 Select text and **Add to prompt** stages it with its page or slide numbers. Click a chart, picture or shape to pick it; in PowerPoint, any element on a slide. Word paragraphs and tables can't be clicked, so select their text.
-
-{/* screenshot to capture: /images/workspace/viewer-office-docx.png — A Word document laid out page by page, with its own fonts, table and header. */}
 
 ### Point at spreadsheet cells
 
 In Excel, CSV and TSV files, select cells, a range, a row, a column or the whole sheet, then **Add to prompt**. The agent gets a Markdown table plus the formulas behind it. Charts, pictures and shapes can be clicked; cells can't.
 
 <Frame caption="Spreadsheets open with their formatting, sheets and formulas.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/viewer-office-xlsx.webp" alt="The Harbor documents session with classes.xlsx open in the spreadsheet viewer, among file tabs for the summer deck and the booking flow diagrams. The header shows 2 sheets, 10.5 KB and a read-only chip. The sheet is headed HARBOR SAILING SCHOOL, THIS WEEK | Monday, November 9 – Sunday, November 15, 2026, and a red note marking it as sample data, with columns Day, Date, Class, Time, Instructor, Seats and Price listing twelve classes such as Try Sailing, Learn to Sail, Boat Handling Clinic and Navigation Clinic. A class with 0 seats left is shaded, and a WEEK TOTALS row shows 38 seats. Sheet tabs Classes and Read me sit along the bottom." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/viewer-office-xlsx.webp" alt="The Harbor documents session with classes.xlsx open in the spreadsheet viewer, among file tabs for the summer deck and the booking flow diagrams. The header shows 2 sheets, 10.5 KB and a read-only chip. The sheet is headed HARBOR SAILING SCHOOL, THIS WEEK | Monday, November 9 – Sunday, November 15, 2026, and a red note marking it as sample data, with columns Day, Date, Class, Time, Instructor, Seats and Price listing twelve classes such as Try Sailing, Learn to Sail, Boat Handling Clinic and Navigation Clinic. A class with 0 seats left is shaded, and a WEEK TOTALS row shows 38 seats. Sheet tabs Classes and Read me sit along the bottom." />
 </Frame>
 
 ### What the Office viewer can't open
@@ -151,6 +163,7 @@ In Excel, CSV and TSV files, select cells, a range, a row, a column or the whole
 | An old binary Office file saved as `.docx`, `.xlsx` or `.pptx` | "roster.xlsx is an old binary Office file (.doc/.xls/.ppt) — the viewer reads only the Open XML formats. Download it instead." Or ask the agent to convert it. |
 | Password-protected | "roster.xlsx is password-protected — the viewer cannot open it. Download it instead." |
 | A damaged file | "roster.xlsx is not a valid Office document." |
+| A Word file whose text can't be read | One page that reads "This document could not be displayed", with what went wrong under it. **Download the file** stays in the bar. |
 | Over the [limit](/reference/limits) | "This file is over {fileDownloadMax} — more than the viewer can fetch. Download it instead." |
 | Caught mid-write | "The file could not be read again — showing the last version that could". **Refresh** once the turn ends. |
 
@@ -159,8 +172,6 @@ Files named `.doc`, `.xls` or `.ppt`, and macro and template files (`.docm`, `.x
 ## Build a LaTeX document
 
 A `.tex`, `.latex` or `.ltx` file opens with a **PDF** view beside **Source**. Alpha compiles it on open and whenever the file changes, writes `<name>.pdf` next to it, and shows it in the PDF viewer with all its tools. **Build** compiles again by hand.
-
-{/* screenshot to capture: /images/workspace/viewer-latex.png — A LaTeX document built into a PDF, with the Built status above it. */}
 
 | Status line | What it means |
 | --- | --- |
@@ -180,7 +191,7 @@ The PDF is an ordinary workspace file: it shows in the files panel, downloads li
 
 ## Keep a file as an artifact
 
-While a file tab is in front, the pill at the top right of the workspace reads **Publish as artifact**. Click it and the agent keeps the file as an [artifact](/artifacts): a page and a link of its own, which you can share without sharing the session and which opens whether or not the session's machine is awake. The pill reads **Publishing…** while the agent works, or **Queued** if the agent is busy. Once the file is an artifact, the pill reads **Artifact** and opens a menu with **Share…**, **Open**, **Download** and **Delete**.
+While a file tab is in front, the pill at the right end of the file's header reads **Publish as artifact**. On a narrow workspace it reads **Publish**, and on a very narrow one it shows its icon alone. Click it and the agent keeps the file as an [artifact](/artifacts): a page and a link of its own, which you can share without sharing the session and which opens whether or not the session's machine is awake. The pill reads **Publishing…** while the agent works, or **Queued** if the agent is busy. Once the file is an artifact, the pill reads **Artifact** and opens a menu with **Share…**, **Open**, **Download** and **Delete**.
 
 The first time a file tab is in front in your browser, a hint under the pill asks "Want to keep this file?". Only the session's owner sees the pill. [Artifacts](/artifacts) covers sharing, folders and changing an artifact later.
 

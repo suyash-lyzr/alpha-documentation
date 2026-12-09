@@ -6,8 +6,8 @@ description: "Pick Codex or Claude Code for a session, set the model and reasoni
 
 Every session runs one coding agent, **Codex** or **Claude Code**, on a model you choose at a reasoning effort you set. Together they decide how the agent works and what each turn costs. To have the agent plan before it builds, see [Plan mode](/chat/plan-mode). To see what a session has spent, or to bill the work to your own plan, see [Usage, costs and your own plan](/account/usage-and-costs).
 
-<Frame caption="The agent switch sits at the top of the model chip's menu.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-agent-picker.webp" alt="A crop of the home composer with the model chip's menu open below it. At the top of the menu is a switch between Codex, selected, and Claude Code, which carries a small orange dot. Below it are model rows with short tags: GPT-6.1-Sol, latest · workhorse, checked; GPT-6-Astra, frontier; GPT-6-Sol, previous gen · workhorse; GPT-6-Luna, fast; GPT-5.6-Sol, older · workhorse; and more further down." />
+<Frame caption="The agent switch sits at the top of the model chip's menu, and the Effort row at the bottom.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-agent-picker.webp" alt="A crop of the home composer with the placeholder Describe what to build — / for commands, @ for files… and the model chip reading GPT-6.2-Sol · Extra high, with its menu open below it. At the top of the menu is a switch between Codex, selected, and Claude Code, which carries a small orange dot. Below it are the model rows GPT-6.2-Sol, latest · workhorse, with a check, and GPT-6.2-Astra, frontier. Under a line at the bottom, an Effort row reads Extra high with a chevron." />
 </Frame>
 
 ## Codex or Claude Code?
@@ -20,7 +20,7 @@ Codex is OpenAI's coding agent. Claude Code is Anthropic's coding agent. Both wo
 | File `/init` writes for the agent | `AGENTS.md` | `CLAUDE.md` |
 | A [steer](/chat/queue-and-steer) joins the turn | At the agent's next step | Once the action under way finishes |
 | Suggested next prompts after a turn | No | Yes |
-| Set effort with a command | No, use the effort chip | `/effort` |
+| Set effort with a command | No, use the model chip's **Effort** row | `/effort` |
 | List the sub-agents it can hand work to | No | `/agents` |
 | Session commands from skills, MCP prompts, `.claude/commands` and plugins | No | Yes, in the `/` menu |
 | **ultracode** effort | No | On models that offer xhigh |
@@ -46,23 +46,21 @@ If you don't see the agent switch, your Alpha offers only one agent, and every s
 
 A session keeps its agent for life. Codex and Claude Code can't read each other's history, so a switch would quietly throw away everything the agent knows about your work. Inside a session the model chip's menu has no switch. The badge beside the session title names the agent, and its tooltip reads "This session runs Codex. A session keeps its agent for life — start a new one to use another." `/status` lists it as **Harness**.
 
-{/* screenshot to capture: /images/chat/chat-harness-badge.png — The badge beside the title says which agent runs the session. */}
-
 Typing `/harness` in a session gets "A session's agent is fixed when it is created — this one runs Codex. Start a new session (/new) to use another." To move the work, push it to GitHub and start a new session on the other agent with the same repository.
 
 ## Choose a model
 
-The model chip comes right after **+** in the composer. It shows the agent's mark and the model in force, by name, such as "Opus 5.5". Click it, or type `/model`, to open the model list.
+The model chip comes right after **+** in the composer. It shows the agent's mark, the model in force by name and its reasoning effort, such as "GPT-6.2-Sol · Extra high" or "Opus 5.5 · Medium". Its tooltip reads "Model and effort (/model)". Click it, or type `/model`, to open the model list.
 
 <Frame caption="One model per row, each with a short tag. The check marks the model in use.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-model-picker.webp" alt="The model menu open above a session's composer, over a chat in which the user asked Publish harbor-summer.deck.html as an artifact. and the agent answered I’ll save the deck as an artifact and make its link public., with a folded 2 commands row below. Rows read GPT-6.1-Sol latest · workhorse with a check mark, GPT-6-Astra frontier, GPT-6-Sol previous gen · workhorse, GPT-6-Luna fast, GPT-5.6-Sol older · workhorse, and more below. The composer's bottom row shows the + button, the model chip GPT-6.1-Sol highlighted, the effort chip xhigh, Build and the send button." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-model-picker.webp" alt="The model menu open above a session's composer. Rows read GPT-6.2-Sol, latest · workhorse, with a check mark, and GPT-6.2-Astra, frontier, then under a line an Effort row reading Extra high with a chevron. The composer's bottom row shows the + button, the highlighted model chip GPT-6.2-Sol · Extra high, the Auto chip and the send button." />
 </Frame>
 
-Each row shows the model's name and a short tag, such as "latest · workhorse". Hover a row to read the model's full description. Claude models show their version, for example "Opus 5.5". A check marks the model in force; before you pick one, that's the agent's default model. The list is the agent's own, so it can differ between Alphas and change over time. With Claude Code, the list can also depend on whether the session runs on [your own Claude plan](#run-on-your-own-plan).
+Each row shows the model's name and a short tag, such as "everyday" or "most capable". Hover a row to read the model's full description. Claude models show their version, for example "Opus 5.5". A check marks the model in force; before you pick one, that's the agent's default model. The list is the agent's own, so it can differ between Alphas and change over time. With Claude Code, the list can also depend on whether the session runs on [your own Claude plan](#run-on-your-own-plan).
 
 | Agent | What its list usually holds |
 | --- | --- |
-| Codex | OpenAI's GPT models, such as GPT-6.1 Terra |
+| Codex | OpenAI's GPT models. The list starts with GPT-6.2-Sol ("everyday") and GPT-6.2-Astra ("most capable"), followed by older models such as GPT-6.1-Sol ("previous gen · everyday"). |
 | Claude Code | Opus 5.5, Fable 5.2, Sonnet 5.5 and Haiku 5.5. `fable` now means Fable 5.2, whether the session runs on your Alpha's access or on your own Claude plan. A Claude plan that doesn't offer Fable leaves it out of the list. |
 
 | You want to | Do this |
@@ -70,6 +68,8 @@ Each row shows the model's name and a short tag, such as "latest · workhorse". 
 | Switch model | Pick a row. In a Claude Code session you can also type a name, for example `/model opus`. |
 | Go back to the model you started on | Pick its row. |
 | Set the model for your next session | Pick it on the home screen. Alpha remembers the agent, model, effort and mode in this browser. |
+
+New Codex sessions start on GPT-6.2-Sol at **Extra high** effort, unless you pick another model or your Alpha is set up with another default. A session in which you picked a model keeps that model.
 
 Picking a model resets the effort to that model's default. Changes apply from your next message; a running turn keeps the model it started with. If Alpha refuses a change, the chip goes back and a banner says why.
 
@@ -79,37 +79,49 @@ Where your Alpha's Codex list holds models from more than one provider, switchin
 
 ## Set reasoning effort
 
-Reasoning effort is how long the model thinks before it acts. More effort helps on hard problems and costs more tokens and time. The effort chip sits beside the model chip, with a gauge icon and the effort in force, such as **xhigh**. Click it to open the **Reasoning effort** list and pick another.
+Reasoning effort is how long the model thinks before it acts. More effort helps on hard problems and costs more tokens and time. The effort in force shows on the model chip, after the model's name. To change it, open the model chip and rest the pointer on the **Effort** row at the bottom of the menu, or click it. The row shows the current effort, and a panel of efforts opens beside the menu.
 
-<Frame caption="The effort chip lists every effort the agent offers; the one in force is checked.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/chat/chat-effort-chip.webp" alt="A crop of the home composer with the effort chip, reading xhigh, open below it. Its list, headed Reasoning effort, holds low, medium, high, xhigh with a check, max and ultra." />
+<Frame caption="The Effort row opens a panel of efforts beside the model menu; the one in force is checked.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-effort-chip.webp" alt="A crop of the home composer with the model chip GPT-6.2-Sol · Extra high and its menu open below it: Codex and Claude Code, GPT-6.2-Sol with a check, GPT-6.2-Astra, and the highlighted Effort row reading Extra high. Beside the menu, the effort panel starts with the line More effort means more thorough work, but it takes longer and uses more credits. Its rows read Low, Medium, High, Extra high with a Recommended badge and a check, Max with a More credits badge, and Ultra with a Most credits badge." />
 </Frame>
 
-The list holds every effort the agent's models offer, so it looks the same whatever the model. Efforts the model in use doesn't offer are dimmed, and hovering one says so: "\{model\} doesn't offer \{effort\} effort". A check marks the effort in force.
+The panel opens with "More effort means more thorough work, but it takes longer and uses more credits." Each effort is named in words. Badges mark the model's own effort and the costlier ones.
+
+| Row | Effort | Badge |
+| --- | --- | --- |
+| **Low** | low | |
+| **Medium** | medium | |
+| **High** | high | |
+| **Extra high** | xhigh | |
+| **Max** | max | "More credits" |
+| **Ultra** | ultra, on Codex models that offer it | "Most credits" |
+| **Ultracode** | [ultracode](#when-is-ultracode-worth-it), Claude Code only | "Most credits" |
+
+The effort the model runs at by default carries a "Recommended" badge in place of any other. Picking an effort closes the panel and the menu, and the chip shows the new effort, such as "GPT-6.2-Sol · High".
+
+The panel holds every effort the agent's models offer, so it looks the same whatever the model. Efforts the model in use doesn't offer are dimmed, and hovering one says so: "\{model\} doesn't offer \{effort\} effort". A check marks the effort in force. A model with no effort levels has no **Effort** row, and the chip shows only its name.
 
 | Effort | Use it for |
 | --- | --- |
-| low | Quick edits, renames, copy changes and questions about the code |
-| medium | Everyday building |
-| high, xhigh | Hard bugs, refactors across many files, unfamiliar codebases |
-| max | The hardest problems, when a lower effort keeps getting it wrong |
+| Low | Quick edits, renames, copy changes and questions about the code |
+| Medium | Everyday building |
+| High, Extra high | Hard bugs, refactors across many files, unfamiliar codebases |
+| Max | The hardest problems, when a lower effort keeps getting it wrong |
 
-Until you pick an effort, the chip shows the one the model runs at by default.
+Until you pick an effort, the chip shows the one the model runs at by default, the one marked "Recommended".
 
 | Agent | Effort until you pick one |
 | --- | --- |
-| Codex | **xhigh**, unless your Alpha is set up with another |
-| Claude Code | **medium** on Opus 5.5, Sonnet 5.5 and Haiku 5.5, **xhigh** on Opus 4.7, and **high** on other models, such as Fable 5.2 |
+| Codex | **Extra high**, unless your Alpha is set up with another |
+| Claude Code | **Medium** on Opus 5.5, Sonnet 5.5 and Haiku 5.5, **Extra high** on Opus 4.7, and **High** on other models, such as Fable 5.2 |
 
-Each model has its own ladder. A Codex model may list a top rung such as **ultra**, which is part of that ladder, not ultracode.
+Each model has its own ladder. A Codex model may list a top rung such as **Ultra**, which is part of that ladder, not ultracode.
 
-In Claude Code, `/effort high` sets the effort and `/effort auto` returns to the model's default. A level it doesn't take gets "/effort takes low, medium, high, xhigh, max or ultracode (or auto for the model's own) — not "x"." In Codex, use the effort chip; picking the model's row again also returns the effort to the model's default.
+In Claude Code, `/effort high` sets the effort and `/effort auto` returns to the model's default. A level it doesn't take gets "/effort takes low, medium, high, xhigh, max or ultracode (or auto for the model's own) — not "x"." Bare `/effort` opens the model chip's menu. In Codex, use the **Effort** row; picking the model's row again also returns the effort to the model's default.
 
 ## When is ultracode worth it?
 
-Ultracode is xhigh effort plus multi-agent workflows <Badge>Claude Code only</Badge>. For every substantive task, Claude writes a workflow that fans the work out to many agents in phases, then waits for them. It's the **ultracode** row at the end of the effort list, marked with a workflow icon, and it's dimmed on models without xhigh ("\{model\} doesn't offer ultracode"). You can also type `/effort ultracode`. The effort chip then reads "ultracode".
-
-{/* screenshot to capture: /images/chat/chat-model-picker-ultracode.png — Ultracode ends the effort list, and hovering it says what it costs. */}
+Ultracode is xhigh effort plus multi-agent workflows <Badge>Claude Code only</Badge>. For every substantive task, Claude writes a workflow that fans the work out to many agents in phases, then waits for them. It's the **Ultracode** row at the end of the effort panel, marked with a workflow icon and a "Most credits" badge, and it's dimmed on models without xhigh ("\{model\} doesn't offer ultracode"). You can also type `/effort ultracode`. The model chip then reads the model and "Ultracode", such as "Opus 5.5 · Ultracode".
 
 <Warning>
 Ultracode multiplies cost. Hover its row to read: "Each substantive task runs as a workflow of many agents at once — expect several times the tokens, cost and time of xhigh. Stop a workflow from its card in the transcript." Turn it on for a large, parallel job, then pick another effort when it's done.
@@ -119,7 +131,7 @@ Use it for work that splits well, such as a migration across many modules or a b
 
 Each workflow appears as a Workflow card in the [transcript](/chat/transcript). The card's **Stop** stops that workflow alone; the composer's stop button stops the whole turn, workflows included. The [Usage dashboard](/account/usage-and-costs) records "ultracode" as the effort.
 
-On a model without xhigh, ultracode can't take effect, and the effort list says so. Where your Claude account or organization turns workflows off, the session runs at xhigh without them, and the transcript says so. To ask for one workflow without changing effort, write the word "ultracode" in your message.
+On a model without xhigh, ultracode can't take effect, and the effort panel says so: "Ultracode needs a model with xhigh effort, and … has none — it won't take effect here. Pick another effort, or a model that offers ultracode." Where your Claude account or organization turns workflows off, the session runs at xhigh without them, and the transcript says so. To ask for one workflow without changing effort, write the word "ultracode" in your message.
 
 ## What about permissions?
 

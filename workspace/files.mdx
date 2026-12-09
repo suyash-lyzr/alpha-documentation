@@ -9,7 +9,7 @@ import { uploadMax, imageMax, fileDownloadMax, folderDownloadMax } from '/snippe
 The files panel lists everything in your session's workspace, the `/workspace` folder on the session's machine: the code the agent writes, the files you upload and the documents it makes for you. Click any file to open it as a tab. How each kind of file looks once it's open is on [File viewers](/workspace/file-viewers), and attaching files to a message is on [The composer](/chat/composer#attach-files).
 
 <Frame caption="The files panel opens along the right edge. Sizes sit at the end of each file's row.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/files-panel-tree.webp" alt="The Harbor bookings session with styleguide.md open in a file tab and the files panel open along the right edge. The tab strip, scrolled to the right, shows Secrets, then styleguide.md in front with its ×, then the + button, the GitHub and Share buttons, the Publish as artifact pill and the files button. The file's header shows a Preview and Source switch with Preview selected, the size 2.9 KB, a read-only chip and a Refresh icon, above the rendered style guide headed Harbor Sailing School and Current UI direction. The files panel's header reads WORKSPACE · 24 FILES, with the Download the workspace, Refresh files and Hide files buttons, above the Search files box. Its tree lists the data, db, public, scripts and test folders, then .gitignore, app.js, auth.js, package-lock.json, package.json, README.md, server.js and styleguide.md, each with its size." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/files-panel-tree.webp" alt="The Harbor bookings session with styleguide.md open in a file tab and the files panel open along the right edge. The tab strip reads Preview, Shell, Auth, Secrets and styleguide.md, then the + button and the GitHub, Share and files buttons. The file's header shows a Preview and Source switch with Preview selected, a Refresh icon and a Publish pill, above the rendered style guide headed Harbor Sailing School, with Current UI direction, a Colours table and Class cards. The files panel's header reads WORKSPACE · 24 FILES, with the download, refresh and hide buttons, above the Search files box. Its tree lists the data, db, public, scripts and test folders, then .gitignore, app.js, auth.js, package-lock.json, package.json, README.md, server.js and styleguide.md, each with its size." />
 </Frame>
 
 ## Open the files panel
@@ -25,14 +25,16 @@ The tree keeps up with the agent by itself while a turn runs. **Refresh files** 
 | "Couldn't read the files." | The read failed | Click **Retry**. |
 | "workspace is empty" | The machine is up but `/workspace` holds nothing yet | Ask the agent to start building. |
 
-Opening the panel on a sleeping session [wakes its machine](/sessions/machines). The tree hides dependency and build folders: `.git`, `node_modules`, `.venv`, `.venvs`, `__pycache__`, `.next`, `dist`, `.cache` and `.npm`. Other hidden files, such as `.env`, do show. Below the top level, the tree lists at most 5,000 entries.
+Opening the panel on a sleeping session [wakes its machine](/sessions/machines). The tree hides dependency and build folders: `.git`, `node_modules`, `.venv`, `.venvs`, `__pycache__`, `.next`, `dist`, `.cache` and `.npm`. Other hidden files, such as `.env`, do show.
+
+In a very large workspace, the tree lists every folder whole or not at all, so no folder is ever shown with files missing. A folder too big for the first listing still shows in the tree, and its files load when you open it. They load again after the agent changes files, and when you click **Refresh files**. Search, the file count in the header and `@` mentions cover the first listing, so a file inside such a folder may not show in them.
 
 ## Find a file
 
 Type part of a name or path into **Search files**, and the tree turns into a list of matching files by full path, best match first.
 
 <Frame caption="Typing in Search files swaps the tree for a list of matching files.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/files-search.webp" alt="The files panel headed WORKSPACE · 24 FILES, with the download, refresh and hide buttons, and a Hide files tooltip under the hide button. The query book is typed in the search box, with an X to clear it. Instead of the tree, the panel lists two matching files: data/bookings.json at 3 B and test/bookings.test.js at 13.1 KB." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/files-search.webp" alt="The files panel headed WORKSPACE · 24 FILES, with the download, refresh and hide buttons. The query book is typed in the search box, with an x to clear it. Instead of the tree, the panel lists two matching files: data/bookings.json at 3 B and test/bookings.test.js at 13.1 KB." />
 </Frame>
 
 | You do | What happens |
@@ -52,8 +54,6 @@ Hover a tab for the file's full path. Close it with its X or a middle-click.
 
 To point the agent at a file, drag its row into the composer. Alpha inserts `@path` where you drop it, and a folder arrives as `@path/`. Typing `@` in the composer [finds the same files](/chat/composer#mention-files-sessions-and-skills).
 
-{/* screenshot to capture: /images/workspace/pointing-drag-mention.png — Drop a file anywhere in your text, and the mention lands where you let go. */}
-
 ## Which files open by themselves?
 
 | What opens | When |
@@ -62,8 +62,6 @@ To point the agent at a file, drag its row into the composer. Alpha inserts `@pa
 | A slide deck | When the agent shows it to you, or when it's the file you asked for. Decks already in the workspace, such as those in an attached repository, stay closed. A turn that revises a deck opens the deck, not its PowerPoint copy. |
 
 Your app's code never opens by itself: the [Preview](/workspace/preview) is where you see an app. However many files a turn writes, Alpha keeps looking for the ones you asked for. If a turn ends while you're in another session, its files are open when you come back. If you close a file Alpha opened by itself, it doesn't open by itself again in that session, on any device.
-
-{/* screenshot to capture: /images/workspace/files-auto-open.png — Asked for a spreadsheet, the tab opened while the agent was still filling it in. */}
 
 <Note>
 If files you ask for never open by themselves, that feature isn't turned on for your Alpha. Everything else on this page works without it.
@@ -91,29 +89,29 @@ Right-click a row: a file offers **Download**, a folder **Download folder (.tar.
 | --- | --- |
 | A file | Click **Download** and the menu closes. The browser saves the file under its own name. If the connection drops, resume it from the browser's downloads list. |
 | A folder | The item reads "Preparing…" while Alpha checks the folder, then the browser saves `<folder>.tar.gz`. If the folder can't be downloaded, the menu stays open with the reason, such as "the folder is over 500 MB, not counting dependency folders". |
-| The whole workspace | Click the download button in the files panel's header, **Download the workspace (.zip)**. Its tooltip reads "Preparing the workspace…" while Alpha checks it, then the browser saves `workspace.zip`. If it can't be downloaded, the button turns red and its tooltip gives the reason, such as "Download failed: the folder is over 500 MB, not counting dependency folders". |
+| The whole workspace | Click the download button in the files panel's header, **Download the workspace (.zip)**. Its tooltip reads "Preparing the workspace…" while Alpha checks it, then the browser saves a `.zip` named after the session's title, such as `Harbor_bookings.zip`. If it can't be downloaded, the button turns red and its tooltip gives the reason, such as "Download failed: the folder is over 500 MB, not counting dependency folders". |
 
 <Frame caption="Right-click a folder to download it as one .tar.gz archive.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/files-download-menu.webp" alt="The files panel's tree with a small context menu open over the public folder, holding one item, Download folder (.tar.gz). Around it the tree lists the data, db and test folders and the files .gitignore, app.js, auth.js, package-lock.json and package.json with their sizes." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/files-download-menu.webp" alt="The files panel's tree with a small context menu open over the public folder, holding one item, Download folder (.tar.gz). Around it the tree lists the data, db and test folders and the files .gitignore, app.js, auth.js, package-lock.json and package.json with their sizes." />
 </Frame>
 
 | What you download | Limit | Notes |
 | --- | --- | --- |
 | A file | None | Any size downloads, including large videos and datasets. |
 | A folder | [{folderDownloadMax}](/reference/limits) before compression | Leaves out `node_modules`, `.venv`, `.venvs`, `venv`, `__pycache__` and `.cache`, which don't count. Larger folders are refused with "the folder is over 500 MB, not counting dependency folders". |
-| The whole workspace (`.zip`) | [{folderDownloadMax}](/reference/limits) before compression | The same as a folder: dependency folders are left out and don't count. |
+| The whole workspace (`.zip`) | [{folderDownloadMax}](/reference/limits) before compression | The same as a folder: dependency folders are left out and don't count. In the file's name, each character other than an unaccented letter, a digit, `.`, `-` or `_` becomes `_`. A title written only in other characters, such as one in Japanese, gives `workspace.zip`. Inside the archive, the folder is `workspace`. |
 
 An archive keeps `.git` and `dist`, which the tree hides. To keep the code somewhere for good, [push it to GitHub](/github/branches-and-prs). An open PDF, image, video or audio file, drawing or Office document also has a **Download the file** button. To give someone one file with a link of its own, [publish it as an artifact](/artifacts).
 
 Viewers of a [shared session](/sharing) can download files but not folders or the whole workspace. Their copy of a text file has the owner's secret values replaced with `[redacted]`, which an archive can't do, and a text file over [{fileDownloadMax}](/reference/limits) doesn't download for them. While the owner is away, a viewer can't wake a sleeping machine, so their downloads fail in the browser until the owner is back.
 
 <Frame caption="While Alpha checks a folder, its download reads Preparing….">
-  <img width="318" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/workspace/files-download-preparing.webp" alt="The files panel headed WORKSPACE · 24 FILES with the folders data, db, public, scripts and test and files such as app.js, package.json and README.md with their sizes. Beside the public folder, a small menu shows a spinner and Preparing…." />
+  <img width="318" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/files-download-preparing.webp" alt="The files panel headed WORKSPACE · 24 FILES with the folders data, db, public, scripts and test and files such as app.js, package.json and README.md with their sizes. Beside the public folder, a small menu shows a spinner and Preparing…." />
 </Frame>
 
 ## Why can't I edit files here?
 
-The workspace is the agent's, so every file opens read-only. A file tab's header carries a **read-only** chip ("The agent owns the workspace files — the editor is read-only"), and typing in the editor shows "Read-only — ask the agent to change files".
+The workspace is the agent's, so every file opens read-only. Typing in the code editor shows "Read-only — ask the agent to change files".
 
 | You want to | Do this |
 | --- | --- |

@@ -7,12 +7,12 @@ description: "Every session can have its own PostgreSQL 16, switched on in about
 import { uploadMax } from '/snippets/limits.mdx';
 import { PromptCard } from '/snippets/prompt-card.jsx';
 
-Every session can run its own PostgreSQL 16 server inside the session's machine. It stays off until your app needs it, starts in about a second, and from then on the **Database** tab shows it. This page covers turning it on, connecting to it and managing it. To browse tables, edit rows or run SQL, see [Browse, edit and query data](/workspace/database-data). For the database a published app uses, see [Production database and sign-in](/publish/production-data).
+Every session can run its own PostgreSQL 16 server inside the session's machine. It stays off until your app needs it and starts in about a second. The **Database** tab shows it once you open the tab from the workspace's **+** menu. This page covers turning it on, connecting to it and managing it. To browse tables, edit rows or run SQL, see [Browse, edit and query data](/workspace/database-data). For the database a published app uses, see [Production database and sign-in](/publish/production-data).
 
 <Badge>Owner only</Badge> People you [share the session](/sharing) with don't see the **Database** tab.
 
 <Frame caption="The toolbar holds the database picker, Connect and the actions; the open table fills the grid.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@d3746aff596b13cbfd84695ae54a27a24310522f/images/workspace/database-grid.webp" alt="The Harbor bookings session with the Database tab in front. The toolbar shows the database picker reading harbor, Connect and a ⋯ menu. The tables list on the left shows bookings 3, classes 3, members 2, schema_migrations 1 and sessions 12, with classes selected. The grid, headed classes with the Data, Structure and SQL switch, has Filter, Search rows, Refresh and Add row above three rows with the columns id, slug, title and category, such as beginner-dinghy:2026-11-14, beginner-dinghy, Beginner dinghy and Start your journey." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/database-grid.webp" alt="The Harbor bookings session with the Database tab in front. The toolbar shows the database picker reading harbor, Connect and a ⋯ menu. The tables list on the left shows bookings 3, classes 3, members 2, schema_migrations 1 and sessions 12, with classes selected. The grid, headed classes with the Data, Structure and SQL switch, has Filter, Search rows, Refresh and Add row above three rows with the columns id, slug, title and category, such as beginner-dinghy:2026-11-14, beginner-dinghy, Beginner dinghy and Start your journey." />
 </Frame>
 
 ## Turn the database on
@@ -21,9 +21,23 @@ Nothing runs until something needs it, so a new session has no database server a
 
 | Way | What happens |
 | --- | --- |
-| Ask the agent for anything that stores data | The agent starts the database itself. The **Database** tab appears in the workspace and opens. |
+| Ask the agent for anything that stores data | The agent starts the database itself. No tab opens and the workspace stays as it is, so your work isn't interrupted. Open the tab yourself when you want to look. |
 | **+** → **Database** in the workspace | A dimmed, pulsing **Database** tab appears (its tooltip reads "Starting PostgreSQL in this session's machine…") until the server is up, then the tab opens. |
 | **Install PostgreSQL 16** in the tab | Offered only on machines created before the database existed. It takes about a minute and needs the machine's network. |
+
+<Frame caption="While PostgreSQL starts, the Database tab shows dimmed.">
+  <img width="399" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/database-starting-tab.webp" alt="A close crop of the workspace tab strip: Preview, Shell, then a dimmed Database tab with the PostgreSQL elephant, and the + button at the end." />
+</Frame>
+
+### Open the Database tab
+
+The tab opens only when you ask for it. Click **+** at the end of the workspace's tab strip and pick **Database** under **Add a tab**. If the agent has already switched the database on, the tab opens at once on its data. Otherwise the database starts first, as in the table above.
+
+<Frame caption="Database sits under Add a tab in the workspace + menu.">
+  <img width="238" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/workspace/database-add-tab.webp" alt="The workspace + menu open under its button, which now shows an x. Under the heading ADD A TAB it lists Shell, Database, Sign-in, Publish, Security, Resources, Secrets, GitHub and Side chat, each with its icon. The pointer rests on Database, the PostgreSQL elephant, and the row is highlighted with a + at its right." />
+</Frame>
+
+Pick it once, and the tab stays with the session from then on, even when the agent runs the database again. Closing it with its **×** only hides it; bring it back under **Closed tabs** in the same menu. The one time the tab arrives by itself is after a publish that gives your app a production database: the tab joins the strip quietly, without coming to the front. See [Production databases in the picker](#switch-or-create-a-database).
 
 The agent uses this database by default whenever a project needs one, rather than SQLite or an in-memory store unless you ask for one. It doesn't switch the database on for projects that don't need it.
 
@@ -37,7 +51,7 @@ Save every booking in the database: the member's name and email, the class, and 
 
 Alpha will:
 
-1. Start the session's PostgreSQL and open the **Database** tab.
+1. Start the session's PostgreSQL. To watch the tables fill, pick **+** → **Database** in the workspace.
 2. Write the schema as a migration file in your project, and the sample classes as a seed script, so both can be recreated later.
 3. Point the app at `DATABASE_URL` rather than a hard-coded connection string.
 
@@ -77,7 +91,7 @@ The server can hold more than one database. The picker at the left of the toolba
 
 The exported `DATABASE_URL` keeps pointing at the default database. To have an app use another one, copy its URL from **Connect**, or tell the agent which database to use.
 
-When you've published an app with a database, the picker splits into **Session** and **Production**. The **Production** section lists the databases of apps you published from this session. Picking one shows that app's production data, tagged **prod**. Viewing it doesn't wake the session's machine. When a published app has a production database, the **Database** tab shows even while the session's own database is off, and opens on production. [Production database and sign-in](/publish/production-data) covers that view.
+When you've published an app with a database, the picker splits into **Session** and **Production**. The **Production** section lists the databases of apps you published from this session. Picking one shows that app's production data, tagged **prod**. Viewing it doesn't wake the session's machine. When a published app has a production database, the **Database** tab shows even while the session's own database is off, and opens on production. In that case the picker's **Session** part reads "The session's database is off — the + menu switches it on." **Browse data** in the **Publish** tab's **Settings** also opens the tab on that app's production data. [Production database and sign-in](/publish/production-data) covers that view.
 
 <Note>
 If you don't see a **Production** section, either nothing you published from this session has a database, or publishing isn't turned on for your Alpha.
@@ -86,8 +100,6 @@ If you don't see a **Production** section, either nothing you published from thi
 ## Export, import, reset or drop
 
 The **⋯** button at the right of the toolbar (tooltip "Database actions") holds the actions for the database in view. **Reset** and **Drop** carry its name, such as **Reset analytics…**.
-
-{/* screenshot to capture: /images/workspace/database-actions-menu.png — Reset and Drop are set apart in red at the bottom of the menu. */}
 
 | Action | What it does |
 | --- | --- |
@@ -124,12 +136,10 @@ Keep your schema in migration files and your sample data in a seed script, as th
 
 The tab says why it can't show data, and offers the fix when there is one.
 
-{/* screenshot to capture: /images/workspace/database-off.png — A session that hasn't switched its database on. */}
-
 | The tab shows | What it means | What to do |
 | --- | --- | --- |
 | Grey placeholder bars | The tab is reading the database, or the machine is starting or waking. | Wait a few seconds. The tab fills in by itself. |
-| "The database is off" | The session's database isn't switched on. | **+** → **Database**, or ask the agent. |
+| "The database is off", with "Use the + menu to turn on this session's database." | The session's database isn't switched on. | **+** → **Database**, or ask the agent. |
 | "PostgreSQL isn't installed in this sandbox" | The machine was created before the database existed. | Click **Install PostgreSQL 16**. The button reads "Installing… about a minute" while it works. |
 | "The database server isn't responding" | The server isn't accepting connections. The error it gave shows below the title. | Click **Start server**, or ask the agent to bring the database back. |
 | "The production database isn't reachable" | A production database picked in the picker can't be reached. | Click **Try again**. See [Monitor and troubleshoot production](/publish/monitor) if it persists. |

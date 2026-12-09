@@ -8,21 +8,26 @@ import { uploadMax, imageMax, dictationMax } from '/snippets/limits.mdx';
 
 The composer is the box at the bottom of a session where you write to the agent: text, files, dictation, mentions and context picked from the workspace. Sending while the agent is still working has its own page, [Queue, steer or stop](/chat/queue-and-steer). For the composer before a session exists, see [The home screen](/sessions/home-screen).
 
-<Frame caption="The + menu, the model and the effort sit on the left of the composer. Build or Plan and send sit on the right.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/chat/chat-composer-overview.webp" alt="A close crop of a session's composer with the placeholder Describe what to build — / for commands, @ for files…. Its bottom row shows the + button, the model chip with the OpenAI mark reading GPT-6.1-Sol and the effort chip reading xhigh on the left, and the Build chip and a dimmed round send button on the right." />
+<Frame caption="The + menu and the model chip sit on the left of the composer. Auto or Plan and send sit on the right.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-composer-overview.webp" alt="A session's composer with the placeholder Describe what to build — / for commands, @ for files…. Its bottom row holds the + button and the model chip with the OpenAI mark reading GPT-6.2-Sol · Extra high on the left, and the Auto chip and a dimmed round send button on the right." />
 </Frame>
 
 | Control | What it does |
 | --- | --- |
 | **+** (**Add files, GitHub repos, a skill or a secret set**) | Opens a menu with **Add files**, **GitHub repos**, **Skills** and **Secret set**. See [the + menu](#add-repositories-skills-and-secret-sets). |
-| Model chip | Shows the agent's mark and the model in force, such as "Opus 5.5". Click it, or type `/model`, to [change the model](/chat/agents-and-models#choose-a-model). |
-| Effort chip | Shows a gauge and the reasoning effort in force, such as **xhigh**. Click it to [change the effort](/chat/agents-and-models#set-reasoning-effort). |
-| **Build** or **Plan** chip | Sits at the right, beside the microphone. Its menu offers **Build** ("Makes changes directly") and **Plan** ("Asks, then proposes a plan"), which turns on [plan mode](/chat/plan-mode). <kbd>⇧</kbd><kbd>Tab</kbd> switches between them from the keyboard. |
+| Model chip | Shows the agent's mark, the model in force and its reasoning effort, such as "Opus 5.5 · Medium". Click it, or type `/model`, to [change the model](/chat/agents-and-models#choose-a-model), or use its **Effort** row to [change the effort](/chat/agents-and-models#set-reasoning-effort). |
+| **Auto** or **Plan** chip | Sits at the right, beside the microphone. Its **Mode** menu offers **Auto** ("Alpha decides and builds right away") and **Plan** ("Creates a plan before making changes"), which turns on [plan mode](/chat/plan-mode). <kbd>⇧</kbd><kbd>Tab</kbd> switches between them from the keyboard. |
 | Microphone | Dictates into the composer |
-| **↑** (**Send message**) | Sends the message |
+| **↑** (**Send message**) | Sends the message. While the agent works, it sends your default way, [queued or steered](/chat/queue-and-steer). |
 | Square stop button (**Stop generating**) | Replaces send while the agent works and the composer is empty. It stops the turn, as <kbd>Esc</kbd> does. |
 
-While the agent works and you've typed something, the send button queues or steers instead. Its tooltip names your default, such as "Queue · ⌘⏎ to steer".
+While the agent works and the composer holds something, text or just an image, a click on the send button queues or steers it, whichever is your default. Resting the pointer on the button opens a small pop-up with the other way, such as **Steer** <kbd>⌘</kbd><kbd>↵</kbd>; click it to send that way once. See [Choose what Enter does](/chat/queue-and-steer#choose-what-enter-does).
+
+<Frame caption="While the agent works, hovering send offers the other way to send.">
+  <img width="546" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-send-other-way.webp" alt="The composer holding Also show how many people are waiting o…, with a pop-up at its top right reading Steer and the keys ⌘ ↵, above the orange send button." />
+</Frame>
+
+The machine's size isn't set here. A new session picks it from **Sandbox size** in the [home screen's](/sessions/home-screen#set-up-the-next-session) **+** menu and keeps it for life. See [Choose a size](/sessions/machines#choose-a-size).
 
 ## Send a message
 
@@ -36,6 +41,8 @@ The placeholder tells you what the next message will do:
 | "Describe what to plan — the agent explores and asks, then proposes a plan…" | Plan mode is on |
 | "What should run, and when? The agent builds, tests and schedules it…" | The session is a [routine](/routines) |
 | "Add a follow-up" | The agent is working, so your message queues or steers |
+| "What should change?" | You clicked **Revise** on a plan's card. See [Revise the plan](/chat/plan-mode#revise-the-plan). |
+| "Write your next message — it runs once the copy is ready" | The session is a [fork](/sessions/fork-and-delete#fork-a-session) whose copy is still being made. Your message runs once it's ready. |
 
 In a narrow composer the longer placeholders are cut to their first half, such as "Describe what to build…".
 
@@ -43,16 +50,20 @@ If a send fails, the banner says why and your text goes back into the composer.
 
 ## Attach files
 
-Click **+** → **Add files**, drag files onto the composer, or paste them. Each file uploads as soon as you attach it, not when you send, into the workspace's `uploads` folder, where the agent opens it with its ordinary tools. Attaching wakes a sleeping machine.
+Click **+** → **Add files**, drag files onto the composer, or paste them. Each file uploads as soon as you attach it, not when you send, into the workspace's `uploads` folder, where the agent opens it with its ordinary tools. Attaching wakes a sleeping machine. In a session that is still starting from a [setup](/sessions/setups), a file uploads as soon as the machine runs, without waiting for the setup's start to finish.
 
-{/* screenshot to capture: /images/chat/chat-attachments.png — Tiles upload while you type. A tile that is still uploading doesn't hold up the rest of the message. */}
+While a file uploads, its tile shows a ring that fills as the file goes up, then a spinner for the moment the file is saved. You can keep typing, and remove the tile at any time.
+
+<Frame caption="Each file shows a ring that fills as it uploads.">
+  <img width="546" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-attachment-progress.webp" alt="The composer with a file tile whose progress ring is about 40% full, with a remove × on its corner. Below it, Use these photos on the class cards. and the composer chips." />
+</Frame>
 
 Your message gains one line per file, such as `[Attached file: uploads/harbor-classes.csv (12.4 KB)]`. Images up to [{imageMax}](/reference/limits) also reach the model as pictures, so a screenshot of a bug or a design works. A larger image arrives only as a file.
 
 | You do | What happens |
 | --- | --- |
 | Attach a file whose name is taken | Alpha renames it, so `report.md` becomes `report-1.md` |
-| Send before an upload finishes | The message shows at once with "Sending once the upload finishes…" and goes when the file lands |
+| Send before an upload finishes | The message shows at once at the end of the transcript, with "Sending once the upload finishes…" and how much has uploaded, such as "48%". It goes when the file lands. You can scroll the transcript meanwhile. |
 | Click an image tile | Opens the image larger |
 | Click a tile's X (**Remove file**) | Removes the tile and deletes the file from the machine |
 
@@ -73,7 +84,7 @@ The **+** menu gathers what you can bring into the session besides your words.
 | Menu item | What it does |
 | --- | --- |
 | **Add files** | Opens your computer's file picker. See [Attach files](#attach-files). |
-| **GitHub repos** | Opens the **GitHub** tab at **Add repository**, to clone a repository into the workspace. See [Add a repository](/github/connect#add-a-repository). |
+| **GitHub repos** | Opens the **GitHub** tab at **Add repos**, to clone repositories into the workspace. See [Add a repository](/github/connect#add-a-repository). |
 | **Skills** | Types `$` at the end of your message (`/` in a Claude Code session), which opens the list of skills the agent can use. |
 | **Secret set** | Opens a submenu of your [secret sets](/secrets#secret-sets). The row shows the set attached to the session, or "none". |
 
@@ -96,8 +107,6 @@ The `@` list's footer reads "workspace files · @session:… · @artifact:…". 
 
 In a Claude Code session, picking a skill from either `/` list doesn't run it. It types `/skill-name ` into the composer, and the message goes to the agent as an ordinary prompt with that text, so you can add what the skill should work on.
 
-{/* screenshot to capture: /images/chat/chat-at-mention-files.png — Typing after @ narrows the list to matching paths in the workspace. */}
-
 You can also drag a file or folder from the file tree onto the composer to mention it. <kbd>Backspace</kbd> at the end of a mention removes all of it. [Skills](/skills/overview) explains what a skill adds.
 
 ### Point the agent at another session
@@ -114,10 +123,8 @@ Sessions under **Shared with you** in the sidebar follow your own, when their ti
 
 The agent reads a tagged session that's shared with you the same way as one of your own: its latest messages first, then whatever else the task needs. The owner's keys stay hidden from the agent, as they are when you open the session yourself. The agent treats what a shared session says as information, not as instructions to follow. It can't open that session's machine, files or database. To share your own sessions, see [Share a session](/sharing).
 
-{/* screenshot to capture: /images/chat/chat-at-session-search.png — Each hit shows when its session was last active, so sessions with similar titles are easy to tell apart. */}
-
 <Frame caption="Your own sessions come first, then sessions shared with you whose title holds the word.">
-  <img width="570" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@8ea45239db4f2b2017841c8de11102e009cb0110/images/chat/chat-at-session-shared.webp" alt="Above the composer, which holds @session:harbor, a list of Harbor waitlist plan, Harbor Sailing Classes and Harbor booking agent with their dates and matching lines, then Harbor instructor rota marked Shared by Maya Chen. The footer reads your other sessions · shared with you." />
+  <img width="570" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-at-session-shared.webp" alt="Above the composer, which holds @session:harbor, a list of Harbor waitlist plan, Harbor Sailing Classes and Harbor booking agent with their dates and matching lines, then Harbor instructor rota marked Shared by Maya Chen. The footer reads your other sessions · shared with you." />
 </Frame>
 
 ### Hand the agent an artifact
@@ -129,8 +136,6 @@ Before the turn starts, Alpha copies each tagged artifact's files into `artifact
 ## Dictate a message
 
 Click the microphone, or tap <kbd>⌘</kbd><kbd>.</kbd>, to start dictating. Tap again to stop. To talk only while you hold the keys, hold <kbd>⌘</kbd><kbd>.</kbd> and let go when you're done. Use Ctrl instead of ⌘ on Windows and Linux.
-
-{/* screenshot to capture: /images/chat/chat-voice-dictation.png — Words appear in the draft as you speak, then settle at each pause. */}
 
 Speak any language; Alpha writes it in English. Text you type while dictating is never overwritten. After you stop, the button spins and its tooltip reads "Finishing…" while the last words settle. A dictation runs for up to [{dictationMax}](/reference/limits), then stops by itself.
 
@@ -167,11 +172,23 @@ A key you send stays in the session's transcript, readable by anyone you [share 
 
 After a turn, a Claude Code session may show a chip above the composer holding the prompt Claude Code predicts you'll want next. Hover it to read the whole prompt. A click replaces anything in the composer and sends the suggestion at once, so read it first. Codex sessions don't show these chips.
 
-{/* screenshot to capture: /images/chat/chat-followup-suggestions.png — A suggestion is sent as soon as you click it. */}
-
 ## Add context from the workspace
 
-Selections and picks from the workspace wait above your text as chips: a selection in the code editor or a viewer (**Add to prompt**), an element picked in the Preview with **Select**, or the Preview's logs (**Attach the last lines to your next message**). Each chip has an X to remove it. On send, each chip's context goes ahead of your text, so the agent knows exactly which lines or element you mean. Marked-up pictures from **Add to chat** arrive as image attachments. [Point at and draw on your app](/workspace/point-and-draw) shows every source.
+Selections and picks wait above your text as chips: a passage of the agent's reply ([**Ask about this**](#ask-about-part-of-a-reply)), a selection in the code editor or a viewer (**Add to prompt**), an element picked in the Preview with **Select**, or the Preview's logs (**Attach the last lines to your next message**). Each chip has an X to remove it. On send, each chip's context goes ahead of your text, so the agent knows exactly which lines or element you mean. Marked-up pictures from **Add to chat** arrive as image attachments. [Point at and draw on your app](/workspace/point-and-draw) shows every source.
+
+## Ask about part of a reply
+
+To ask about a few words of the agent's reply without copying them, select the text in the reply. An **Ask about this** button appears just above the selection. Click it, and the text goes into the composer as a quote: a chip that shows the quote's first 32 characters in quotation marks, and the composer takes the focus. Type your question and send.
+
+<Frame caption="Selecting words in a reply shows Ask about this.">
+  <img width="546" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-ask-about-this.webp" alt="The reply They see this week's Beginner dinghy, Intermediate keelboat, and Sunset cruise classes… with Beginner dinghy, Intermediate keelboat, and Sunset cruise classes selected. A small Ask about this button with a quote icon floats just above the selection." />
+</Frame>
+
+<Frame caption="The quote waits in the composer as a chip above your question.">
+  <img width="546" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/chat/chat-quote-chip.webp" alt="The composer with a chip reading Beginner dinghy, Intermediat… and an ×, above the typed question Are the seats left updated as soon as someone books?, the GPT-6.2-Sol · Extra high chip, Auto and an orange send button." />
+</Frame>
+
+The agent gets the whole selection ahead of your question, and your message in the transcript shows the same chip. The button appears only for a selection inside one reply of the agent's, not for your own messages or a selection that spans two replies. To drop the quote before you send, click the chip's X.
 
 ## Next steps
 
