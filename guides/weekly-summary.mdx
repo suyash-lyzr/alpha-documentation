@@ -13,7 +13,9 @@ A [routine](/routines) is work Alpha runs on a timetable, even while its session
 
 By the end of this guide you will have a routine called `harbor-weekly-summary`. Every Monday at 09:00 in your time zone, Alpha wakes the Harbor bookings session and runs a tested script that counts last week's bookings. The script posts the summary to a Slack channel, and then the machine goes back to sleep. Nothing keeps running between Mondays.
 
-{/* screenshot to capture: /images/guides/summary-00-result.png — The finished routine's row, expanded: its switch on, Mondays at 9:00, and a Latest run that Succeeded by hand. */}
+<Frame caption="The finished routine's row, expanded: its switch on, Mondays at 9:00, and a Latest run that Succeeded by hand.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/guides/summary-00-result.webp" alt="The Harbor bookings session with the Routines tab open beside the chat. The chat shows the weekly summary request, the agent testing node jobs/weekly-summary.js, an answered question card about the time zone with London (Recommended), the card Routine harbor-weekly-summary saved and the agent’s closing message. In the Routines tab, 1 of 1 on schedule, the Harbor weekly summary row is open: Mondays at 9:00 · Next run in 22 h 40 min, Run now and its switch on, Last run today 10:16; Latest run Succeeded · Today 10:16 · 12 s · by hand above the log, Harbor bookings, week of Mon 9 Nov to Sun 15 Nov, Total bookings: 41 with bookings per class, Full: Sunset cruise and Posted the summary to #harbor-staff in Slack; then Command node jobs/weekly-summary.js, the Schedule set to Weekly, Monday, 09:00, and a footer with Edit and Remove." />
+</Frame>
 
 ## Before you start
 
@@ -34,7 +36,9 @@ If Slack isn't listed under **Integrations**, or the **Routines** page says "Rou
 
     In Slack's panel, now headed **Connected**, click **Test connection**. A green line with a tick, a short message and the time it took means Alpha reached Slack with your account. You connect once, and every session you own can use it. For other apps, see [Connect an app](/integrations/connect-apps).
 
-    {/* screenshot to capture: /images/guides/summary-01-slack.png — A green Test connection line means the agent can use Slack from its next turn. */}
+    <Frame caption="A green Test connection line means the agent can use Slack from its next turn.">
+  <img width="480" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/guides/summary-01-slack.webp" alt="Part of the Slack connector panel on the Integrations page: the Test connection and Disconnect buttons, and under them a green tick with Tool service reached, the app is configured and your account is linked · 412 ms." />
+</Frame>
   </Step>
 
   <Step title="Ask for the routine in the Harbor bookings session">
@@ -72,7 +76,9 @@ If Slack isn't listed under **Integrations**, or the **Routines** page says "Rou
 
     Under the rows, the card says "Runs even when its session is closed — Alpha wakes it for each run. The Routines page has every run." The session's **Routines** tab then opens beside the transcript.
 
-    {/* screenshot to capture: /images/guides/summary-03-saved.png — The saved card states what runs and when. It runs whether or not the session is open. */}
+    <Frame caption="The saved card states what runs and when. It runs whether or not the session is open.">
+  <img width="545" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/guides/summary-03-saved.webp" alt="The transcript card Routine harbor-weekly-summary saved, with When Mondays at 9:00 · London, Runs node jobs/weekly-summary.js and Next Mon 16 Nov, 09:00, above the line Runs even when its session is closed — Alpha wakes it for each run. The Routines page has every run." />
+</Frame>
   </Step>
 
   <Step title="Check Mondays at 9:00 in your time zone">
@@ -88,7 +94,9 @@ If Slack isn't listed under **Integrations**, or the **Routines** page says "Rou
 
     The line under the form spells the timetable out and lists the next runs, for example "At 09:00, only on Monday · next Mon 16 Nov, 09:00, …". If the timetable is wrong, the line shows the reason in red. Click **Save**. There is no field for a raw timetable: for an uneven one, such as 9:00 and 15:30, ask the agent.
 
-    {/* screenshot to capture: /images/guides/summary-04-timetable.png — The open row's Schedule section: Weekly, Day Monday, Time 9:00, and Mondays at 9:00 · London under them. */}
+    <Frame caption="The open row's Schedule section: Weekly, Day Monday, Time 09:00 AM, and Mondays at 9:00 · London under them.">
+  <img width="647" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/guides/summary-04-timetable.webp" alt="The Schedule section of the open routine row: the choices Hourly, Daily, Weekdays and Weekly with Weekly selected, a Monday day menu and a time field reading 09:00 AM, and under them Mondays at 9:00 · London." />
+</Frame>
   </Step>
 
   <Step title="Run it now and read the log">
@@ -96,7 +104,9 @@ If Slack isn't listed under **Integrations**, or the **Routines** page says "Rou
 
     When the run finishes, the open row's **Latest run** shows **Succeeded** (or **Failed**), when it ran, how long it took and **by hand**, with the script's whole output below it. Each run also adds a coloured tick to the history strip on the row, shown when the panel is wide enough; click a tick to read that run's log. The transcript also gets a **Routine harbor-weekly-summary ran** card, with **Took** (for example "12.3 s · run by hand") and the end of the log.
 
-    {/* screenshot to capture: /images/guides/summary-05-run.png — Each run keeps its own log, which you can read while the machine sleeps. Illustrative values. */}
+    <Frame caption="Each run keeps its own log, which you can read while the machine sleeps.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/guides/summary-05-run.webp" alt="The top of the open Harbor weekly summary row: Mondays at 9:00 · Next run in 22 h 40 min, Run now, the switch on, Last run today 10:16 and the run history ticks with one green tick. Below, Latest run reads Succeeded · Today 10:16 · 12 s · by hand above the whole log: Harbor bookings, week of Mon 9 Nov to Sun 15 Nov; Total bookings: 41; Beginner dinghy 18, Intermediate keelboat 12, Sunset cruise 11; Full: Sunset cruise (Sun 15 Nov, 16:30); Fewer than two students: none; Posted the summary to #harbor-staff in Slack." />
+</Frame>
 
     <Check>
     A new summary is in `#harbor-staff`, and the routine's row counts down to next Monday at 9:00 ("Next run in …"). The routine is live.

@@ -66,7 +66,7 @@ When the shape is open, the agent [asks two or three questions](/chat/plan-mode#
 Pick an option, or type your own words in the **Something else** row. A pick on a question that takes one answer moves straight to the next. **Skip** leaves one question to the agent, and **→** moves on; on the last question it reads "Send answers" and sends them all. **×** ("Skip all — let the agent decide") takes every recommendation. "Just build it" in your first message skips the questions, and so does a message you steer in while they wait. The plan sentence names every default it assumed.
 
 <Frame caption="The agent asks what it needs before it builds.">
-  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/agents/agent-question-card.webp" alt="The question dock above the composer, under Waiting for your answer…. The question reads Can you paste Harbor Sailing School’s class rules in the text field, including any ages, prerequisites, prices, and booking terms, or should I use a clearly labeled sample policy?, with the options Provide our rules (Recommended) and Use sample rules, each with a one-line description, then Something else. The footer reads Pick one, with Skip and an arrow button." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/agents/agent-question-card.webp" alt="The question dock above the composer, under Waiting for your answer…. The question reads Can you paste Harbor Sailing School’s class rules in the text field, including any ages, prerequisites, prices, and booking terms, or should I use a clearly labeled sample policy?, with the options Provide our rules (Recommended) and Use sample rules, each with a one-line description, then Something else. The footer reads Pick one, with Skip and an arrow button." />
 </Frame>
 
 Once the agent is published, it may ask once whether you want a small page around it. Declining ends the matter.
@@ -120,7 +120,9 @@ The live run reads the key the description names, usually `OPENAI_API_KEY`. The 
 | **Add a key now** | A card reads "The agent needs OPENAI_API_KEY". Click **Add OPENAI_API_KEY**, paste the value, then **Tell the agent to continue**. The agent checks the key and proves. |
 | **Skip the live run** | Every other stage runs and the agent is published unproved live. In **Try it**, its framework reads "not proved live". Ask for a live proof once a key is added. |
 
-{/* screenshot to capture: /images/agents/agent-connect-card.png — The agent names the exact variable its code reads. The value goes into Secrets, never the chat. */}
+<Frame caption="The agent names the exact variable its code reads. The value goes into Secrets, never the chat.">
+  <img width="539" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/agents/agent-connect-card.webp" alt="Secret request card in the transcript with a key icon, the title The agent needs OPENAI_API_KEY, the reason The live run calls OpenAI with it to prove the agent answers. It stays in Secrets, never in the agent’s files, and a dark Add OPENAI_API_KEY button." />
+</Frame>
 
 <Warning>
 Never paste a key into a message: it lands in the transcript and the agent's context. Keys are never written into the agent's files or a commit. The live proof spends on your key, and so does every message in [Try it](/agents/try-it).
@@ -151,7 +153,9 @@ Ask the agent. It edits the agent's description, redraws the graph, proves every
 
 Building agents is a [skill](/skills/overview), **Agent builder**, that ships with Alpha. Click **Skills** in the sidebar and, on the **Installed** tab, switch its row off, or open it and turn off **Installed in your sessions**. That changes your sessions only.
 
-{/* screenshot to capture: /images/agents/skills-agent-builder-row.png — The row's switch is yours alone. */}
+<Frame caption="The row’s switch is yours alone.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/agents/skills-agent-builder-row.webp" alt="The Agent builder row on the Installed tab of the Skills page: the Agent builder name with agent-builder beside it, a one-line description, ships with Alpha and 8 files, 65 KB, then 12h ago, a switch turned on and an arrow that opens the skill." />
+</Frame>
 
 With it off, an attempt to build stops, and the agent tells you to switch the agent-builder skill back on in **Skills**. An agent already on the **Agent** tab still draws and runs. [Skills that ship with Alpha](/skills/built-in-skills) covers the admin switches.
 

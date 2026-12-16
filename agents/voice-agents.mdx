@@ -24,7 +24,9 @@ Alpha will:
 3. Build a server that holds the key, a page with a start button and a live transcript, and the tools the agent calls mid-conversation.
 4. Test every layer it can reach without a microphone, then tell you two or three things to say to it.
 
-{/* screenshot to capture: /images/agents/voice-agent-preview.png — The receptionist in its own tab: one button to start, a live state, and the conversation written out as it happens. */}
+<Frame caption="The receptionist in its own tab: one button to start, a live state, and the conversation written out as it happens.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/agents/voice-agent-preview.webp" alt="The Harbor Sailing School receptionist page in its own tab. On the left, a green panel titled Ask Ellie anything. with a voice orb, a Listening state pill above the states Listening, Thinking and Speaking, an orange End conversation button with a 02:14 timer, and a note that Ellie is an AI assistant and the conversation is transcribed. On the right, a Conversation panel marked Live transcript: the caller asks about taster sessions, Ellie gives the price, a check_availability row shows Taster afternoon, Sat 21 Nov, 4 places left, 1:00 – 4:00 PM, Ellie offers to book two places, and the caller’s reply is still being written." />
+</Frame>
 
 ## Choose a channel
 
@@ -54,12 +56,14 @@ Every conversation keeps a transcript whatever you answer: who spoke, what they 
 
 The provider's key stays on your app's server. The browser gets a token from it that expires within minutes, so the key never reaches a visitor's device. The agent asks for what it needs with cards in the transcript, so you never paste a key into a message.
 
-{/* screenshot to capture: /images/agents/voice-agent-requests.png — Two requests, two places: the key goes to Secrets, Twilio goes to Integrations. */}
+<Frame caption="Two requests, two places: the key goes to Secrets, Twilio goes to Integrations.">
+  <img width="683" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/agents/voice-agent-requests.webp" alt="One agent turn in the transcript. The agent says the OpenAI key goes into Secrets and Twilio is a connection under Integrations. Below are two cards: The agent needs OPENAI_API_KEY with an Add OPENAI_API_KEY button, and Twilio · the agent wants to use it with the reason To answer the school’s number and text confirmations and a Connect button." />
+</Frame>
 
 | Card | What to do |
 | --- | --- |
 | **The agent needs `OPENAI_API_KEY`** | Click **Add OPENAI_API_KEY**, paste the key into **Value** and click **Add secret**. The name is locked because the agent's code reads that exact name, and the secret goes to this session only. Then click **Tell the agent to continue**. See [Secrets](/secrets#what-happens-when-the-agent-needs-a-key). |
-| **The agent wants to use Twilio** | Click **Connect Twilio**. Under **Connect with your account credentials**, enter **Account SID : Auth Token** in the form `ACxxxxxxxx:your-auth-token` and click **Connect**. Alpha keeps it with your connections, never in the session. See [Connect an app](/integrations/connect-apps#when-the-agent-asks-you-to-connect). |
+| **Twilio · the agent wants to use it** | Click **Connect**. Under **Connect with your account credentials**, enter **Account SID : Auth Token** in the form `ACxxxxxxxx:your-auth-token` and click **Connect**. Alpha keeps it with your connections, never in the session. See [Connect an app](/integrations/connect-apps#when-the-agent-asks-you-to-connect). |
 
 The agent doesn't wait for Twilio. It builds and tests the browser version, says what it asked for, and ends its turn. Click **Tell the agent to continue** once you're connected, and it adds the phone side. Your app reaches Twilio through your [connections](/integrations/in-your-app), so it holds no Twilio credentials of its own.
 
@@ -107,7 +111,9 @@ sequenceDiagram
 
 With phone calls, the app also gets a calls page: each call's number, time, duration and how it ended, its transcript, and its recording when recording is on. It shows people's numbers and words, so it sits behind your [app's sign-in](/workspace/app-sign-in). Recordings and transcripts are kept for 30 days unless you tell the agent otherwise, and are deleted together.
 
-{/* screenshot to capture: /images/agents/voice-agent-calls-page.png — Every call keeps its transcript. The player appears only when recording is on. */}
+<Frame caption="Every call keeps its transcript. The player appears only when recording is on.">
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/agents/voice-agent-calls-page.webp" alt="The calls page of the Harbor Sailing School app, signed in as Maya Chen with a Sign out button. On the left, Calls (Kept for 30 days) lists calls from +44 7700 numbers by day, each with its time, duration, an outcome tag such as Booked a taster, Handed to staff, Answered or Caller hung up, and a Recorded mark. The open call, +44 7700 900123 on Sun 15 Nov at 09:42, lasted 3m 12s and ended Booked a taster. It has an audio player at 0:41 / 3:12 with 1× and Download, a note that the recording and transcript are deleted together on 15 Dec, and a timestamped transcript that starts with This call is recorded. and includes check_availability and book_taster rows." />
+</Frame>
 
 ## Pick a runtime
 

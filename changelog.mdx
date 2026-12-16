@@ -8,6 +8,16 @@ import { appUrl, sizeMedium, sideChatsMax, resourcesWindow, feedbackFiles, turnM
 
 The changelog lists what changed in Alpha, newest release first. Each entry describes something you can see or do, and links to the section that explains it. For what Alpha does today, start with [How Alpha works](/get-started/how-alpha-works).
 
+<Update label="December 15, 2026" description="v0.3.1: routines no longer break a session's page" tags={["Fixed"]}>
+
+v0.3.1 fixes a problem that could replace a session's page with an error when one of its routines changed.
+
+### Fixed
+
+- A session with [routines](/routines#run-pause-and-edit-a-routine) no longer shows "This view couldn't be shown." when one of its routines is saved, or a run of it starts or ends.
+
+</Update>
+
 <Update label="December 8, 2026" description="v0.3.0: Lyzr Account, Alpha from other agents, side chats, machine sizes, safer publishing" tags={["New", "Improved", "Fixed"]}>
 
 v0.3.0 signs you in with a **Lyzr Account**, lets outside agents such as Claude Code [work in Alpha as you](/integrations/use-alpha-from-other-agents), and adds [side chats](/chat/side-chats) for a question while the agent works. Sessions get a [machine size](/sessions/machines#choose-a-size) and a **Resources** tab, every publish passes a [security check](/publish/publish-your-app#the-security-check) first, and memory is now a [tree of pages](/account/memory).

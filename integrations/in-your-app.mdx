@@ -48,8 +48,6 @@ The key appears in two places. Both show the same key for the open session.
   </Tab>
 </Tabs>
 
-{/* screenshot to capture: /images/integrations/alpha-tools-builtin-panel.png — Alpha tools is a built-in, so there is nothing to connect. Its panel carries the same key card. */}
-
 Both have two rows, named after the variables your app reads: `ALPHA_TOOLS_URL`, your Alpha's address for tools, and `ALPHA_TOOLS_API_KEY`, the session's key, masked until you reveal it.
 
 | In the Secrets tab | In Integrations | What it does |
@@ -61,7 +59,7 @@ Both have two rows, named after the variables your app reads: `ALPHA_TOOLS_URL`,
 | **Rotate key** (tooltip "Rotating stops every copied key; live apps need a republish.") | **Rotate** | Replaces the key at once, with no confirmation, and shows the new key. In Integrations the button reads **Rotated ✓** for a moment. See [Rotate the key](#rotate-the-key). |
 
 <Frame caption="The key stays masked until you click Reveal.">
-  <img width="313" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@58eedb94bb2d6967b744d5e09145c5a912f17767/images/integrations/tools-key-card.webp" alt="The card This session's key: Set for you in every shell and on every deployment. For an exported copy, put these two in its .env. Rotating invalidates every copy; deployments need a redeploy. Rows ALPHA_TOOLS_URL https://alpha.example.com/tools and ALPHA_TOOLS_API_KEY masked as dots each have a copy button, above the buttons Reveal, Copy .env lines and Rotate." />
+  <img width="313" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/integrations/tools-key-card.webp" alt="The card This session's key: Set for you in every shell and on every deployment. For an exported copy, put these two in its .env. Rotating invalidates every copy; deployments need a redeploy. Rows ALPHA_TOOLS_URL https://alpha.example.com/tools and ALPHA_TOOLS_API_KEY masked as dots each have a copy button, above the buttons Reveal, Copy .env lines and Rotate." />
 </Frame>
 
 ## Run your app outside Alpha
@@ -80,7 +78,9 @@ When you download or push an app and run it on your own machine or host, it no l
   </Step>
 </Steps>
 
-{/* screenshot to capture: /images/integrations/tools-key-card-revealed.png — After Reveal, the key shows in part. Copy .env lines confirms with Copied. */}
+<Frame caption="After Reveal, the key shows in part. Copy .env lines confirms with Copied.">
+  <img width="454" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/integrations/tools-key-card-revealed.webp" alt="The card This session's key after Reveal: ALPHA_TOOLS_URL https://alpha.example.com/tools and ALPHA_TOOLS_API_KEY shown in part as atk_example_7H…m4Rt8Wz1, each with a copy button, above the buttons Hide, Copied and Rotate." />
+</Frame>
 
 ## Rotate the key
 
