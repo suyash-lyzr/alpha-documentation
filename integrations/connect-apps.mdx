@@ -10,7 +10,9 @@ Connecting an app links your account on an outside service, such as Gmail, Slack
 Nothing is pasted into a message. You sign in or type a key in Alpha's own forms, and the connection is kept by Alpha, never on your session's machine. If you don't see an app in the list, it isn't turned on for your Alpha. Ask your administrator.
 </Note>
 
-{/* screenshot to capture: /images/integrations/connector-detail-signin.png — An app's panel shows how you connect it and every function the agent gets once you do. */}
+<Frame caption="An app's panel shows how you connect it and every function the agent gets once you do.">
+  <img width="480" src="/images/integrations/connector-detail-signin.webp" alt="The Gmail detail dialog from the Integrations page: the Gmail logo, the category COMMUNICATION, the name Gmail with its Verified check, and the badges Connector and OAuth. Under the line Send, read, search and label email in your Gmail inbox., a card reads Sign in to Gmail, One consent on your account. The connection acts as you, in every session you own., with a Sign in button. Below, Connector scopes, The functions this connector gives the agent, its apps and its agents., with the count 8, lists Send email (GMAIL__SEND_EMAIL), Create draft, List messages, Get message and Search threads, each with a short description." />
+</Frame>
 
 ## Sign in to an app
 
@@ -26,7 +28,9 @@ Most apps connect through the app's own consent page, which Alpha opens in a sma
   <Step title="Approve, and let the window close">
     Approve the access. The window's last page reads "Connected" and "You can close this window and go back to your chat.", and then closes itself. In Alpha, the app's card now shows **Active**.
 
-    {/* screenshot to capture: /images/integrations/oauth-popup-connected.png — You rarely see this page for long, because it closes itself. */}
+    <Frame caption="You rarely see this page for long, because it closes itself.">
+  <img width="520" src="/images/integrations/oauth-popup-connected.webp" alt="The sign-in window's last page: a card with a green check mark and the Alpha mark, the heading Connected and the line You can close this window and go back to your chat." />
+</Frame>
   </Step>
 </Steps>
 
@@ -46,7 +50,9 @@ Some apps ask for a key, account credentials or a few details instead of a conse
   <Tab title="API key">
     The panel shows **Connect with an API key**. Paste the key into **API key**, then click **Connect**. The key is kept by Alpha, never in a session.
 
-    {/* screenshot to capture: /images/integrations/connector-apikey-form.png — The key is kept by Alpha, not on your session's machine. */}
+    <Frame caption="The key is kept by Alpha, not on your session's machine.">
+  <img width="480" src="/images/integrations/connector-apikey-form.webp" alt="The Resend detail dialog with the badges Connector and API key. A card reads Connect with an API key, Stored by the connector service, never in a session. Rotate it there; disconnect here to remove it. The API key field holds a masked key, with a Show eye button beside it, above a Connect button. Below, Connector scopes with the count 4 lists Send email, Get email, List domains and Create contact." />
+</Frame>
 
     Other apps ask for their key as a labelled field instead. Those use the **Extra fields** form.
   </Tab>
@@ -66,7 +72,9 @@ Alpha doesn't try a key you type against the app when you connect, and **Test co
 
 Once an app is connected, its card shows **Active** and its panel reads **Connected**. The panel says the app's functions are now in the agent's tool list and in every app the agent builds. It starts "Signed in with Alpha's shared client" for an app you signed in to, and "Linked" for any other.
 
-{/* screenshot to capture: /images/integrations/connector-detail-connected.png — A green line under Test connection means your account is still linked. */}
+<Frame caption="A green line under Test connection means your account is still linked.">
+  <img width="480" src="/images/integrations/connector-detail-connected.webp" alt="Part of the connected Gmail panel: the buttons Test connection and Disconnect, and under them a green line with a check mark, Tool service reached, the app is configured and your account is linked · 412 ms. Below, Connector scopes, The functions this connector gives the agent, its apps and its agents., with the count 8 and the first function, Send email (GMAIL__SEND_EMAIL)." />
+</Frame>
 
 | Control | What it does |
 | --- | --- |
@@ -90,7 +98,9 @@ A connection belongs to your account, so Alpha updates the agent's tool list eve
 
 When the agent needs an app you haven't connected, it posts a Connect card in the [transcript](/chat/transcript) with its reason. It doesn't wait: it carries on with the parts that don't depend on the app, such as logging emails instead of sending them, and finishes its turn.
 
-{/* screenshot to capture: /images/integrations/chat-connect-card-waiting.png — One row says what the agent wants and why, and Connect opens that app alone, without leaving the session. */}
+<Frame caption="One row says what the agent wants and why, and Connect opens that app alone, without leaving the session.">
+  <img width="625" src="/images/integrations/chat-connect-card-waiting.webp" alt="In the transcript, the agent writes Sending email needs your Gmail account, so I'll ask for it and build the job meanwhile. Below it, a one-row card shows the Gmail logo, Gmail · the agent wants to use it, the reason To email each student a reminder the evening before class., and a Connect button." />
+</Frame>
 
 The card is one row: the app's logo, "Gmail · the agent wants to use it", the agent's reason under it, and a **Connect** button. When the agent asks for several apps in a row, their cards join into one list.
 
@@ -102,7 +112,9 @@ A sign-in you start from a Connect card always comes back to that session, even 
 
 Each open request also sits in a tray above the composer, so it stays in reach after the card scrolls away. A row reads "Connect **Gmail** · the agent asked for it" with a **Connect** button. Once the app is connected, the row reads "**Gmail** is connected · tell the agent to carry on" with **Continue**.
 
-{/* screenshot to capture: /images/integrations/composer-connect-dock.png — Two requests fold into one tray row; click it to see each app with its own Connect button. */}
+<Frame caption="Two requests fold into one tray row; click it to see each app with its own Connect button.">
+  <img width="636" src="/images/integrations/composer-connect-dock.webp" alt="The tray above the composer, unfolded. Its top row shows the Gmail and Slack logos and 2 connections · the agent asked for them, with an arrow to fold it. Under it, two rows: Connect Gmail · the agent asked for it and Connect Slack · the agent asked for it, each with its own Connect button and a dismiss cross. The empty composer with the model chip gpt-6.2-sol sits below." />
+</Frame>
 
 When the agent has asked for two or more apps, the tray folds them into one row with their logos, such as "2 connections · the agent asked for them", or "1 of 2 connected" once you have connected some. Click the row to unfold it and see each app with its own button.
 

@@ -17,7 +17,9 @@ By the end of this guide you will have:
 - a signup form that saves each email to a database;
 - the page live at a public `https://` address you can send to anyone.
 
-{/* screenshot to capture: /images/guides/landing-00-result.png — The finished Harbor Sailing School page at its published address. */}
+<Frame caption="The finished Harbor Sailing School page at its published address.">
+  <img src="/images/guides/landing-00-result.webp" alt="The Harbor Sailing School landing page session. The chat ends with Deploy this as harbor-sailing. and the reply Harbor Sailing School is live at https://harbor-sailing.alpha.app, with the signup form and its own database in place and the security check passed. The Preview shows the finished page: a Harbor Sailing School header with Courses, First lesson, Instructors, Find us and Book a taster; the hero WEEKENDS · APRIL TO OCTOBER, Learn to sail this summer., a two-line paragraph, an orange Book a taster afternoon button and a photo of a dinghy with an orange sail in the harbour; then a green Get the season dates band with an email field and Get the dates. The Preview bar’s Publish button has a green dot, and the tabs read Preview, Database and Publish." />
+</Frame>
 
 ## Before you start
 
@@ -54,7 +56,9 @@ If you don't see **Publish** on the Preview's bar, publishing isn't turned on fo
     2. Open its [design-system skill](/skills/built-in-skills), which exists to keep pages from looking like generic AI output.
     3. Ask you three visual questions, one at a time in a dock above the composer, and wait for your answers before writing any code. It may ask one practical question first, such as what content the page needs.
 
-    {/* screenshot to capture: /images/guides/landing-01-prompt.png — Your first message creates the session; the look is left for the agent to ask about. */}
+    <Frame caption="Your first message creates the session; the look is left for the agent to ask about.">
+  <img src="/images/guides/landing-01-prompt.webp" alt="A new session titled Harbor Sailing School landing page. The first message asks for a landing page for Harbor Sailing School with a hero and one call to action, what a first lesson is like, the three courses Taster afternoon, Weekend course and Junior club, meet the instructors and how to find us, ending Ask me about the look before you build. The agent replies I’ll start from the design-system skill, so the page gets a look of its own rather than a template., with 1 command and Reading the workspace… under it, and a stop button in the composer." />
+</Frame>
   </Step>
 
   <Step title="Pick a direction from the three visual questions">
@@ -68,7 +72,9 @@ If you don't see **Publish** on the Preview's bar, publishing isn't turned on fo
 
     The agent turns your picks into a short design brief in the transcript and saves it as `styleguide.md` at the project root, so later changes keep the same look. Then it builds the page and starts it. The [**Preview**](/workspace/preview) tab opens by itself as soon as the page answers.
 
-    {/* screenshot to capture: /images/guides/landing-02-directions.png — Three questions, four options each; the agent's recommendation comes first. */}
+    <Frame caption="Three questions, four options each; the agent's recommendation comes first.">
+  <img src="/images/guides/landing-02-directions.webp" alt="The card The agent has questions, Waiting for you, Answer them just above the message box, and below it the question dock: Which palette fits Harbor Sailing School?, 1 of 3, with four options, each with four colour swatches: Harbour green (Recommended), deep sea green on warm sand with one sunset orange for the call to action; Morning fog; Classic navy; Chalk and coral; then Something else, 0 of 3 answered, Skip and the send arrow, above the composer." />
+</Frame>
   </Step>
 
   <Step title="Review it at phone width">
@@ -76,7 +82,9 @@ If you don't see **Publish** on the Preview's bar, publishing isn't turned on fo
 
     The agent already checks its pages at laptop, small-laptop and phone sizes before it calls them done, so this pass is about taste. Scroll the whole page and note what you'd change. The Preview reloads itself each time the agent finishes a turn, so you always see the latest version.
 
-    {/* screenshot to capture: /images/guides/landing-03-mobile.png — Mobile · 390px narrows the page in place, without leaving Alpha. */}
+    <Frame caption="Mobile · 390px narrows the page in place, without leaving Alpha.">
+  <img src="/images/guides/landing-03-mobile.webp" alt="The Preview set to Mobile · 390px, its phone icon selected in the toolbar. The page is narrowed to a phone column: the Harbor Sailing School header with Book a taster, WEEKENDS · APRIL TO OCTOBER, the headline Calm water, steady hands., a long paragraph, the orange Book a taster afternoon button, No experience needed. Ages 8 and up. and the harbour photo. The chat beside it shows the answered questions, the design brief and the agent’s message that the page is running in the Preview." />
+</Frame>
   </Step>
 
   <Step title="Fix things by drawing on the page">
@@ -90,7 +98,9 @@ If you don't see **Publish** on the Preview's bar, publishing isn't turned on fo
 
     To change a word yourself, choose **Edit** (the **T** beside **Draw** and **Select**): "Retype text right on the page, then send the changes to the agent". Click any text and type over it. A bar along the bottom counts your changes, for example "2 text changes", with **Clear** to put the text back and **Send** to send them to the agent, which puts them in the source. Edit changes plain text only. For a colour, a size or spacing, click **Select**, click the element and say what to change. Both are covered in [point at and draw on your app](/workspace/point-and-draw).
 
-    {/* screenshot to capture: /images/guides/landing-04-draw.png — Number your pins, then refer to them by number in your message. */}
+    <Frame caption="Number your pins, then refer to them by number in your message.">
+  <img src="/images/guides/landing-04-draw.webp" alt="The Preview in Draw mode at phone width. A red box surrounds the headline Calm water, steady hands., a red pin numbered 2 sits beside the long paragraph, a red pin numbered 1 and a red arrow point at the Book a taster afternoon button. The dock along the bottom shows Draw, Arrow, Box and Numbered pin, then Undo, Clear all marks, Cancel and Add to chat." />
+</Frame>
   </Step>
 
   <Step title="Add a signup form that saves emails">
@@ -112,7 +122,9 @@ If you don't see **Publish** on the Preview's bar, publishing isn't turned on fo
 
     Test it in the Preview: type an email and submit it. Then click **+** at the end of the workspace's tab strip and pick **Database** under **Add a tab**. The tab opens and stays with the session from then on. Pick the signups table and stay on **Data**. Your test row is there. You can also [browse, edit and query the data](/workspace/database-data) from this tab.
 
-    {/* screenshot to capture: /images/guides/landing-05-signups.png — Each submission becomes a row in the session's database. */}
+    <Frame caption="Each submission becomes a row in the session's database.">
+  <img src="/images/guides/landing-05-signups.webp" alt="The Database tab on the harbor database with the signups table picked and Data selected. The grid has the columns id int4, email text and created_at timestamptz, and one row: 1, maya@harbor-sailing.com, 2026-11-15T09:58:41Z. The chat beside it ends with the agent’s message that the Get the season dates form saves each signup to a signups table with the time it arrived." />
+</Frame>
   </Step>
 
   <Step title="Publish and share the address">

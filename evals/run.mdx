@@ -33,7 +33,9 @@ If you see "AI review is graded by …, the model your agent runs on.", the revi
 
 A model can answer the same question differently each time. One run per test case shows the agent *can* get it right; several show whether it does so *reliably*. Open **Advanced** and choose **Run each test case**: **once**, **2 times**, **3 times** or **5 times**. Each extra run multiplies the agent runs and AI review calls, and the cost card reprices once the change saves itself.
 
-{/* screenshot to capture: /images/evals/evals-run-advanced.png — More runs catch answers that are right only some of the time, and cost more. */}
+<Frame caption="More runs catch answers that are right only some of the time, and cost more.">
+  <img src="/images/evals/evals-run-advanced.webp" alt="The Run step of the harbor-support eval, titled Set up the run: Each test case runs 3 times on your agent, then gets graded. WHAT’S TESTED shows Harbor Sailing School Inbox Triage · the whole agent, Google ADK · gpt-6.2-sol · 1 step · 12 test cases. AI REVIEWER MODEL is set to GPT-6.2-Astra. Quality metrics, 3 on, lists Task completion and Hallucinations, both Required, and Test-case questions, then Format checks, always on · 24 checks. Advanced is open: Run each test case is set to 3 times, with More runs catch answers that are right only some of the time, and cost more., then AI reviewer gpt-6.2-astra, asks each question once, and Setup file with Edit suite.yaml. The ESTIMATED COST card reads About $0.42: 36 agent runs $0.15, AI review · 36 calls $0.27, Format checks free, above Spending limit and Run evaluation. The footer reads 12 test cases, each run 3 times." />
+</Frame>
 
 The evals Alpha writes run each test case once. Raise the count when a case passes one run and fails the next. Under **Setup file**, the **Edit** button, named after the eval's file, opens that eval's setup file if you'd rather change it by hand.
 
@@ -144,7 +146,9 @@ A run keeps going when you close the tab. The session's machine stays awake whil
 | "The file changed in the sandbox while you edited" | The agent edited the eval's setup file too. Click **Take the file** or **Keep my edits**. |
 | "Two evals of … save their runs under one name" | Two of the agent's evals give the same name, so neither can run. Click **Ask Alpha to rename one**. |
 
-{/* screenshot to capture: /images/evals/evals-run-unpriced.png — An unpriced model blocks the run until Alpha adds its price or you pick another reviewer. */}
+<Frame caption="An unpriced model blocks the run until Alpha adds its price or you pick another reviewer.">
+  <img width="325" src="/images/evals/evals-run-unpriced.webp" alt="The ESTIMATED COST card on the Run step reading About $0.05: 12 agent runs $0.05, AI review · 12 calls not priced, Format checks free. A shaded block reads No price for llm: model gpt-6.2-astra has no price row, so the run can’t start yet. Alpha can add the price, or pick another reviewer model., with an Ask Alpha to price it button. Below are the Spending limit field set to none and a greyed-out Run evaluation button." />
+</Frame>
 
 Warnings that don't block the run show as one line in the cost card, with **Ask Alpha to fix it**.
 

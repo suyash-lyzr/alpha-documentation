@@ -60,7 +60,9 @@ The dialog works like the page, with a few differences: its first sub-tab is cal
 
 Every card tells you what a thing is, how it signs in and whether it is on.
 
-{/* screenshot to capture: /images/integrations/integrations-card-anatomy.png — One card, with its six parts numbered: logo, Verified, category, action or status, type badge and auth badge. */}
+<Frame caption="One card, with its six parts numbered: logo, Verified, category, action or status, type badge and auth badge.">
+  <img width="504" src="/images/integrations/integrations-card-anatomy.webp" alt="The Gmail card from the catalog with six numbered markers: 1 on the Gmail logo with its green dot, 2 beside the Verified check after the name Gmail, 3 after the category Communication, 4 beside the green Active pill at the top right, 5 under the Connector type badge and 6 under the OAuth auth badge. The card's description reads Send, read, search and label email in your Gmail inbox." />
+</Frame>
 
 1. **Logo.** A server with no mark of its own shows the MCP glyph. Once the thing is on, a green dot sits on the logo.
 2. **Verified.** The check beside the name means Alpha curated it. Servers you add yourself don't get the check.
@@ -99,8 +101,6 @@ When a remote server's sign-in has expired and can't be refreshed, its detail re
 
 Click a built-in to see what the agent works from: a **Built into Alpha** box, a **What the agent gets** list of its variables for those that set any, and a collapsed **What the agent will follow** section. Expand it to read, word for word, the recipe the agent follows for that service.
 
-{/* screenshot to capture: /images/integrations/integrations-builtin-postgres.png — The recipe under What the agent will follow is the same text the agent reads. */}
-
 ## Where does a connection reach?
 
 A connection belongs to your account, not to one session. Sign in to Gmail once and every session you own can use it.
@@ -122,7 +122,9 @@ Connecting, disconnecting or revoking something updates every running session of
 
 The **Connected** tab lists every connector you signed in to and every MCP server that is on, your own servers included. Built-in services never appear there. Its count matches the badge on the sidebar's **Integrations** row.
 
-{/* screenshot to capture: /images/integrations/integrations-page-connected.png — Connected gathers connectors and MCP servers of both kinds in one list. */}
+<Frame caption="Connected gathers connectors and MCP servers of both kinds in one list.">
+  <img src="/images/integrations/integrations-page-connected.webp" alt="The Integrations page with the lede Sign in once and build with it across your sessions, apps and agents — 5 connected. The Connected · 5 tab is selected beside Connectors and MCPs. Five cards, each with a green Active pill: Context7 (Local MCP, No auth), Gmail (Connector, OAuth), Linear (Remote MCP, OAuth), Notion (Connector, OAuth) and Slack (Connector, OAuth)." />
+</Frame>
 
 With nothing on, the tab reads "Nothing connected yet — sign in to a connector or install an MCP server."
 

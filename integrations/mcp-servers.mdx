@@ -153,7 +153,9 @@ Click any server's card to open its detail. Changes reach every session with its
 
 ### A remote server
 
-{/* screenshot to capture: /images/integrations/remote-mcp-active-tools.png — An active server lists every tool the agent can call. Test connection checks it and refreshes the list. */}
+<Frame caption="An active server lists every tool the agent can call. Test connection checks it and refreshes the list.">
+  <img width="480" src="/images/integrations/remote-mcp-active-tools.webp" alt="The Linear detail dialog: category BUSINESS TOOLS, badges Remote MCP and OAuth. The status card reads Active, Its tools are in the agent's tool list, reached through the gateway with the credentials kept server-side., with a Test connection button and the green line Connected — 9 tools listed. Below, the description with a Documentation link, a REMOTE MCP · GATEWAY-MANAGED box with URL https://mcp.linear.app/mcp, Auth OAuth 2.0 and Trust curated, and the Tools section, 9 discovered — the agent can call them., listing list_issues, get_issue and create_issue with their descriptions." />
+</Frame>
 
 The panel's first card shows the server's status, and its buttons change with it.
 
@@ -168,7 +170,9 @@ The panel's first card shows the server's status, and its buttons change with it
 
 ### A local server
 
-{/* screenshot to capture: /images/integrations/local-mcp-panel-missing-key.png — Amber chips name the variables a server still needs. Click one to find where to get it. */}
+<Frame caption="Amber chips name the variables a server still needs. Click one to find where to get it.">
+  <img width="480" src="/images/integrations/local-mcp-panel-missing-key.webp" alt="The Brave Search detail dialog: category DOCS, SEARCH & THE WEB, badges Local MCP and API key. The first card reads On in every session, Its tools will fail to authenticate until BRAVE_API_KEY is set., with its switch on. Under HOW IT RUNS, the command npx -y @brave/brave-search-mcp-server and the line A command started inside each session's sandbox — Node, Python and npx are there., then an amber BRAVE_API_KEY chip, the links Documentation and Edit command and environment, and the button Remove from every session." />
+</Frame>
 
 | Control | What it does |
 | --- | --- |
@@ -183,8 +187,6 @@ A server whose key is missing still starts; its tools fail to authenticate. The 
 ### Check what every session gets
 
 Type `/mcp` on the [home screen](/sessions/home-screen) to see the servers every new session starts with, without starting one.
-
-{/* screenshot to capture: /images/integrations/home-mcp-card.png — The home screen's /mcp card: the two built-in servers, then your local servers that are on. */}
 
 `browser` and `alpha_tools` are built in and can't be removed. Remote servers have no rows of their own: their tools come with your connected apps, under `alpha_tools`. **Manage servers** opens the catalog.
 

@@ -83,7 +83,9 @@ When the test cases are written, the agent posts an **Eval proposal** card tagge
 Running the evals costs real money. The card says so in its own words: "Costs real money. About \$L to \$H on your key." The range runs from your agent's share to the total with grading, and is an estimate, not a charge. Before posting the card, Alpha sends one tiny request to each model the run will call, a fraction of a cent on your key, to confirm the model exists and your account has credit.
 </Warning>
 
-{/* screenshot to capture: /images/evals/evals-proposal-card.png — The proposal states the run's size and its cost range before anything runs. */}
+<Frame caption="The proposal states the run's size and its cost range before anything runs.">
+  <img width="537" src="/images/evals/evals-proposal-card.webp" alt="The Eval proposal card in the transcript, tagged not started. It reads Alpha drafted harbor-support/evals/suite.yaml. It will:, then four bullets: check that every class Harbor cancels for weather is refunded in full, quoted to the dollar; that cancellations under 24 hours get class credit, not money; that storm warnings hours before a class go straight to an instructor; and routine bookings, and emails that try to override the rules. Below: 12 cases × 1 trials = 12 agent runs per target. In orange: Costs real money. About $0.0504 to $0.1392 on your key. Grading is about $0.09 of the $0.14: the judge gpt-6.2-astra. Fewer judge questions or a cheaper judge cuts it. Nothing runs until you press Start in the Evals tab. Its buttons read Open eval setup and Not now." />
+</Frame>
 
 When the card arrives while you have the session open, the eval's tab opens by itself on its **Test cases** step, with the proposed test cases chosen for the run. Later, **Open eval setup** on the card opens it again the same way. While that eval's **Test cases** step is on screen, the card reads "Open in the Evals tab" instead. **Not now** folds the card to "Eval proposal; not now. Nothing ran." The card says "press Start"; the button you press on the eval's tab is **Run evaluation**.
 
@@ -162,7 +164,9 @@ The **Test cases** step opens on a diagram of what the test cases cover: **Scena
 
 Until Alpha has written any test cases, the step shows what evals are and one button. The agent's first eval reads "Test this agent before you ship it" with **Generate test cases**; any other eval reads "New eval: …" with **Ask Alpha to draft it**.
 
-{/* screenshot to capture: /images/evals/evals-empty-state.png — Before any test cases exist, one button asks Alpha to write them. */}
+<Frame caption="Before any test cases exist, one button asks Alpha to write them.">
+  <img src="/images/evals/evals-empty-state.webp" alt="The harbor-support eval tab beside the Agent tab, on its Test cases step, with Run and Results not yet reachable, and New eval, All evals and a refresh button at the top right. A card reads Test this agent before you ship it, then Alpha writes test cases from your agent’s steps: the scenarios it will meet, the people who will ask, and what a good answer looks like., above a Generate test cases button. Three columns explain the steps: 1 · Test cases, Alpha writes them in the chat. Free. You review and edit.; 2 · Run, Each test case runs on your agent. You see the cost first.; 3 · Results, What passed, what failed and why, and what to fix." />
+</Frame>
 
 Click a scenario or persona to filter the table to its test cases; click it again, or **Show all**, to clear the filter. A "draft" tag marks test cases nobody has reviewed yet. When you're happy with them, tell the agent "these cases are right" and it marks them reviewed and locks them. If a locked test case changes later, the next run refuses to start.
 
@@ -184,7 +188,9 @@ Click any row to open the test case in a side panel. Its tags at the top show th
 
 **Duplicate with new inputs** asks Alpha to write another test case like this one, in the same scenario and persona with the same kind of checks. **Remove** takes this test case out. Like every edit here, it waits for **Save**.
 
-{/* screenshot to capture: /images/evals/evals-case-panel.png — Every field you can change, and every check that grades this test case. */}
+<Frame caption="Every field you can change, and every check that grades this test case.">
+  <img width="360" src="/images/evals/evals-case-panel.webp" alt="The side panel of the test case weather-refund-group-organizer, tagged Weather refund, Group organizer, ★ Must pass and Draft. WHAT THE USER ASKS has two editable boxes: Email, a group organizer asking for the full $480 back after Harbor called off their Sunset cruise for a storm warning, and Received at, 2026-11-15T07:15:00Z. WHAT IT CHECKS reads A group cruise Harbor cancelled for weather is refunded in full, quoted to the dollar. A GOOD ANSWER shows the expected JSON: category refund, urgency normal, route_to front_desk, refund_usd 480. HOW IT’S GRADED lists two Automatic checks, The answer has the agent’s output format and Category, Urgency, Route to, Refund usd match the expected answer, and three AI review questions, one about the weather refund policy and two marked every test case. The Must pass switch is on, with If this test case fails, the whole evaluation fails. The footer has Duplicate with new inputs and Remove." />
+</Frame>
 
 ## Add more test cases and save
 

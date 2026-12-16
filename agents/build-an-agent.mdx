@@ -120,7 +120,9 @@ The live run reads the key the description names, usually `OPENAI_API_KEY`. The 
 | **Add a key now** | A card reads "The agent needs OPENAI_API_KEY". Click **Add OPENAI_API_KEY**, paste the value, then **Tell the agent to continue**. The agent checks the key and proves. |
 | **Skip the live run** | Every other stage runs and the agent is published unproved live. In **Try it**, its framework reads "not proved live". Ask for a live proof once a key is added. |
 
-{/* screenshot to capture: /images/agents/agent-connect-card.png — The agent names the exact variable its code reads. The value goes into Secrets, never the chat. */}
+<Frame caption="The agent names the exact variable its code reads. The value goes into Secrets, never the chat.">
+  <img width="539" src="/images/agents/agent-connect-card.webp" alt="Secret request card in the transcript with a key icon, the title The agent needs OPENAI_API_KEY, the reason The live run calls OpenAI with it to prove the agent answers. It stays in Secrets, never in the agent’s files, and a dark Add OPENAI_API_KEY button." />
+</Frame>
 
 <Warning>
 Never paste a key into a message: it lands in the transcript and the agent's context. Keys are never written into the agent's files or a commit. The live proof spends on your key, and so does every message in [Try it](/agents/try-it).
@@ -151,7 +153,9 @@ Ask the agent. It edits the agent's description, redraws the graph, proves every
 
 Building agents is a [skill](/skills/overview), **Agent builder**, that ships with Alpha. Click **Skills** in the sidebar and, on the **Installed** tab, switch its row off, or open it and turn off **Installed in your sessions**. That changes your sessions only.
 
-{/* screenshot to capture: /images/agents/skills-agent-builder-row.png — The row's switch is yours alone. */}
+<Frame caption="The row’s switch is yours alone.">
+  <img src="/images/agents/skills-agent-builder-row.webp" alt="The Agent builder row on the Installed tab of the Skills page: the Agent builder name with agent-builder beside it, a one-line description, ships with Alpha and 8 files, 65 KB, then 12h ago, a switch turned on and an arrow that opens the skill." />
+</Frame>
 
 With it off, an attempt to build stops, and the agent tells you to switch the agent-builder skill back on in **Skills**. An agent already on the **Agent** tab still draws and runs. [Skills that ship with Alpha](/skills/built-in-skills) covers the admin switches.
 

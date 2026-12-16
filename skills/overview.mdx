@@ -129,7 +129,9 @@ Alpha will:
 2. Install it under your skills when the turn ends.
 3. Add a line to the transcript, and give every session the skill from its next message.
 
-{/* screenshot to capture: /images/skills/chat-skill-published-log.png — The transcript says when a skill has left the session and joined your skills. */}
+<Frame caption="The transcript says when a skill has left the session and joined your skills.">
+  <img width="625" src="/images/skills/chat-skill-published-log.webp" alt="The end of a turn in the transcript. The agent's reply says it wrote release-steps from what the session ran and that it joins your skills when the turn ends. Below, the unfolded 1 tool row shows the notice Published $release-steps from this session — every session gets it from its next message; manage it under Skills." />
+</Frame>
 
 On the Skills page its source reads "written by the agent in “Harbor bookings”", and in its dialog that line links back to the session. It stays in step with that session: when the agent changes the skill there, your copy follows at the end of that turn. If the transcript instead says "The skill $release-steps in this sandbox was not published", the reason follows it, usually a name that's already taken.
 
@@ -137,7 +139,9 @@ On the Skills page its source reads "written by the agent in “Harbor bookings�
 
 A row's switch takes the skill in or out of your sessions. Click elsewhere on the row to open its dialog.
 
-{/* screenshot to capture: /images/skills/skills-dialog-own.png — Your own skill is yours to switch, edit and remove. */}
+<Frame caption="Your own skill is yours to switch, edit and remove.">
+  <img width="693" src="/images/skills/skills-dialog-own.webp" alt="The dialog of the skill Booking emails, marked YOURS: booking-emails · by Maya Chen · agent, the link written by the agent in “Harbor bookings” with 4 files · 4 KB, and the line Kept in step with the sandbox: when the agent changes it there, the copy here follows at the end of that turn. Two switches are on: Installed in your sessions and Let the agent use it on its own. The SKILL.md editor shows the frontmatter and the start of the instructions, with an Expand link, above a FILES · 4 list. The footer holds Remove, Close and Save." />
+</Frame>
 
 | Control | What it does |
 | --- | --- |
@@ -156,7 +160,9 @@ To use a skill on purpose, mention it in the [composer](/chat/composer).
 
 Type `/skills` in any session to see what the agent can use there.
 
-{/* screenshot to capture: /images/skills/composer-dollar-skill-picker.png — In a Codex session, $ lists every skill the agent can load. */}
+<Frame caption="In a Codex session, $ lists every skill the agent can load.">
+  <img width="415" src="/images/skills/composer-dollar-skill-picker.webp" alt="A Codex session's composer holding $, with the skill list open above it: $booking-emails and $release-steps first, then $artifacts, $database, $deploying, $drawings, $generating-images, $integrations and $memory, each with the start of its description. The list's footer reads navigate, select, esc dismiss and skills. The composer below shows the model chip gpt-6.2-sol." />
+</Frame>
 
 <Warning>
 Removing a skill you wrote here deletes its only copy, and it can't be undone. Switch it off instead if you might want it back. A skill imported from GitHub can be imported again.

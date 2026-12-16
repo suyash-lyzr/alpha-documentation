@@ -35,7 +35,9 @@ Pick a range at the top right: **Today**, **7 days**, **30 days** or **All time*
 
 Some columns appear only in a wide window. Until your first turn, the page reads "No usage yet".
 
-{/* screenshot to capture: /images/account/usage-chart-hover.png — Hover a bar to read that day's cost and turn count. Illustrative values. */}
+<Frame caption="Hover a bar to read that day's cost and turn count.">
+  <img src="/images/account/usage-chart-hover.webp" alt="The SPEND BY DAY chart for Oct 17 – Nov 15 with one bar per day. The hovered bar for Nov 3 is dark while the others fade, and its tooltip reads Nov 3 · $6.18 · 19 turns. The axis marks $7.46 and $3.73." />
+</Frame>
 
 ## How is cost worked out?
 
@@ -47,7 +49,9 @@ Alpha never guesses a price. A model it has no price for counts as \$0 and shows
 
 A spend marked **≈** is an estimate: older work that Alpha couldn't price turn by turn.
 
-{/* screenshot to capture: /images/account/usage-models-prices.png — Each model's rate per 1M tokens. Illustrative values. */}
+<Frame caption="Each model's rate per 1M tokens.">
+  <img src="/images/account/usage-models-prices.webp" alt="The MODELS table with the columns Model, Price per 1M tokens, Turns and Spend: gpt-6.2-sol at $1.25 in · $10.00 out, PRICE CATALOG, 225 turns and $56.56, and gpt-6.2-astra at $5.00 in · $40.00 out, PRICE CATALOG, 41 turns and $27.36. A note under it reads Prices from the price catalog (fetched 2h ago)." />
+</Frame>
 
 ## Who pays for the agent's work?
 
@@ -63,7 +67,9 @@ By default the agent runs on your Alpha's keys, and that is your spend. Sign in 
 
 Work on your plan still shows on the dashboard at its API-price value, in a notice and as a **+\$x sub** chip on each row, but never in a total. A sign-in or sign-out applies from each session's next message; earlier turns keep the billing they ran under. While you're signed in to ChatGPT, a Codex session on a model from another provider still runs on your Alpha's key and counts as spend.
 
-{/* screenshot to capture: /images/account/usage-subscription-notice.png — Work on your own plan sits beside the spend, never inside it. Illustrative values. */}
+<Frame caption="Work on your own plan sits beside the spend, never inside it.">
+  <img src="/images/account/usage-subscription-notice.webp" alt="The Usage tiles LAST 30 DAYS $83.92 · 266 turns, ALL TIME $125.54 · 9 sessions, SESSIONS 6 and AGENT TIME 6h 27m, above a notice with the Claude and ChatGPT marks: Another $13.97 of work in this range ran on your own subscription (a Claude or ChatGPT sign-in) — its value at API prices, billed to your plan rather than this Alpha, so it is in none of the totals. $21.48 all time." />
+</Frame>
 
 ## Run Codex sessions on your ChatGPT plan
 
@@ -71,12 +77,16 @@ Work on your plan still shows on the dashboard at its API-price value, in a noti
   <Step title="Open your connected accounts">
     Open the [account menu](/account/your-account) and choose **Sign in with ChatGPT/Claude**. In the **Use your own plan** list, click **Sign in** on the **ChatGPT** row.
 
-    {/* screenshot to capture: /images/account/connected-accounts-list.png — The dot on the link icon means at least one plan is signed in. */}
+    <Frame caption="The dot on the link icon means at least one plan is signed in.">
+  <img width="556" src="/images/account/connected-accounts-list.webp" alt="The account menu open above Maya Chen's account button, with Published, Domains, Secrets, Setups, Usage, Settings, Appearance, Sign in with and the ChatGPT and Claude marks, Support and Sign out. A green dot sits on the link icon of the Sign in with row. Beside it, the list Use your own plan, Optional. Sign in and your agents run on your ChatGPT or Claude plan instead of Alpha's., shows ChatGPT signed in as @harbor-sailing.com · plus with a Manage button, and Claude, Not signed in, with a Sign in button." />
+</Frame>
   </Step>
   <Step title="Get a device code">
     In **Run on your ChatGPT subscription**, click **Sign in with ChatGPT**. The dialog shows a link and a code. "The code expires in 15 minutes."
 
-    {/* screenshot to capture: /images/account/chatgpt-signin-code.png — Copy the code, then open the link and enter it there. */}
+    <Frame caption="Copy the code, then open the link and enter it there.">
+  <img width="528" src="/images/account/chatgpt-signin-code.webp" alt="The dialog Run on your ChatGPT subscription during sign-in: step 1, Open auth.openai.com/codex/device, step 2, Enter this code:, the code HQ4M-7KZP with a copy button, and Waiting for you to approve it… Below, The code expires in 15 minutes. Only enter it because you started this sign-in here — never one someone else sent you." />
+</Frame>
   </Step>
   <Step title="Approve it at OpenAI">
     Open the link, sign in to ChatGPT and enter the code. The dialog then shows your email and plan.
@@ -110,7 +120,9 @@ Open **Account menu → Sign in with ChatGPT/Claude** and click **Sign in** on t
       <Step title="Start the sign-in">
         Click **Sign in with Claude**, then **Open** to approve on claude.com.
 
-        {/* screenshot to capture: /images/account/claude-signin-paste-code.png — Approve on claude.com, then paste the code it shows into this field. */}
+        <Frame caption="Approve on claude.com, then paste the code it shows into this field.">
+  <img width="528" src="/images/account/claude-signin-paste-code.webp" alt="The dialog Run Claude Code on your Claude subscription during sign-in: step 1, Open claude.com and approve, with an Open button, step 2, Paste the code shown after approving:, an empty field with the placeholder code#state and a Submit button. Below, Only paste a code from a sign-in you started here — never one someone else sent you. This sign-in waits until 10:30 AM., and the buttons Start over and Cancel." />
+</Frame>
       </Step>
       <Step title="Approve and paste the code">
         Copy the code claude.com shows, paste it into the field and click **Submit**. The dialog confirms "Signed in — your Claude Code sessions use it from their next message." **Start over** gets a fresh link.
