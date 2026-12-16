@@ -25,7 +25,7 @@ Alpha will:
 4. Test every layer it can reach without a microphone, then tell you two or three things to say to it.
 
 <Frame caption="The receptionist in its own tab: one button to start, a live state, and the conversation written out as it happens.">
-  <img src="/images/agents/voice-agent-preview.webp" alt="The Harbor Sailing School receptionist page in its own tab. On the left, a green panel titled Ask Ellie anything. with a voice orb, a Listening state pill above the states Listening, Thinking and Speaking, an orange End conversation button with a 02:14 timer, and a note that Ellie is an AI assistant and the conversation is transcribed. On the right, a Conversation panel marked Live transcript: the caller asks about taster sessions, Ellie gives the price, a check_availability row shows Taster afternoon, Sat 21 Nov, 4 places left, 1:00 – 4:00 PM, Ellie offers to book two places, and the caller’s reply is still being written." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/agents/voice-agent-preview.webp" alt="The Harbor Sailing School receptionist page in its own tab. On the left, a green panel titled Ask Ellie anything. with a voice orb, a Listening state pill above the states Listening, Thinking and Speaking, an orange End conversation button with a 02:14 timer, and a note that Ellie is an AI assistant and the conversation is transcribed. On the right, a Conversation panel marked Live transcript: the caller asks about taster sessions, Ellie gives the price, a check_availability row shows Taster afternoon, Sat 21 Nov, 4 places left, 1:00 – 4:00 PM, Ellie offers to book two places, and the caller’s reply is still being written." />
 </Frame>
 
 ## Choose a channel
@@ -57,7 +57,7 @@ Every conversation keeps a transcript whatever you answer: who spoke, what they 
 The provider's key stays on your app's server. The browser gets a token from it that expires within minutes, so the key never reaches a visitor's device. The agent asks for what it needs with cards in the transcript, so you never paste a key into a message.
 
 <Frame caption="Two requests, two places: the key goes to Secrets, Twilio goes to Integrations.">
-  <img width="683" src="/images/agents/voice-agent-requests.webp" alt="One agent turn in the transcript. The agent says the OpenAI key goes into Secrets and Twilio is a connection under Integrations. Below are two cards: The agent needs OPENAI_API_KEY with an Add OPENAI_API_KEY button, and Twilio · the agent wants to use it with the reason To answer the school’s number and text confirmations and a Connect button." />
+  <img width="683" src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/agents/voice-agent-requests.webp" alt="One agent turn in the transcript. The agent says the OpenAI key goes into Secrets and Twilio is a connection under Integrations. Below are two cards: The agent needs OPENAI_API_KEY with an Add OPENAI_API_KEY button, and Twilio · the agent wants to use it with the reason To answer the school’s number and text confirmations and a Connect button." />
 </Frame>
 
 | Card | What to do |
@@ -112,7 +112,7 @@ sequenceDiagram
 With phone calls, the app also gets a calls page: each call's number, time, duration and how it ended, its transcript, and its recording when recording is on. It shows people's numbers and words, so it sits behind your [app's sign-in](/workspace/app-sign-in). Recordings and transcripts are kept for 30 days unless you tell the agent otherwise, and are deleted together.
 
 <Frame caption="Every call keeps its transcript. The player appears only when recording is on.">
-  <img src="/images/agents/voice-agent-calls-page.webp" alt="The calls page of the Harbor Sailing School app, signed in as Maya Chen with a Sign out button. On the left, Calls (Kept for 30 days) lists calls from +44 7700 numbers by day, each with its time, duration, an outcome tag such as Booked a taster, Handed to staff, Answered or Caller hung up, and a Recorded mark. The open call, +44 7700 900123 on Sun 15 Nov at 09:42, lasted 3m 12s and ended Booked a taster. It has an audio player at 0:41 / 3:12 with 1× and Download, a note that the recording and transcript are deleted together on 15 Dec, and a timestamped transcript that starts with This call is recorded. and includes check_availability and book_taster rows." />
+  <img src="https://cdn.jsdelivr.net/gh/suyash-lyzr/alpha-documentation@1bbe56c10860287208d5d0c65855d243316db01d/images/agents/voice-agent-calls-page.webp" alt="The calls page of the Harbor Sailing School app, signed in as Maya Chen with a Sign out button. On the left, Calls (Kept for 30 days) lists calls from +44 7700 numbers by day, each with its time, duration, an outcome tag such as Booked a taster, Handed to staff, Answered or Caller hung up, and a Recorded mark. The open call, +44 7700 900123 on Sun 15 Nov at 09:42, lasted 3m 12s and ended Booked a taster. It has an audio player at 0:41 / 3:12 with 1× and Download, a note that the recording and transcript are deleted together on 15 Dec, and a timestamped transcript that starts with This call is recorded. and includes check_availability and book_taster rows." />
 </Frame>
 
 ## Pick a runtime
